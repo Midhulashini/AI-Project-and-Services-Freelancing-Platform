@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Settings | NEXORA</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .as-layout {
+            display: flex;
+            min-height: 100vh;
+            background: #f7f8fc;
+        }
+
+        .as-sidebar {
+            width: 250px;
+            min-width: 250px;
+            background: #151b35;
+            color: white;
+            padding: 25px 18px;
+        }
+
+        .as-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 23px;
+            font-weight: bold;
+            margin-bottom: 40px;
+        }
+
+        .as-brand img {
+            width: 38px;
+            height: 38px;
+            object-fit: contain;
+        }
+
+        .as-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .as-nav a {
+            display: block;
+            color: #c5c9dc;
+            text-decoration: none;
+            padding: 13px 15px;
+            border-radius: 8px;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+
+        .as-nav a:hover,
+        .as-nav a.active {
+            background: #7357f6;
+            color: white;
+        }
+
+        .as-main {
+            flex: 1;
+            padding: 35px;
+            min-width: 0;
+        }
+
+        .as-header {
+            margin-bottom: 30px;
+        }
+
+        .as-header h1 {
+            color: #151b35;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .as-header p {
+            color: #777d90;
+        }
+
+        .as-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+        }
+
+        .as-card h2 {
+            color: #151b35;
+            font-size: 19px;
+            margin-bottom: 20px;
+        }
+
+        .as-form-group {
+            margin-bottom: 18px;
+        }
+
+        .as-form-group label {
+            display: block;
+            color: #33394e;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .as-form-group input,
+        .as-form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dfe2ec;
+            border-radius: 7px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .as-form-group input:focus,
+        .as-form-group select:focus {
+            border-color: #7357f6;
+        }
+
+        .as-toggle-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            gap: 15px;
+        }
+
+        .as-toggle-row:last-child {
+            border-bottom: none;
+        }
+
+        .as-toggle-row p {
+            color: #777d90;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .as-toggle-row input {
+            width: 19px;
+            height: 19px;
+            accent-color: #7357f6;
+            cursor: pointer;
+        }
+
+        .as-save-btn {
+            background: #7357f6;
+            color: white;
+            border: none;
+            padding: 13px 28px;
+            border-radius: 7px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .as-save-btn:hover {
+            background: #5d43d8;
+        }
+
+        @media (max-width: 800px) {
+            .as-layout {
+                flex-direction: column;
+            }
+
+            .as-sidebar {
+                width: 100%;
+            }
+
+            .as-main {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="as-layout">
+
+        <!-- Sidebar -->
+
+        <aside class="as-sidebar">
+
+            <div class="as-brand">
+                <img src="images/nexora-logo.png" alt="NEXORA Logo">
+                <span>NEXORA</span>
+            </div>
+
+            <nav class="as-nav">
+
+                <a href="admin-dashboard.html">Dashboard</a>
+
+                <a href="admin-users.html">User Management</a>
+
+                <a href="admin-projects.html">Project Management</a>
+
+                <a href="admin-skills.html">AI Skill Categories</a>
+
+                <a href="admin-services.html">AI Service Categories</a>
+
+                <a href="admin-disputes.html">Complaints & Disputes</a>
+
+                <a href="admin-reports.html">Reports & Analytics</a>
+
+                <a href="admin-settings.html" class="active">Settings</a>
+
+                <a href="login.html">Logout</a>
+
+            </nav>
+
+        </aside>
+
+        <!-- Main Content -->
+
+        <main class="as-main">
+
+            <header class="as-header">
+                <h1>Settings</h1>
+                <p>Manage your NEXORA platform settings and preferences.</p>
+            </header>
+
+            <!-- Admin Profile -->
+
+            <section class="as-card">
+
+                <h2>Admin Profile</h2>
+
+                <div class="as-form-group">
+                    <label for="adminName">Full Name</label>
+                    <input type="text" id="adminName" value="NEXORA Administrator">
+                </div>
+
+                <div class="as-form-group">
+                    <label for="adminEmail">Email Address</label>
+                    <input type="email" id="adminEmail" value="admin@nexora.com">
+                </div>
+
+                <div class="as-form-group">
+                    <label for="adminRole">Role</label>
+                    <input type="text" id="adminRole" value="System Administrator" readonly>
+                </div>
+
+            </section>
+
+            <!-- Platform Settings -->
+
+            <section class="as-card">
+
+                <h2>Platform Settings</h2>
+
+                <div class="as-form-group">
+                    <label for="platformName">Platform Name</label>
+                    <input type="text" id="platformName" value="NEXORA">
+                </div>
+
+                <div class="as-form-group">
+                    <label for="currency">Default Currency</label>
+
+                    <select id="currency">
+                        <option value="LKR">Sri Lankan Rupee (LKR)</option>
+                        <option value="USD">US Dollar (USD)</option>
+                        <option value="EUR">Euro (EUR)</option>
+                    </select>
+                </div>
+
+                <div class="as-form-group">
+                    <label for="language">Platform Language</label>
+
+                    <select id="language">
+                        <option value="English">English</option>
+                        <option value="Sinhala">Sinhala</option>
+                        <option value="Tamil">Tamil</option>
+                    </select>
+                </div>
+
+            </section>
+
+            <!-- Notification Settings -->
+
+            <section class="as-card">
+
+                <h2>Notification Settings</h2>
+
+                <div class="as-toggle-row">
+                    <div>
+                        <strong>New User Notifications</strong>
+                        <p>Receive notifications when a new user registers.</p>
+                    </div>
+
+                    <input type="checkbox" id="newUserNotifications" checked>
+                </div>
+
+                <div class="as-toggle-row">
+                    <div>
+                        <strong>New Project Notifications</strong>
+                        <p>Receive notifications when clients post projects.</p>
+                    </div>
+
+                    <input type="checkbox" id="newProjectNotifications" checked>
+                </div>
+
+                <div class="as-toggle-row">
+                    <div>
+                        <strong>Payment Notifications</strong>
+                        <p>Receive notifications about platform payments.</p>
+                    </div>
+
+                    <input type="checkbox" id="paymentNotifications" checked>
+                </div>
+
+            </section>
+
+            <!-- Security Settings -->
+
+            <section class="as-card">
+
+                <h2>Security Settings</h2>
+
+                <div class="as-form-group">
+                    <label for="currentPassword">Current Password</label>
+                    <input type="password" id="currentPassword"
+                        placeholder="Enter current password">
+                </div>
+
+                <div class="as-form-group">
+                    <label for="newPassword">New Password</label>
+                    <input type="password" id="newPassword"
+                        placeholder="Enter new password">
+                </div>
+
+                <div class="as-form-group">
+                    <label for="confirmPassword">Confirm New Password</label>
+                    <input type="password" id="confirmPassword"
+                        placeholder="Confirm new password">
+                </div>
+
+            </section>
+
+            <button class="as-save-btn" onclick="saveSettings()">
+                Save Changes
+            </button>
+
+        </main>
+
+    </div>
+
+    <script>
+
+        function saveSettings() {
+
+            const newPassword = document.getElementById("newPassword").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+
+            if (newPassword || confirmPassword) {
+
+                if (!document.getElementById("currentPassword").value) {
+                    alert("Please enter your current password.");
+                    return;
+                }
+
+                if (newPassword !== confirmPassword) {
+                    alert("New passwords do not match.");
+                    return;
+                }
+
+                if (newPassword.length < 6) {
+                    alert("Password must contain at least 6 characters.");
+                    return;
+                }
+            }
+
+            alert("Settings saved successfully! (Frontend demo only)");
+
+        }
+
+    </script>
+
+</body>
+</html>

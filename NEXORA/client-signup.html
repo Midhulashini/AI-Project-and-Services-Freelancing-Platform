@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Client Registration | NEXORA</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="freelancer-container">
+
+        <!-- HEADER -->
+
+        <header class="freelancer-header">
+
+            <div class="signup-logo">
+                <img src="images/nexora-logo.png" alt="NEXORA Logo">
+                <h2>NEXORA</h2>
+            </div>
+
+            <a href="signup.html">← Back to Sign Up</a>
+
+        </header>
+
+
+        <!-- PAGE INTRODUCTION -->
+
+        <section class="freelancer-intro">
+
+            <h1>CLIENT REGISTRATION</h1>
+
+            <p>
+                Create your client account and connect with talented AI professionals.
+            </p>
+
+        </section>
+
+
+        <!-- REGISTRATION FORM -->
+
+        <form id="clientForm">
+
+            <!-- PERSONAL INFORMATION -->
+
+            <h2>Personal Information</h2>
+
+            <div class="registration-grid">
+
+                <div class="form-group">
+                    <label for="clientName">Full Name</label>
+                    <input type="text" id="clientName"
+                        placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="clientEmail">Email Address</label>
+                    <input type="email" id="clientEmail"
+                        placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="clientPhone">Phone Number</label>
+                    <input type="tel" id="clientPhone"
+                        placeholder="Enter your phone number" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="clientLocation">Location</label>
+                    <input type="text" id="clientLocation"
+                        placeholder="Enter your location" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="clientPassword">Password</label>
+                    <input type="password" id="clientPassword"
+                        placeholder="Create a password" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="clientConfirmPassword">Confirm Password</label>
+                    <input type="password" id="clientConfirmPassword"
+                        placeholder="Confirm your password" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="clientProfilePicture">Profile Picture</label>
+                    <input type="file" id="clientProfilePicture"
+                        accept="image/*">
+                </div>
+
+            </div>
+
+
+            <!-- COMPANY INFORMATION -->
+
+            <h2 class="professional-heading">
+                Company / Organization Information
+            </h2>
+
+            <div class="registration-grid">
+
+                <div class="form-group">
+                    <label for="companyName">Company Name</label>
+                    <input type="text" id="companyName"
+                        placeholder="Enter company name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="companyType">Organization Type</label>
+
+                    <select id="companyType" required>
+
+                        <option value="">Select Organization Type</option>
+                        <option>Private Company</option>
+                        <option>Public Company</option>
+                        <option>Startup</option>
+                        <option>Small Business</option>
+                        <option>Educational Institution</option>
+                        <option>Non-Profit Organization</option>
+                        <option>Individual</option>
+                        <option>Other</option>
+
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="industry">Industry</label>
+
+                    <select id="industry">
+
+                        <option value="">Select Industry</option>
+                        <option>Information Technology</option>
+                        <option>Education</option>
+                        <option>Healthcare</option>
+                        <option>Finance</option>
+                        <option>Marketing</option>
+                        <option>Retail</option>
+                        <option>Manufacturing</option>
+                        <option>Other</option>
+
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="website">Company Website</label>
+                    <input type="url" id="website"
+                        placeholder="https://www.example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="companyLogo">Company Logo</label>
+                    <input type="file" id="companyLogo"
+                        accept="image/*">
+                </div>
+
+                <div class="form-group">
+                    <label for="companySize">Company Size</label>
+
+                    <select id="companySize">
+
+                        <option value="">Select Company Size</option>
+                        <option>Just Me</option>
+                        <option>2 - 10 Employees</option>
+                        <option>11 - 50 Employees</option>
+                        <option>51 - 200 Employees</option>
+                        <option>201 - 500 Employees</option>
+                        <option>500+ Employees</option>
+
+                    </select>
+                </div>
+
+            </div>
+
+
+            <!-- BUSINESS DESCRIPTION -->
+
+            <div class="form-group professional-bio">
+
+                <label for="companyDescription">
+                    Business Description
+                </label>
+
+                <textarea id="companyDescription"
+                    placeholder="Tell us about your company and its business activities..."></textarea>
+
+            </div>
+
+
+            <!-- TERMS AND CONDITIONS -->
+
+            <div class="client-terms">
+
+                <label>
+                    <input type="checkbox" id="clientTerms" required>
+                    I agree to the Terms and Conditions and Privacy Policy.
+                </label>
+
+            </div>
+
+
+            <!-- SUBMIT BUTTON -->
+
+            <button type="submit">
+                Create Client Account
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

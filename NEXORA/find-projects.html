@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Find Projects | NEXORA</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .fp-content {
+            padding: 30px;
+        }
+
+        .fp-heading {
+            margin-bottom: 25px;
+        }
+
+        .fp-heading h1 {
+            color: #151B35;
+            margin-bottom: 8px;
+        }
+
+        .fp-heading p {
+            color: #555B70;
+        }
+
+        .fp-search {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .fp-search input {
+            flex: 1;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .fp-search button {
+            background: #7357F6;
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .fp-filters {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .fp-filters select {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: white;
+        }
+
+        .fp-projects {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .fp-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .fp-card h3 {
+            color: #151B35;
+            margin-bottom: 12px;
+        }
+
+        .fp-card p {
+            color: #555B70;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .fp-skills {
+            color: #7357F6;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .fp-card-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .fp-card-bottom strong {
+            color: #151B35;
+            font-size: 17px;
+        }
+
+        .fp-card-bottom button {
+            background: #7357F6;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .fp-card-bottom button:hover,
+        .fp-search button:hover {
+            background: #4D27C8;
+        }
+
+        @media (max-width: 768px) {
+            .fp-projects {
+                grid-template-columns: 1fr;
+            }
+
+            .fp-search {
+                flex-direction: column;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="fd-layout">
+
+        <!-- Sidebar -->
+        <aside class="fd-sidebar">
+
+            <div class="fd-brand">
+                <img src="images/nexora-logo.png" alt="NEXORA Logo">
+                <span>NEXORA</span>
+            </div>
+
+            <p class="fd-menu-label">MENU</p>
+
+            <nav class="fd-navigation">
+
+                <a href="freelancer-dashboard.html" class="fd-nav-link">
+                    Dashboard
+                </a>
+
+                <a href="find-projects.html" class="fd-nav-link active">
+                    Find Projects
+                </a>
+
+                <a href="my-projects.html" class="fd-nav-link">
+                    My Projects
+                </a>
+
+                <a href="my-proposals.html" class="fd-nav-link">
+                    My Proposals
+                </a>
+
+                <a href="earnings.html" class="fd-nav-link">
+                    Earnings
+                </a>
+
+                <a href="reviews.html" class="fd-nav-link">
+                    Reviews
+                </a>
+
+                <a href="my-profile.html" class="fd-nav-link">
+                    My Profile
+                </a>
+
+            </nav>
+
+            <a href="login.html" class="fd-logout">Log Out</a>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="fd-main">
+
+            <header class="fd-topbar">
+
+                <div>
+                    <h2>Find Projects</h2>
+                    <p>Discover opportunities that match your AI skills.</p>
+                </div>
+
+                <div class="fd-user">
+                    <span>Freelancer</span>
+                </div>
+
+            </header>
+
+
+            <section class="fp-content">
+
+                <div class="fp-heading">
+
+                    <h1>Explore Available Projects</h1>
+
+                    <p>
+                        Find exciting projects and work with clients
+                        from different industries.
+                    </p>
+
+                </div>
+
+
+                <!-- Search -->
+                <div class="fp-search">
+
+                    <input
+                        type="text"
+                        id="projectSearch"
+                        placeholder="Search projects or skills..."
+                    >
+
+                    <button onclick="searchProjects()">Search</button>
+
+                </div>
+
+
+                <!-- Filters -->
+                <div class="fp-filters">
+
+                    <select id="categoryFilter" onchange="searchProjects()">
+                        <option value="all">All Categories</option>
+                        <option value="AI">Artificial Intelligence</option>
+                        <option value="Web">Web Development</option>
+                        <option value="Data">Data Science</option>
+                        <option value="Machine Learning">Machine Learning</option>
+                    </select>
+
+                    <select id="budgetFilter" onchange="searchProjects()">
+                        <option value="all">All Budgets</option>
+                        <option value="low">Below Rs. 20,000</option>
+                        <option value="medium">Rs. 20,000 - 40,000</option>
+                        <option value="high">Above Rs. 40,000</option>
+                    </select>
+
+                </div>
+
+
+                <!-- Project Listings -->
+                <div class="fp-projects" id="projectList">
+
+
+                    <div class="fp-card" data-category="AI" data-budget="25000">
+
+                        <h3>AI Chatbot Development</h3>
+
+                        <p>
+                            Develop an intelligent chatbot to improve
+                            customer support services.
+                        </p>
+
+                        <div class="fp-skills">
+                            Python · NLP · Artificial Intelligence
+                        </div>
+
+                        <div class="fp-card-bottom">
+
+                            <strong>Rs. 25,000</strong>
+
+                            <button>View Details</button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="fp-card" data-category="Machine Learning" data-budget="35000">
+
+                        <h3>Machine Learning Model</h3>
+
+                        <p>
+                            Build a predictive machine learning model
+                            using an existing dataset.
+                        </p>
+
+                        <div class="fp-skills">
+                            Python · Machine Learning · Data Science
+                        </div>
+
+                        <div class="fp-card-bottom">
+
+                            <strong>Rs. 35,000</strong>
+
+                            <button>View Details</button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="fp-card" data-category="Web" data-budget="18000">
+
+                        <h3>AI Portfolio Website</h3>
+
+                        <p>
+                            Create a modern portfolio website for an
+                            AI technology company.
+                        </p>
+
+                        <div class="fp-skills">
+                            HTML · CSS · JavaScript
+                        </div>
+
+                        <div class="fp-card-bottom">
+
+                            <strong>Rs. 18,000</strong>
+
+                            <button>View Details</button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="fp-card" data-category="Data" data-budget="45000">
+
+                        <h3>Data Analysis Project</h3>
+
+                        <p>
+                            Analyse business data and create useful
+                            insights through data visualization.
+                        </p>
+
+                        <div class="fp-skills">
+                            Python · Pandas · Data Visualization
+                        </div>
+
+                        <div class="fp-card-bottom">
+
+                            <strong>Rs. 45,000</strong>
+
+                            <button>View Details</button>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+                <p id="noResults" style="display:none; margin-top:25px;">
+                    No matching projects found.
+                </p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- Search and Filter Function -->
+    <script>
+
+        function searchProjects() {
+
+            const searchValue =
+                document.getElementById("projectSearch").value.toLowerCase();
+
+            const category =
+                document.getElementById("categoryFilter").value;
+
+            const budget =
+                document.getElementById("budgetFilter").value;
+
+            const cards =
+                document.querySelectorAll(".fp-card");
+
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+
+                const text = card.innerText.toLowerCase();
+
+                const cardCategory = card.dataset.category;
+
+                const cardBudget = Number(card.dataset.budget);
+
+                const matchesSearch = text.includes(searchValue);
+
+                const matchesCategory =
+                    category === "all" || cardCategory === category;
+
+                let matchesBudget = true;
+
+                if (budget === "low") {
+                    matchesBudget = cardBudget < 20000;
+                }
+
+                else if (budget === "medium") {
+                    matchesBudget = cardBudget >= 20000 && cardBudget <= 40000;
+                }
+
+                else if (budget === "high") {
+                    matchesBudget = cardBudget > 40000;
+                }
+
+                if (matchesSearch && matchesCategory && matchesBudget) {
+
+                    card.style.display = "block";
+                    visibleCount++;
+
+                } else {
+
+                    card.style.display = "none";
+
+                }
+
+            });
+
+            document.getElementById("noResults").style.display =
+                visibleCount === 0 ? "block" : "none";
+
+        }
+
+    </script>
+
+</body>
+</html>

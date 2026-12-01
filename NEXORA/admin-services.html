@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Service Categories | NEXORA</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f7f8fc;
+        }
+
+        .admin-service-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .admin-service-sidebar {
+            width: 250px;
+            min-width: 250px;
+            background: #151b35;
+            color: white;
+            padding: 25px 15px;
+            min-height: 100vh;
+        }
+
+        .admin-service-logo {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .admin-service-logo h2 {
+            font-size: 25px;
+            margin: 0;
+            color: white;
+            letter-spacing: 2px;
+        }
+
+        .admin-service-logo p {
+            color: #aeb5d0;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .admin-service-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .admin-service-nav a {
+            display: block;
+            padding: 13px 15px;
+            color: #dce0f0;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .admin-service-nav a:hover,
+        .admin-service-nav a.active {
+            background: #7357f6;
+            color: white;
+        }
+
+        /* Main content */
+        .admin-service-main {
+            flex: 1;
+            min-width: 0;
+            padding: 30px;
+        }
+
+        .service-header {
+            margin-bottom: 25px;
+        }
+
+        .service-header h1 {
+            color: #151b35;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .service-header p {
+            color: #777;
+        }
+
+        .service-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .service-stat,
+        .service-panel {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .service-stat h3 {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .service-stat p {
+            color: #7357f6;
+            font-size: 27px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .service-content {
+            display: grid;
+            grid-template-columns: 320px minmax(0, 1fr);
+            gap: 22px;
+        }
+
+        .service-panel h2 {
+            color: #151b35;
+            font-size: 19px;
+            margin-bottom: 20px;
+        }
+
+        .service-form label {
+            display: block;
+            font-size: 14px;
+            margin: 13px 0 7px;
+            color: #444;
+        }
+
+        .service-form input,
+        .service-form select,
+        .service-search {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .service-form input:focus,
+        .service-form select:focus,
+        .service-search:focus {
+            border-color: #7357f6;
+        }
+
+        .service-btn {
+            background: #7357f6;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 18px;
+            width: 100%;
+        }
+
+        .service-btn:hover {
+            background: #5c43d5;
+        }
+
+        .service-search {
+            margin-bottom: 18px;
+        }
+
+        .service-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .service-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 500px;
+        }
+
+        .service-table th,
+        .service-table td {
+            padding: 15px 10px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+        }
+
+        .service-table th {
+            color: #777;
+            background: #fafaff;
+        }
+
+        .service-badge {
+            background: #eeeaff;
+            color: #7357f6;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .delete-btn {
+            background: #ffe8e8;
+            color: #e04444;
+            border: none;
+            padding: 7px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .edit-btn {
+            background: #e8f4ff;
+            color: #2878c7;
+            border: none;
+            padding: 7px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-right: 4px;
+        }
+
+        @media(max-width: 1000px) {
+            .service-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 700px) {
+            .admin-service-layout {
+                flex-direction: column;
+            }
+
+            .admin-service-sidebar {
+                width: 100%;
+                min-width: 0;
+                min-height: auto;
+            }
+
+            .admin-service-nav {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .admin-service-main {
+                padding: 20px;
+            }
+
+            .service-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="admin-service-layout">
+
+        <!-- Sidebar -->
+        <aside class="admin-service-sidebar">
+
+            <div class="admin-service-logo">
+                <h2>NEXORA</h2>
+                <p>Admin Panel</p>
+            </div>
+
+            <nav class="admin-service-nav">
+
+                <a href="admin-dashboard.html">Dashboard</a>
+
+                <a href="admin-users.html">User Management</a>
+
+                <a href="admin-projects.html">Project Management</a>
+
+                <a href="admin-skills.html">AI Skill Categories</a>
+
+                <a href="admin-services.html" class="active">
+                    AI Service Categories
+                </a>
+
+                <a href="admin-disputes.html">
+                    Complaints & Disputes
+                </a>
+
+                <a href="admin-reports.html">Reports & Analytics</a>
+
+                <a href="admin-settings.html">Settings</a>
+
+                <a href="login.html">Logout</a>
+
+            </nav>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-service-main">
+
+            <div class="service-header">
+                <h1>AI Service Categories</h1>
+                <p>Manage the AI services available on the NEXORA platform.</p>
+            </div>
+
+            <!-- Statistics -->
+            <div class="service-stats">
+
+                <div class="service-stat">
+                    <h3>Total Service Categories</h3>
+                    <p id="totalServices">6</p>
+                </div>
+
+                <div class="service-stat">
+                    <h3>Active Categories</h3>
+                    <p id="activeServices">6</p>
+                </div>
+
+                <div class="service-stat">
+                    <h3>Inactive Categories</h3>
+                    <p id="inactiveServices">0</p>
+                </div>
+
+            </div>
+
+            <!-- Form and Table -->
+            <div class="service-content">
+
+                <section class="service-panel">
+
+                    <h2 id="formTitle">Add New Service Category</h2>
+
+                    <form class="service-form" id="serviceForm">
+
+                        <label for="serviceName">Service Category Name</label>
+
+                        <input type="text" id="serviceName"
+                            placeholder="Example: AI Chatbot Development" required>
+
+                        <label for="serviceDescription">Description</label>
+
+                        <input type="text" id="serviceDescription"
+                            placeholder="Enter a short description" required>
+
+                        <label for="serviceStatus">Status</label>
+
+                        <select id="serviceStatus">
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+
+                        <button type="submit" class="service-btn" id="submitBtn">
+                            Add Service Category
+                        </button>
+
+                    </form>
+
+                </section>
+
+                <section class="service-panel">
+
+                    <h2>Manage Service Categories</h2>
+
+                    <input type="text" class="service-search"
+                        id="serviceSearch"
+                        placeholder="Search service categories...">
+
+                    <div class="service-table-wrapper">
+
+                        <table class="service-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Service Category</th>
+                                    <th>Description</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="serviceTableBody"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script>
+
+        let services = [
+            {
+                name: "AI Chatbot Development",
+                description: "Building intelligent conversational chatbots",
+                status: "Active"
+            },
+            {
+                name: "AI Model Development",
+                description: "Developing and training AI models",
+                status: "Active"
+            },
+            {
+                name: "AI Image Generation",
+                description: "Generating images using artificial intelligence",
+                status: "Active"
+            },
+            {
+                name: "AI Content Creation",
+                description: "Creating AI-powered written content",
+                status: "Active"
+            },
+            {
+                name: "Data Analysis",
+                description: "Analyzing data and generating insights",
+                status: "Active"
+            },
+            {
+                name: "AI Automation",
+                description: "Automating tasks using AI technologies",
+                status: "Active"
+            }
+        ];
+
+        let editingIndex = -1;
+
+        const form = document.getElementById("serviceForm");
+
+        function escapeHTML(value) {
+            return String(value).replace(/[&<>"']/g, char => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            })[char]);
+        }
+
+        function displayServices() {
+
+            const tbody = document.getElementById("serviceTableBody");
+
+            const search = document.getElementById("serviceSearch")
+                .value.toLowerCase();
+
+            tbody.innerHTML = "";
+
+            services.forEach((service, index) => {
+
+                if (
+                    !service.name.toLowerCase().includes(search) &&
+                    !service.description.toLowerCase().includes(search)
+                ) {
+                    return;
+                }
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td><strong>${escapeHTML(service.name)}</strong></td>
+                        <td>${escapeHTML(service.description)}</td>
+                        <td>
+                            <span class="service-badge">
+                                ${escapeHTML(service.status)}
+                            </span>
+                        </td>
+                        <td>
+                            <button class="edit-btn"
+                                onclick="editService(${index})">
+                                Edit
+                            </button>
+
+                            <button class="delete-btn"
+                                onclick="deleteService(${index})">
+                                Delete
+                            </button>
+                        </td>
+                    </tr>
+                `;
+
+            });
+
+            updateStats();
+        }
+
+        function updateStats() {
+
+            document.getElementById("totalServices").textContent =
+                services.length;
+
+            document.getElementById("activeServices").textContent =
+                services.filter(service => service.status === "Active").length;
+
+            document.getElementById("inactiveServices").textContent =
+                services.filter(service => service.status === "Inactive").length;
+        }
+
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const name = document.getElementById("serviceName").value.trim();
+
+            const description =
+                document.getElementById("serviceDescription").value.trim();
+
+            const status = document.getElementById("serviceStatus").value;
+
+            if (!name || !description) {
+                alert("Please fill in all fields.");
+                return;
+            }
+
+            const duplicate = services.some((service, index) =>
+                service.name.toLowerCase() === name.toLowerCase() &&
+                index !== editingIndex
+            );
+
+            if (duplicate) {
+                alert("This service category already exists.");
+                return;
+            }
+
+            const newService = {
+                name,
+                description,
+                status
+            };
+
+            if (editingIndex === -1) {
+
+                services.push(newService);
+
+                alert("Service category added successfully!");
+
+            } else {
+
+                services[editingIndex] = newService;
+
+                alert("Service category updated successfully!");
+
+            }
+
+            resetForm();
+
+            displayServices();
+
+        });
+
+        function editService(index) {
+
+            const service = services[index];
+
+            document.getElementById("serviceName").value = service.name;
+
+            document.getElementById("serviceDescription").value =
+                service.description;
+
+            document.getElementById("serviceStatus").value = service.status;
+
+            editingIndex = index;
+
+            document.getElementById("formTitle").textContent =
+                "Edit Service Category";
+
+            document.getElementById("submitBtn").textContent =
+                "Update Service Category";
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+
+        function deleteService(index) {
+
+            if (confirm("Are you sure you want to delete this category?")) {
+
+                services.splice(index, 1);
+
+                resetForm();
+
+                displayServices();
+
+            }
+        }
+
+        function resetForm() {
+
+            form.reset();
+
+            editingIndex = -1;
+
+            document.getElementById("formTitle").textContent =
+                "Add New Service Category";
+
+            document.getElementById("submitBtn").textContent =
+                "Add Service Category";
+        }
+
+        document.getElementById("serviceSearch")
+            .addEventListener("input", displayServices);
+
+        displayServices();
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Client Dashboard | NEXORA</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* CLIENT SIDEBAR */
+
+        .cd-sidebar {
+            width: 250px;
+            min-width: 250px;
+            background: #151B35;
+            min-height: 100vh;
+            padding: 30px 18px;
+        }
+
+        .cd-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .cd-nav a {
+            display: flex;
+            align-items: center;
+            padding: 14px 16px;
+            color: #c5c9d8;
+            text-decoration: none;
+            border-radius: 9px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .cd-nav a:hover,
+        .cd-nav a.active {
+            background: #7357F6;
+            color: white;
+        }
+
+        .cd-nav .cd-logout {
+            margin-top: 25px;
+            border-top: 1px solid #343a55;
+            padding-top: 22px;
+        }
+
+        .fd-layout {
+            display: flex;
+            align-items: stretch;
+            min-height: 100vh;
+        }
+
+        @media (max-width: 768px) {
+            .fd-layout {
+                flex-direction: column;
+            }
+
+            .cd-sidebar {
+                width: 100%;
+                min-width: 100%;
+                min-height: auto;
+            }
+
+            .cd-nav {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="fd-layout">
+
+        <!-- Sidebar -->
+        <aside class="cd-sidebar">
+
+            <div class="fd-brand">
+                <img src="images/nexora-logo.png" alt="NEXORA Logo">
+                <span>NEXORA</span>
+            </div>
+
+            <nav class="cd-nav">
+
+                <a href="client-dashboard.html" class="active">
+                    Dashboard
+                </a>
+
+                <a href="post-project.html">
+                    Post a Project
+                </a>
+
+                <a href="client-projects.html">
+                    My Projects
+                </a>
+
+                <a href="client-proposals.html">
+                    Proposals
+                </a>
+
+                <a href="client-tracking.html">
+                    Project Tracking
+                </a>
+
+                <a href="client-payments.html">
+                    Payments
+                </a>
+
+                <a href="client-reviews.html">
+                    Reviews
+                </a>
+
+                <a href="login.html" class="cd-logout">
+                    Logout
+                </a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="fd-main">
+
+            <header class="fd-topbar">
+                <div>
+                    <h1>Client Dashboard</h1>
+                    <p>Welcome back! Manage your projects and find the right AI talent.</p>
+                </div>
+            </header>
+
+
+            <!-- Overview Cards -->
+            <section class="fd-stats">
+
+                <div class="fd-stat-card">
+                    <h3>Total Projects</h3>
+                    <h2>12</h2>
+                    <p>All posted projects</p>
+                </div>
+
+                <div class="fd-stat-card">
+                    <h3>Active Projects</h3>
+                    <h2>05</h2>
+                    <p>Currently in progress</p>
+                </div>
+
+                <div class="fd-stat-card">
+                    <h3>Received Proposals</h3>
+                    <h2>28</h2>
+                    <p>Waiting for review</p>
+                </div>
+
+                <div class="fd-stat-card">
+                    <h3>Completed Projects</h3>
+                    <h2>07</h2>
+                    <p>Successfully completed</p>
+                </div>
+
+            </section>
+
+
+            <!-- Dashboard Content -->
+            <section class="fd-content-grid">
+
+                <!-- Recent Projects -->
+                <div class="fd-panel">
+
+                    <div class="fd-panel-header">
+                        <h2>Recent Projects</h2>
+                        <a href="client-projects.html">View All</a>
+                    </div>
+
+                    <div class="fd-project-item">
+                        <div>
+                            <h3>AI Chatbot Development</h3>
+                            <p>Posted on November 25, 2026</p>
+                        </div>
+                        <span class="fd-status ongoing">In Progress</span>
+                    </div>
+
+                    <div class="fd-project-item">
+                        <div>
+                            <h3>Machine Learning Website</h3>
+                            <p>Posted on November 22, 2026</p>
+                        </div>
+                        <span class="fd-status pending">Pending</span>
+                    </div>
+
+                    <div class="fd-project-item">
+                        <div>
+                            <h3>Data Analysis System</h3>
+                            <p>Posted on November 18, 2026</p>
+                        </div>
+                        <span class="fd-status completed">Completed</span>
+                    </div>
+
+                </div>
+
+
+                <!-- Recent Proposals -->
+                <div class="fd-panel">
+
+                    <div class="fd-panel-header">
+                        <h2>Recent Proposals</h2>
+                        <a href="client-proposals.html">View All</a>
+                    </div>
+
+                    <div class="fd-proposal-item">
+                        <div>
+                            <h3>John Smith</h3>
+                            <p>AI Chatbot Development</p>
+                        </div>
+                        <strong>Rs. 45,000</strong>
+                    </div>
+
+                    <div class="fd-proposal-item">
+                        <div>
+                            <h3>Sarah Johnson</h3>
+                            <p>Machine Learning Website</p>
+                        </div>
+                        <strong>Rs. 60,000</strong>
+                    </div>
+
+                    <div class="fd-proposal-item">
+                        <div>
+                            <h3>David Wilson</h3>
+                            <p>Data Analysis System</p>
+                        </div>
+                        <strong>Rs. 35,000</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Quick Action -->
+            <section class="fd-panel fd-quick-action">
+
+                <div>
+                    <h2>Have a new project idea?</h2>
+                    <p>Find talented AI professionals and bring your ideas to life.</p>
+                </div>
+
+                <a href="post-project.html" class="fd-primary-btn">
+                    + Post a New Project
+                </a>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

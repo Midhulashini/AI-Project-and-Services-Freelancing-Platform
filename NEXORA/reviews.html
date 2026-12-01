@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reviews | NEXORA</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .rv-content {
+            padding: 30px;
+        }
+
+        .rv-heading {
+            margin-bottom: 25px;
+        }
+
+        .rv-heading h1 {
+            color: #151B35;
+            margin-bottom: 8px;
+        }
+
+        .rv-heading p {
+            color: #555B70;
+        }
+
+        .rv-summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .rv-summary-card {
+            background: white;
+            padding: 23px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .rv-summary-card p {
+            color: #555B70;
+            margin-bottom: 12px;
+        }
+
+        .rv-summary-card h2 {
+            color: #7357F6;
+            font-size: 28px;
+        }
+
+        .rv-stars {
+            color: #F5A623;
+            font-size: 20px;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .rv-section-title {
+            color: #151B35;
+            margin-bottom: 18px;
+        }
+
+        .rv-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .rv-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 12px;
+        }
+
+        .rv-client h3 {
+            color: #151B35;
+            margin-bottom: 5px;
+        }
+
+        .rv-client p {
+            color: #777D90;
+            font-size: 13px;
+        }
+
+        .rv-date {
+            color: #777D90;
+            font-size: 13px;
+        }
+
+        .rv-card .rv-stars {
+            margin-top: 10px;
+        }
+
+        .rv-feedback {
+            color: #555B70;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .rv-project {
+            display: inline-block;
+            background: #F0EDFF;
+            color: #7357F6;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+
+        .rv-note {
+            color: #777D90;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .rv-summary {
+                grid-template-columns: 1fr;
+            }
+
+            .rv-card-top {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="fd-layout">
+
+        <!-- Sidebar -->
+        <aside class="fd-sidebar">
+
+            <div class="fd-brand">
+                <img src="images/nexora-logo.png" alt="NEXORA Logo">
+                <span>NEXORA</span>
+            </div>
+
+            <p class="fd-menu-label">MENU</p>
+
+            <nav class="fd-navigation">
+
+                <a href="freelancer-dashboard.html" class="fd-nav-link">
+                    Dashboard
+                </a>
+
+                <a href="find-projects.html" class="fd-nav-link">
+                    Find Projects
+                </a>
+
+                <a href="my-projects.html" class="fd-nav-link">
+                    My Projects
+                </a>
+
+                <a href="my-proposals.html" class="fd-nav-link">
+                    My Proposals
+                </a>
+
+                <a href="earnings.html" class="fd-nav-link">
+                    Earnings
+                </a>
+
+                <a href="reviews.html" class="fd-nav-link active">
+                    Reviews
+                </a>
+
+                <a href="my-profile.html" class="fd-nav-link">
+                    My Profile
+                </a>
+
+            </nav>
+
+            <a href="login.html" class="fd-logout">Log Out</a>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="fd-main">
+
+            <header class="fd-topbar">
+
+                <div>
+                    <h2>Reviews</h2>
+                    <p>See what clients say about your work.</p>
+                </div>
+
+                <div class="fd-user">
+                    <span>Freelancer</span>
+                </div>
+
+            </header>
+
+
+            <section class="rv-content">
+
+                <div class="rv-heading">
+
+                    <h1>My Reviews</h1>
+
+                    <p>
+                        Build your professional reputation through
+                        client feedback and ratings.
+                    </p>
+
+                </div>
+
+
+                <!-- Rating Summary -->
+                <div class="rv-summary">
+
+                    <div class="rv-summary-card">
+
+                        <p>Average Rating</p>
+
+                        <h2>4.8 / 5.0</h2>
+
+                        <div class="rv-stars">
+                            ★★★★★
+                        </div>
+
+                    </div>
+
+
+                    <div class="rv-summary-card">
+
+                        <p>Total Reviews</p>
+
+                        <h2>24</h2>
+
+                    </div>
+
+
+                    <div class="rv-summary-card">
+
+                        <p>Positive Reviews</p>
+
+                        <h2>96%</h2>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Client Feedback -->
+                <h2 class="rv-section-title">
+                    Client Feedback
+                </h2>
+
+
+                <div class="rv-card">
+
+                    <div class="rv-card-top">
+
+                        <div class="rv-client">
+
+                            <h3>Tech Solutions</h3>
+
+                            <p>Client</p>
+
+                        </div>
+
+                        <span class="rv-date">25 Nov 2026</span>
+
+                    </div>
+
+                    <div class="rv-stars">
+                        ★★★★★
+                    </div>
+
+                    <p class="rv-feedback">
+                        Excellent work! The AI chatbot was delivered
+                        professionally and met all our requirements.
+                        Communication was also very good.
+                    </p>
+
+                    <span class="rv-project">
+                        AI Chatbot Development
+                    </span>
+
+                </div>
+
+
+                <div class="rv-card">
+
+                    <div class="rv-card-top">
+
+                        <div class="rv-client">
+
+                            <h3>DataTech Lanka</h3>
+
+                            <p>Client</p>
+
+                        </div>
+
+                        <span class="rv-date">20 Nov 2026</span>
+
+                    </div>
+
+                    <div class="rv-stars">
+                        ★★★★★
+                    </div>
+
+                    <p class="rv-feedback">
+                        Very talented freelancer. The machine learning
+                        model was completed on time and performed
+                        exactly as expected.
+                    </p>
+
+                    <span class="rv-project">
+                        Machine Learning Model
+                    </span>
+
+                </div>
+
+
+                <div class="rv-card">
+
+                    <div class="rv-card-top">
+
+                        <div class="rv-client">
+
+                            <h3>Creative Minds</h3>
+
+                            <p>Client</p>
+
+                        </div>
+
+                        <span class="rv-date">15 Nov 2026</span>
+
+                    </div>
+
+                    <div class="rv-stars">
+                        ★★★★☆
+                    </div>
+
+                    <p class="rv-feedback">
+                        Good creativity and technical knowledge.
+                        The portfolio website had a clean and modern
+                        design.
+                    </p>
+
+                    <span class="rv-project">
+                        AI Portfolio Website
+                    </span>
+
+                </div>
+
+
+                <p class="rv-note">
+                    Note: These are sample reviews for the frontend
+                    demonstration. Actual client reviews and ratings
+                    will be connected through the backend later.
+                </p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

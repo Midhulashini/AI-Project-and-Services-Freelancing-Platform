@@ -1,0 +1,349 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Earnings | NEXORA</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .er-content {
+            padding: 30px;
+        }
+
+        .er-heading {
+            margin-bottom: 25px;
+        }
+
+        .er-heading h1 {
+            color: #151B35;
+            margin-bottom: 8px;
+        }
+
+        .er-heading p {
+            color: #555B70;
+        }
+
+        .er-summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .er-card {
+            background: white;
+            padding: 23px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .er-card p {
+            color: #555B70;
+            margin-bottom: 12px;
+        }
+
+        .er-card h2 {
+            color: #7357F6;
+            font-size: 26px;
+        }
+
+        .er-section-title {
+            color: #151B35;
+            margin-bottom: 18px;
+        }
+
+        .er-table-container {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            overflow-x: auto;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .er-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        .er-table th {
+            text-align: left;
+            padding: 16px 12px;
+            color: #555B70;
+            background: #F7F8FC;
+            font-size: 13px;
+        }
+
+        .er-table td {
+            padding: 18px 12px;
+            border-bottom: 1px solid #EEEEF5;
+            color: #33384D;
+            font-size: 14px;
+        }
+
+        .er-status {
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            background: #E5F8ED;
+            color: #219653;
+        }
+
+        .er-pending {
+            background: #FFF4D6;
+            color: #B7791F;
+        }
+
+        .er-note {
+            margin-top: 15px;
+            color: #777D90;
+            font-size: 13px;
+        }
+
+        @media (max-width: 768px) {
+            .er-summary {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="fd-layout">
+
+        <!-- Sidebar -->
+        <aside class="fd-sidebar">
+
+            <div class="fd-brand">
+                <img src="images/nexora-logo.png" alt="NEXORA Logo">
+                <span>NEXORA</span>
+            </div>
+
+            <p class="fd-menu-label">MENU</p>
+
+            <nav class="fd-navigation">
+
+                <a href="freelancer-dashboard.html" class="fd-nav-link">
+                    Dashboard
+                </a>
+
+                <a href="find-projects.html" class="fd-nav-link">
+                    Find Projects
+                </a>
+
+                <a href="my-projects.html" class="fd-nav-link">
+                    My Projects
+                </a>
+
+                <a href="my-proposals.html" class="fd-nav-link">
+                    My Proposals
+                </a>
+
+                <a href="earnings.html" class="fd-nav-link active">
+                    Earnings
+                </a>
+
+                <a href="reviews.html" class="fd-nav-link">
+                    Reviews
+                </a>
+
+                <a href="my-profile.html" class="fd-nav-link">
+                    My Profile
+                </a>
+
+            </nav>
+
+            <a href="login.html" class="fd-logout">Log Out</a>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="fd-main">
+
+            <header class="fd-topbar">
+
+                <div>
+                    <h2>Earnings</h2>
+                    <p>Manage and track your project income.</p>
+                </div>
+
+                <div class="fd-user">
+                    <span>Freelancer</span>
+                </div>
+
+            </header>
+
+
+            <section class="er-content">
+
+                <div class="er-heading">
+
+                    <h1>My Earnings</h1>
+
+                    <p>
+                        Monitor your income, available balance
+                        and payment transactions.
+                    </p>
+
+                </div>
+
+
+                <!-- Earnings Summary -->
+                <div class="er-summary">
+
+                    <div class="er-card">
+
+                        <p>Total Earnings</p>
+
+                        <h2>Rs. 85,000</h2>
+
+                    </div>
+
+
+                    <div class="er-card">
+
+                        <p>Available Balance</p>
+
+                        <h2>Rs. 25,000</h2>
+
+                    </div>
+
+
+                    <div class="er-card">
+
+                        <p>Pending Payments</p>
+
+                        <h2>Rs. 15,000</h2>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Payment History -->
+                <h2 class="er-section-title">
+                    Payment History
+                </h2>
+
+                <div class="er-table-container">
+
+                    <table class="er-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>Project Name</th>
+                                <th>Client</th>
+                                <th>Amount</th>
+                                <th>Payment Date</th>
+                                <th>Status</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+
+                                <td>AI Portfolio Website</td>
+
+                                <td>Creative Minds</td>
+
+                                <td>Rs. 18,000</td>
+
+                                <td>20 Nov 2026</td>
+
+                                <td>
+                                    <span class="er-status">
+                                        Completed
+                                    </span>
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>Machine Learning Model</td>
+
+                                <td>DataTech Lanka</td>
+
+                                <td>Rs. 35,000</td>
+
+                                <td>18 Nov 2026</td>
+
+                                <td>
+                                    <span class="er-status">
+                                        Completed
+                                    </span>
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>AI Chatbot Development</td>
+
+                                <td>Tech Solutions</td>
+
+                                <td>Rs. 15,000</td>
+
+                                <td>Pending</td>
+
+                                <td>
+                                    <span class="er-status er-pending">
+                                        Pending
+                                    </span>
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>Data Analysis Project</td>
+
+                                <td>Business Lanka</td>
+
+                                <td>Rs. 17,000</td>
+
+                                <td>10 Nov 2026</td>
+
+                                <td>
+                                    <span class="er-status">
+                                        Completed
+                                    </span>
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p class="er-note">
+                    Note: These are sample payment records for the
+                    frontend demonstration. Actual payment information
+                    will be connected through the backend later.
+                </p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
+```

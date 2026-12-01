@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Proposals | NEXORA</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .pr-content {
+            padding: 30px;
+        }
+
+        .pr-heading {
+            margin-bottom: 25px;
+        }
+
+        .pr-heading h1 {
+            color: #151B35;
+            margin-bottom: 8px;
+        }
+
+        .pr-heading p {
+            color: #555B70;
+        }
+
+        .pr-summary {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .pr-summary-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .pr-summary-card p {
+            color: #555B70;
+            margin-bottom: 12px;
+        }
+
+        .pr-summary-card h2 {
+            color: #7357F6;
+            font-size: 27px;
+        }
+
+        .pr-section-title {
+            color: #151B35;
+            margin-bottom: 18px;
+        }
+
+        .pr-table-container {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            overflow-x: auto;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .pr-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        .pr-table th {
+            text-align: left;
+            padding: 16px 12px;
+            color: #555B70;
+            background: #F7F8FC;
+            font-size: 13px;
+        }
+
+        .pr-table td {
+            padding: 18px 12px;
+            border-bottom: 1px solid #EEEEF5;
+            color: #33384D;
+            font-size: 14px;
+        }
+
+        .pr-status {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .pr-pending {
+            background: #FFF4D6;
+            color: #B7791F;
+        }
+
+        .pr-accepted {
+            background: #E5F8ED;
+            color: #219653;
+        }
+
+        .pr-rejected {
+            background: #FDE8E8;
+            color: #D64545;
+        }
+
+        .pr-view-btn {
+            background: #7357F6;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .pr-view-btn:hover {
+            background: #4D27C8;
+        }
+
+        .pr-note {
+            color: #777D90;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 900px) {
+            .pr-summary {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .pr-summary {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="fd-layout">
+
+        <!-- Sidebar -->
+        <aside class="fd-sidebar">
+
+            <div class="fd-brand">
+                <img src="images/nexora-logo.png" alt="NEXORA Logo">
+                <span>NEXORA</span>
+            </div>
+
+            <p class="fd-menu-label">MENU</p>
+
+            <nav class="fd-navigation">
+
+                <a href="freelancer-dashboard.html" class="fd-nav-link">
+                    Dashboard
+                </a>
+
+                <a href="find-projects.html" class="fd-nav-link">
+                    Find Projects
+                </a>
+
+                <a href="my-projects.html" class="fd-nav-link">
+                    My Projects
+                </a>
+
+                <a href="my-proposals.html" class="fd-nav-link active">
+                    My Proposals
+                </a>
+
+                <a href="earnings.html" class="fd-nav-link">
+                    Earnings
+                </a>
+
+                <a href="reviews.html" class="fd-nav-link">
+                    Reviews
+                </a>
+
+                <a href="my-profile.html" class="fd-nav-link">
+                    My Profile
+                </a>
+
+            </nav>
+
+            <a href="login.html" class="fd-logout">Log Out</a>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="fd-main">
+
+            <header class="fd-topbar">
+
+                <div>
+                    <h2>My Proposals</h2>
+                    <p>Track the proposals you have submitted.</p>
+                </div>
+
+                <div class="fd-user">
+                    <span>Freelancer</span>
+                </div>
+
+            </header>
+
+
+            <section class="pr-content">
+
+                <div class="pr-heading">
+
+                    <h1>My Proposals</h1>
+
+                    <p>
+                        Manage your project applications and
+                        monitor their current status.
+                    </p>
+
+                </div>
+
+
+                <!-- Summary Cards -->
+                <div class="pr-summary">
+
+                    <div class="pr-summary-card">
+                        <p>Total Proposals</p>
+                        <h2>12</h2>
+                    </div>
+
+                    <div class="pr-summary-card">
+                        <p>Pending</p>
+                        <h2>05</h2>
+                    </div>
+
+                    <div class="pr-summary-card">
+                        <p>Accepted</p>
+                        <h2>04</h2>
+                    </div>
+
+                    <div class="pr-summary-card">
+                        <p>Rejected</p>
+                        <h2>03</h2>
+                    </div>
+
+                </div>
+
+
+                <!-- Proposal Table -->
+                <h2 class="pr-section-title">
+                    Submitted Proposals
+                </h2>
+
+                <div class="pr-table-container">
+
+                    <table class="pr-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>Project Name</th>
+                                <th>Proposed Budget</th>
+                                <th>Submission Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+
+                                <td>AI Chatbot Development</td>
+
+                                <td>Rs. 25,000</td>
+
+                                <td>25 Nov 2026</td>
+
+                                <td>
+                                    <span class="pr-status pr-pending">
+                                        Pending
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <button class="pr-view-btn">
+                                        View
+                                    </button>
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>Machine Learning Model</td>
+
+                                <td>Rs. 35,000</td>
+
+                                <td>22 Nov 2026</td>
+
+                                <td>
+                                    <span class="pr-status pr-accepted">
+                                        Accepted
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <button class="pr-view-btn">
+                                        View
+                                    </button>
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>AI Portfolio Website</td>
+
+                                <td>Rs. 18,000</td>
+
+                                <td>20 Nov 2026</td>
+
+                                <td>
+                                    <span class="pr-status pr-rejected">
+                                        Rejected
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <button class="pr-view-btn">
+                                        View
+                                    </button>
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>Data Analysis System</td>
+
+                                <td>Rs. 45,000</td>
+
+                                <td>18 Nov 2026</td>
+
+                                <td>
+                                    <span class="pr-status pr-pending">
+                                        Pending
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <button class="pr-view-btn">
+                                        View
+                                    </button>
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>AI Image Recognition</td>
+
+                                <td>Rs. 30,000</td>
+
+                                <td>15 Nov 2026</td>
+
+                                <td>
+                                    <span class="pr-status pr-accepted">
+                                        Accepted
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <button class="pr-view-btn">
+                                        View
+                                    </button>
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p class="pr-note">
+                    Note: The proposal information shown here is sample
+                    frontend data. It will be connected to the backend later.
+                </p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

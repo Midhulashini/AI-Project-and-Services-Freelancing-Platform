@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reports & Analytics | NEXORA</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #F7F8FC;
+            color: #20243A;
+        }
+
+        .ar-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+
+        .ar-sidebar {
+            width: 250px;
+            min-width: 250px;
+            background: #151B35;
+            color: white;
+            padding: 25px 18px;
+        }
+
+        .ar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 40px;
+            padding-left: 10px;
+        }
+
+        .ar-brand img {
+            width: 38px;
+            height: 38px;
+            object-fit: contain;
+        }
+
+        .ar-brand span {
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .ar-sidebar h4 {
+            color: #9299B5;
+            font-size: 11px;
+            letter-spacing: 1px;
+            margin: 25px 10px 12px;
+        }
+
+        .ar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .ar-nav a {
+            display: block;
+            text-decoration: none;
+            color: #C5C9DA;
+            padding: 13px 15px;
+            border-radius: 9px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .ar-nav a:hover,
+        .ar-nav a.ar-active {
+            background: #7357F6;
+            color: white;
+        }
+
+        /* Main Content */
+
+        .ar-main {
+            flex: 1;
+            min-width: 0;
+            padding: 35px;
+        }
+
+        .ar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .ar-header h1 {
+            margin: 0 0 8px;
+            font-size: 27px;
+        }
+
+        .ar-header p {
+            color: #777D91;
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .ar-admin {
+            background: white;
+            padding: 11px 18px;
+            border-radius: 10px;
+            font-weight: bold;
+            color: #7357F6;
+        }
+
+        /* Statistics */
+
+        .ar-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .ar-stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 13px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .ar-stat-card p {
+            color: #777D91;
+            font-size: 13px;
+            margin: 0 0 12px;
+        }
+
+        .ar-stat-card h2 {
+            margin: 0;
+            font-size: 27px;
+        }
+
+        .ar-stat-card span {
+            display: inline-block;
+            margin-top: 8px;
+            color: #7357F6;
+            font-size: 12px;
+        }
+
+        /* Report Grid */
+
+        .ar-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+            margin-bottom: 25px;
+        }
+
+        .ar-card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .ar-card h2 {
+            font-size: 18px;
+            margin: 0 0 8px;
+        }
+
+        .ar-description {
+            color: #9297A8;
+            font-size: 12px;
+            margin-bottom: 25px;
+        }
+
+        /* Bar Chart */
+
+        .ar-chart {
+            height: 220px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            gap: 15px;
+            padding: 10px 5px 0;
+            border-bottom: 1px solid #E8E8EF;
+        }
+
+        .ar-bar-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            height: 100%;
+            flex: 1;
+        }
+
+        .ar-bar {
+            width: 38px;
+            background: #7357F6;
+            border-radius: 7px 7px 0 0;
+            transition: 0.3s;
+        }
+
+        .ar-bar:hover {
+            opacity: 0.75;
+        }
+
+        .ar-bar-label {
+            font-size: 11px;
+            color: #777D91;
+            margin-top: 10px;
+            margin-bottom: 5px;
+        }
+
+        .ar-bar-value {
+            font-size: 11px;
+            color: #20243A;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        /* Project Distribution */
+
+        .ar-distribution {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+            margin-top: 25px;
+        }
+
+        .ar-distribution-item {
+            width: 100%;
+        }
+
+        .ar-distribution-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-bottom: 9px;
+        }
+
+        .ar-progress-bg {
+            height: 10px;
+            background: #EEEEF5;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .ar-progress-fill {
+            height: 100%;
+            border-radius: 20px;
+        }
+
+        .ar-fill-purple {
+            width: 65%;
+            background: #7357F6;
+        }
+
+        .ar-fill-cyan {
+            width: 45%;
+            background: #35C6E8;
+        }
+
+        .ar-fill-green {
+            width: 80%;
+            background: #36B37E;
+        }
+
+        .ar-fill-orange {
+            width: 30%;
+            background: #F0A43C;
+        }
+
+        /* Activity Table */
+
+        .ar-activity {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .ar-activity h2 {
+            font-size: 20px;
+            margin: 0 0 20px;
+        }
+
+        .ar-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .ar-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 550px;
+        }
+
+        .ar-table th {
+            text-align: left;
+            padding: 14px;
+            background: #F8F8FC;
+            color: #777D91;
+            font-size: 12px;
+        }
+
+        .ar-table td {
+            padding: 16px 14px;
+            border-bottom: 1px solid #EEEEF4;
+            font-size: 13px;
+        }
+
+        .ar-status {
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+        }
+
+        .ar-success {
+            background: #E4F8EC;
+            color: #219653;
+        }
+
+        .ar-pending {
+            background: #FFF3D9;
+            color: #C58A19;
+        }
+
+        .ar-download {
+            margin-top: 25px;
+            padding: 12px 20px;
+            background: #7357F6;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .ar-download:hover {
+            background: #5E43DB;
+        }
+
+        @media (max-width: 1000px) {
+            .ar-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .ar-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .ar-sidebar {
+                width: 190px;
+                min-width: 190px;
+            }
+
+            .ar-main {
+                padding: 20px;
+            }
+
+            .ar-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .ar-layout {
+                flex-direction: column;
+            }
+
+            .ar-sidebar {
+                width: 100%;
+            }
+
+            .ar-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="ar-layout">
+
+        <!-- Sidebar -->
+
+        <aside class="ar-sidebar">
+
+            <div class="ar-brand">
+                <img src="images/nexora-logo.png" alt="NEXORA Logo">
+                <span>NEXORA</span>
+            </div>
+
+            <h4>ADMIN MENU</h4>
+
+            <nav class="ar-nav">
+
+                <a href="admin-dashboard.html">Dashboard</a>
+
+                <a href="admin-users.html">User Management</a>
+
+                <a href="admin-projects.html">Project Management</a>
+
+                <a href="admin-skills.html">AI Skill Categories</a>
+
+                <a href="admin-services.html">AI Service Categories</a>
+
+                <a href="admin-disputes.html">Complaints & Disputes</a>
+
+                <a href="admin-reports.html" class="ar-active">
+                    Reports & Analytics
+                </a>
+
+                <a href="admin-settings.html">Settings</a>
+
+            </nav>
+
+            <h4>ACCOUNT</h4>
+
+            <nav class="ar-nav">
+                <a href="login.html">Logout</a>
+            </nav>
+
+        </aside>
+
+        <!-- Main Content -->
+
+        <main class="ar-main">
+
+            <header class="ar-header">
+
+                <div>
+                    <h1>Reports & Analytics</h1>
+                    <p>Analyze platform performance and monitor business activities.</p>
+                </div>
+
+                <div class="ar-admin">
+                    Administrator
+                </div>
+
+            </header>
+
+            <!-- Statistics -->
+
+            <section class="ar-stats">
+
+                <div class="ar-stat-card">
+                    <p>Total Users</p>
+                    <h2>1,250</h2>
+                    <span>Platform members</span>
+                </div>
+
+                <div class="ar-stat-card">
+                    <p>Total Projects</p>
+                    <h2>486</h2>
+                    <span>Projects posted</span>
+                </div>
+
+                <div class="ar-stat-card">
+                    <p>Completed Projects</p>
+                    <h2>325</h2>
+                    <span>Successfully delivered</span>
+                </div>
+
+                <div class="ar-stat-card">
+                    <p>Total Revenue</p>
+                    <h2>Rs. 2.4M</h2>
+                    <span>Platform revenue</span>
+                </div>
+
+            </section>
+
+            <!-- Charts -->
+
+            <section class="ar-grid">
+
+                <!-- Monthly Projects Chart -->
+
+                <div class="ar-card">
+
+                    <h2>Monthly Projects</h2>
+
+                    <p class="ar-description">
+                        Number of projects posted during the year.
+                    </p>
+
+                    <div class="ar-chart">
+
+                        <div class="ar-bar-group">
+                            <span class="ar-bar-value">25</span>
+                            <div class="ar-bar" style="height: 35%;"></div>
+                            <span class="ar-bar-label">Jan</span>
+                        </div>
+
+                        <div class="ar-bar-group">
+                            <span class="ar-bar-value">38</span>
+                            <div class="ar-bar" style="height: 50%;"></div>
+                            <span class="ar-bar-label">Feb</span>
+                        </div>
+
+                        <div class="ar-bar-group">
+                            <span class="ar-bar-value">45</span>
+                            <div class="ar-bar" style="height: 65%;"></div>
+                            <span class="ar-bar-label">Mar</span>
+                        </div>
+
+                        <div class="ar-bar-group">
+                            <span class="ar-bar-value">32</span>
+                            <div class="ar-bar" style="height: 45%;"></div>
+                            <span class="ar-bar-label">Apr</span>
+                        </div>
+
+                        <div class="ar-bar-group">
+                            <span class="ar-bar-value">55</span>
+                            <div class="ar-bar" style="height: 80%;"></div>
+                            <span class="ar-bar-label">May</span>
+                        </div>
+
+                        <div class="ar-bar-group">
+                            <span class="ar-bar-value">68</span>
+                            <div class="ar-bar" style="height: 100%;"></div>
+                            <span class="ar-bar-label">Jun</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Project Distribution -->
+
+                <div class="ar-card">
+
+                    <h2>Project Categories</h2>
+
+                    <p class="ar-description">
+                        Distribution of projects by category.
+                    </p>
+
+                    <div class="ar-distribution">
+
+                        <div class="ar-distribution-item">
+
+                            <div class="ar-distribution-info">
+                                <span>Web Development</span>
+                                <strong>65%</strong>
+                            </div>
+
+                            <div class="ar-progress-bg">
+                                <div class="ar-progress-fill ar-fill-purple"></div>
+                            </div>
+
+                        </div>
+
+                        <div class="ar-distribution-item">
+
+                            <div class="ar-distribution-info">
+                                <span>Artificial Intelligence</span>
+                                <strong>45%</strong>
+                            </div>
+
+                            <div class="ar-progress-bg">
+                                <div class="ar-progress-fill ar-fill-cyan"></div>
+                            </div>
+
+                        </div>
+
+                        <div class="ar-distribution-item">
+
+                            <div class="ar-distribution-info">
+                                <span>UI/UX Design</span>
+                                <strong>80%</strong>
+                            </div>
+
+                            <div class="ar-progress-bg">
+                                <div class="ar-progress-fill ar-fill-green"></div>
+                            </div>
+
+                        </div>
+
+                        <div class="ar-distribution-item">
+
+                            <div class="ar-distribution-info">
+                                <span>Data Science</span>
+                                <strong>30%</strong>
+                            </div>
+
+                            <div class="ar-progress-bg">
+                                <div class="ar-progress-fill ar-fill-orange"></div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Recent Activities -->
+
+            <section class="ar-activity">
+
+                <h2>Recent Platform Activities</h2>
+
+                <div class="ar-table-wrapper">
+
+                    <table class="ar-table">
+
+                        <thead>
+                            <tr>
+                                <th>ACTIVITY</th>
+                                <th>USER</th>
+                                <th>DATE</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>New Project Posted</td>
+                                <td>Michael King</td>
+                                <td>2026-11-28</td>
+                                <td>
+                                    <span class="ar-status ar-success">Completed</span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>New Freelancer Registered</td>
+                                <td>Sarah Miller</td>
+                                <td>2026-11-27</td>
+                                <td>
+                                    <span class="ar-status ar-success">Completed</span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>Payment Processing</td>
+                                <td>Daniel White</td>
+                                <td>2026-11-26</td>
+                                <td>
+                                    <span class="ar-status ar-pending">Pending</span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>Project Completed</td>
+                                <td>Emily Wilson</td>
+                                <td>2026-11-25</td>
+                                <td>
+                                    <span class="ar-status ar-success">Completed</span>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <button class="ar-download" onclick="downloadReport()">
+                    Download Report
+                </button>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script>
+
+        function downloadReport() {
+
+            const report = `
+NEXORA PLATFORM REPORT
+=====================
+
+Total Users: 1250
+Total Projects: 486
+Completed Projects: 325
+Total Revenue: Rs. 2.4M
+
+Monthly Projects:
+January: 25
+February: 38
+March: 45
+April: 32
+May: 55
+June: 68
+
+Project Categories:
+Web Development: 65%
+Artificial Intelligence: 45%
+UI/UX Design: 80%
+Data Science: 30%
+
+Note: This report contains sample demonstration data.
+            `;
+
+            const blob = new Blob([report], {
+                type: "text/plain"
+            });
+
+            const url = URL.createObjectURL(blob);
+
+            const link = document.createElement("a");
+
+            link.href = url;
+            link.download = "NEXORA-Platform-Report.txt";
+
+            link.click();
+
+            URL.revokeObjectURL(url);
+
+        }
+
+    </script>
+
+</body>
+</html>

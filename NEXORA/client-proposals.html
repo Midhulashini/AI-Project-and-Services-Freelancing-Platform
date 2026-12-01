@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Proposals | NEXORA</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .cpr-sidebar {
+            width: 250px;
+            min-width: 250px;
+            background: #151B35;
+            min-height: 100vh;
+            padding: 30px 18px;
+        }
+
+        .cpr-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .cpr-nav a {
+            display: block;
+            padding: 14px 16px;
+            color: #c5c9d8;
+            text-decoration: none;
+            border-radius: 9px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .cpr-nav a:hover,
+        .cpr-nav a.active {
+            background: #7357F6;
+            color: white;
+        }
+
+        .cpr-nav .logout {
+            margin-top: 25px;
+            border-top: 1px solid #343a55;
+            padding-top: 22px;
+        }
+
+        .cpr-container {
+            padding: 25px;
+        }
+
+        .cpr-heading {
+            margin-bottom: 25px;
+        }
+
+        .cpr-heading p {
+            color: #777;
+            margin-top: 7px;
+            font-size: 14px;
+        }
+
+        .cpr-stats {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-bottom: 28px;
+        }
+
+        .cpr-stat {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+        }
+
+        .cpr-stat p {
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .cpr-stat h2 {
+            font-size: 26px;
+            color: #151B35;
+        }
+
+        .cpr-section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+        }
+
+        .cpr-section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .cpr-section-header h2 {
+            color: #151B35;
+            font-size: 19px;
+        }
+
+        .cpr-filters {
+            display: flex;
+            gap: 10px;
+        }
+
+        .cpr-filters input,
+        .cpr-filters select {
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            outline: none;
+            font-size: 13px;
+        }
+
+        .cpr-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .cpr-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 950px;
+        }
+
+        .cpr-table th {
+            text-align: left;
+            background: #f7f7fc;
+            padding: 15px;
+            color: #666;
+            font-size: 13px;
+        }
+
+        .cpr-table td {
+            padding: 17px 15px;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+            color: #444;
+        }
+
+        .cpr-table td strong {
+            color: #20243A;
+        }
+
+        .cpr-freelancer {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cpr-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #eeeaff;
+            color: #7357F6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        .cpr-status {
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .cpr-pending {
+            background: #fff4dc;
+            color: #d99a20;
+        }
+
+        .cpr-accepted {
+            background: #e5f8ed;
+            color: #24965a;
+        }
+
+        .cpr-rejected {
+            background: #ffe8e8;
+            color: #dc4545;
+        }
+
+        .cpr-assigned {
+            background: #e6efff;
+            color: #3266c5;
+        }
+
+        .cpr-actions {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .cpr-actions button {
+            border: none;
+            padding: 8px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .cpr-actions button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .cpr-view {
+            background: #eeeaff;
+            color: #7357F6;
+        }
+
+        .cpr-accept {
+            background: #e5f8ed;
+            color: #24965a;
+        }
+
+        .cpr-reject {
+            background: #ffe8e8;
+            color: #dc4545;
+        }
+
+        .cpr-assign {
+            background: #7357F6;
+            color: white;
+        }
+
+        .cpr-empty {
+            display: none;
+            text-align: center;
+            padding: 25px;
+            color: #777;
+        }
+
+        .cpr-assignment-info {
+            background: #f1f4ff;
+            border-left: 4px solid #7357F6;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 22px;
+            color: #424968;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 1100px) {
+            .cpr-stats {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .cpr-sidebar {
+                width: 100%;
+                min-width: 100%;
+                min-height: auto;
+            }
+
+            .cpr-nav {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .cpr-section-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .cpr-filters {
+                flex-wrap: wrap;
+            }
+
+            .cpr-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="fd-layout">
+
+        <!-- Sidebar -->
+        <aside class="cpr-sidebar">
+
+            <div class="fd-brand">
+                <img src="images/nexora-logo.png" alt="NEXORA Logo">
+                <span>NEXORA</span>
+            </div>
+
+            <nav class="cpr-nav">
+
+                <a href="client-dashboard.html">Dashboard</a>
+
+                <a href="post-project.html">Post a Project</a>
+
+                <a href="client-projects.html">My Projects</a>
+
+                <a href="client-proposals.html" class="active">Proposals</a>
+
+                <a href="client-tracking.html">Project Tracking</a>
+
+                <a href="client-payments.html">Payments</a>
+
+                <a href="client-reviews.html">Reviews</a>
+
+                <a href="login.html" class="logout">Logout</a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="fd-main">
+
+            <header class="fd-topbar">
+                <div>
+                    <h1>Freelancer Proposals</h1>
+                    <p>Review proposals and select the best freelancer for your projects.</p>
+                </div>
+            </header>
+
+
+            <div class="cpr-container">
+
+                <div class="cpr-heading">
+                    <h2>Proposal Overview</h2>
+                    <p>Compare freelancer offers and manage project assignments.</p>
+                </div>
+
+
+                <!-- Statistics -->
+                <section class="cpr-stats">
+
+                    <div class="cpr-stat">
+                        <p>Total Proposals</p>
+                        <h2 id="totalCount">08</h2>
+                    </div>
+
+                    <div class="cpr-stat">
+                        <p>Pending</p>
+                        <h2 id="pendingCount">05</h2>
+                    </div>
+
+                    <div class="cpr-stat">
+                        <p>Accepted</p>
+                        <h2 id="acceptedCount">02</h2>
+                    </div>
+
+                    <div class="cpr-stat">
+                        <p>Rejected</p>
+                        <h2 id="rejectedCount">01</h2>
+                    </div>
+
+                    <div class="cpr-stat">
+                        <p>Assigned</p>
+                        <h2 id="assignedCount">00</h2>
+                    </div>
+
+                </section>
+
+
+                <!-- Proposal Management -->
+                <section class="cpr-section">
+
+                    <div class="cpr-assignment-info">
+
+                        <strong>Freelancer Selection & Project Assignment</strong>
+                        <br>
+
+                        Accept a suitable proposal first. Then click Assign to assign the freelancer to the project.
+
+                        Other pending proposals for the same project will automatically be rejected.
+
+                    </div>
+
+
+                    <div class="cpr-section-header">
+
+                        <h2>Received Proposals</h2>
+
+                        <div class="cpr-filters">
+
+                            <input
+                                type="text"
+                                id="proposalSearch"
+                                placeholder="Search freelancer or project..."
+                            >
+
+                            <select id="statusFilter">
+
+                                <option value="all">All Status</option>
+
+                                <option value="Pending">Pending</option>
+
+                                <option value="Accepted">Accepted</option>
+
+                                <option value="Rejected">Rejected</option>
+
+                                <option value="Assigned">Assigned</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="cpr-table-wrapper">
+
+                        <table class="cpr-table">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Freelancer</th>
+                                    <th>Project</th>
+                                    <th>Proposed Budget</th>
+                                    <th>Delivery Time</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody id="proposalTable">
+
+                                <!-- Proposal 1 -->
+                                <tr>
+                                    <td>
+                                        <div class="cpr-freelancer">
+                                            <div class="cpr-avatar">JS</div>
+                                            <strong>John Smith</strong>
+                                        </div>
+                                    </td>
+
+                                    <td>AI Chatbot Development</td>
+
+                                    <td>Rs. 45,000</td>
+
+                                    <td>20 Days</td>
+
+                                    <td>
+                                        <span class="cpr-status cpr-pending">Pending</span>
+                                    </td>
+
+                                    <td>
+                                        <div class="cpr-actions">
+                                            <button class="cpr-view">View</button>
+                                            <button class="cpr-accept">Accept</button>
+                                            <button class="cpr-reject">Reject</button>
+                                        </div>
+                                    </td>
+                                </tr>
+
+
+                                <!-- Proposal 2 -->
+                                <tr>
+                                    <td>
+                                        <div class="cpr-freelancer">
+                                            <div class="cpr-avatar">SJ</div>
+                                            <strong>Sarah Johnson</strong>
+                                        </div>
+                                    </td>
+
+                                    <td>Machine Learning Website</td>
+
+                                    <td>Rs. 60,000</td>
+
+                                    <td>30 Days</td>
+
+                                    <td>
+                                        <span class="cpr-status cpr-accepted">Accepted</span>
+                                    </td>
+
+                                    <td>
+                                        <div class="cpr-actions">
+                                            <button class="cpr-view">View</button>
+                                            <button class="cpr-assign">Assign</button>
+                                        </div>
+                                    </td>
+                                </tr>
+
+
+                                <!-- Proposal 3 -->
+                                <tr>
+                                    <td>
+                                        <div class="cpr-freelancer">
+                                            <div class="cpr-avatar">DW</div>
+                                            <strong>David Wilson</strong>
+                                        </div>
+                                    </td>
+
+                                    <td>Data Analysis System</td>
+
+                                    <td>Rs. 35,000</td>
+
+                                    <td>15 Days</td>
+
+                                    <td>
+                                        <span class="cpr-status cpr-pending">Pending</span>
+                                    </td>
+
+                                    <td>
+                                        <div class="cpr-actions">
+                                            <button class="cpr-view">View</button>
+                                            <button class="cpr-accept">Accept</button>
+                                            <button class="cpr-reject">Reject</button>
+                                        </div>
+                                    </td>
+                                </tr>
+
+
+                                <!-- Proposal 4 -->
+                                <tr>
+                                    <td>
+                                        <div class="cpr-freelancer">
+                                            <div class="cpr-avatar">EB</div>
+                                            <strong>Emily Brown</strong>
+                                        </div>
+                                    </td>
+
+                                    <td>E-Commerce AI Platform</td>
+
+                                    <td>Rs. 75,000</td>
+
+                                    <td>35 Days</td>
+
+                                    <td>
+                                        <span class="cpr-status cpr-rejected">Rejected</span>
+                                    </td>
+
+                                    <td>
+                                        <div class="cpr-actions">
+                                            <button class="cpr-view">View</button>
+                                        </div>
+                                    </td>
+                                </tr>
+
+
+                                <!-- Proposal 5 -->
+                                <tr>
+                                    <td>
+                                        <div class="cpr-freelancer">
+                                            <div class="cpr-avatar">MK</div>
+                                            <strong>Michael King</strong>
+                                        </div>
+                                    </td>
+
+                                    <td>Smart IoT Monitoring</td>
+
+                                    <td>Rs. 55,000</td>
+
+                                    <td>25 Days</td>
+
+                                    <td>
+                                        <span class="cpr-status cpr-pending">Pending</span>
+                                    </td>
+
+                                    <td>
+                                        <div class="cpr-actions">
+                                            <button class="cpr-view">View</button>
+                                            <button class="cpr-accept">Accept</button>
+                                            <button class="cpr-reject">Reject</button>
+                                        </div>
+                                    </td>
+                                </tr>
+
+
+                                <!-- Proposal 6 -->
+                                <tr>
+                                    <td>
+                                        <div class="cpr-freelancer">
+                                            <div class="cpr-avatar">AL</div>
+                                            <strong>Anna Lee</strong>
+                                        </div>
+                                    </td>
+
+                                    <td>Mobile AI Application</td>
+
+                                    <td>Rs. 40,000</td>
+
+                                    <td>18 Days</td>
+
+                                    <td>
+                                        <span class="cpr-status cpr-accepted">Accepted</span>
+                                    </td>
+
+                                    <td>
+                                        <div class="cpr-actions">
+                                            <button class="cpr-view">View</button>
+                                            <button class="cpr-assign">Assign</button>
+                                        </div>
+                                    </td>
+                                </tr>
+
+
+                                <!-- Proposal 7 -->
+                                <tr>
+                                    <td>
+                                        <div class="cpr-freelancer">
+                                            <div class="cpr-avatar">RT</div>
+                                            <strong>Robert Taylor</strong>
+                                        </div>
+                                    </td>
+
+                                    <td>AI Chatbot Development</td>
+
+                                    <td>Rs. 48,000</td>
+
+                                    <td>22 Days</td>
+
+                                    <td>
+                                        <span class="cpr-status cpr-pending">Pending</span>
+                                    </td>
+
+                                    <td>
+                                        <div class="cpr-actions">
+                                            <button class="cpr-view">View</button>
+                                            <button class="cpr-accept">Accept</button>
+                                            <button class="cpr-reject">Reject</button>
+                                        </div>
+                                    </td>
+                                </tr>
+
+
+                                <!-- Proposal 8 -->
+                                <tr>
+                                    <td>
+                                        <div class="cpr-freelancer">
+                                            <div class="cpr-avatar">LM</div>
+                                            <strong>Lisa Martin</strong>
+                                        </div>
+                                    </td>
+
+                                    <td>Data Analysis System</td>
+
+                                    <td>Rs. 38,000</td>
+
+                                    <td>17 Days</td>
+
+                                    <td>
+                                        <span class="cpr-status cpr-pending">Pending</span>
+                                    </td>
+
+                                    <td>
+                                        <div class="cpr-actions">
+                                            <button class="cpr-view">View</button>
+                                            <button class="cpr-accept">Accept</button>
+                                            <button class="cpr-reject">Reject</button>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+
+                        <p class="cpr-empty" id="emptyMessage">
+                            No proposals found.
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script>
+
+        const proposalTable = document.getElementById("proposalTable");
+
+
+        // Update proposal statistics
+        function updateProposalCounts() {
+
+            const rows = Array.from(proposalTable.rows);
+
+            let pending = 0;
+            let accepted = 0;
+            let rejected = 0;
+            let assigned = 0;
+
+            rows.forEach(row => {
+
+                const status = row.cells[4].textContent.trim();
+
+                if (status === "Pending") pending++;
+                if (status === "Accepted") accepted++;
+                if (status === "Rejected") rejected++;
+                if (status === "Assigned") assigned++;
+
+            });
+
+            document.getElementById("totalCount").textContent =
+                String(rows.length).padStart(2, "0");
+
+            document.getElementById("pendingCount").textContent =
+                String(pending).padStart(2, "0");
+
+            document.getElementById("acceptedCount").textContent =
+                String(accepted).padStart(2, "0");
+
+            document.getElementById("rejectedCount").textContent =
+                String(rejected).padStart(2, "0");
+
+            document.getElementById("assignedCount").textContent =
+                String(assigned).padStart(2, "0");
+
+        }
+
+
+        // Change proposal status
+        function changeStatus(row, status) {
+
+            const statusCell = row.cells[4];
+
+            if (status === "Pending") {
+                statusCell.innerHTML =
+                    '<span class="cpr-status cpr-pending">Pending</span>';
+            }
+
+            if (status === "Accepted") {
+                statusCell.innerHTML =
+                    '<span class="cpr-status cpr-accepted">Accepted</span>';
+            }
+
+            if (status === "Rejected") {
+                statusCell.innerHTML =
+                    '<span class="cpr-status cpr-rejected">Rejected</span>';
+            }
+
+            if (status === "Assigned") {
+                statusCell.innerHTML =
+                    '<span class="cpr-status cpr-assigned">Assigned</span>';
+            }
+
+        }
+
+
+        // Update action buttons according to status
+        function updateButtons(row, status) {
+
+            const actions = row.cells[5];
+
+            if (status === "Pending") {
+
+                actions.innerHTML = `
+                    <div class="cpr-actions">
+                        <button class="cpr-view">View</button>
+                        <button class="cpr-accept">Accept</button>
+                        <button class="cpr-reject">Reject</button>
+                    </div>
+                `;
+
+            }
+
+            if (status === "Accepted") {
+
+                actions.innerHTML = `
+                    <div class="cpr-actions">
+                        <button class="cpr-view">View</button>
+                        <button class="cpr-assign">Assign</button>
+                    </div>
+                `;
+
+            }
+
+            if (status === "Rejected") {
+
+                actions.innerHTML = `
+                    <div class="cpr-actions">
+                        <button class="cpr-view">View</button>
+                    </div>
+                `;
+
+            }
+
+            if (status === "Assigned") {
+
+                actions.innerHTML = `
+                    <div class="cpr-actions">
+                        <button class="cpr-view">View</button>
+                        <button disabled>Assigned ✓</button>
+                    </div>
+                `;
+
+            }
+
+        }
+
+
+        // Search and filter proposals
+        function filterProposals() {
+
+            const searchValue = document
+                .getElementById("proposalSearch")
+                .value.toLowerCase();
+
+            const statusValue = document
+                .getElementById("statusFilter")
+                .value;
+
+            let visibleCount = 0;
+
+            Array.from(proposalTable.rows).forEach(row => {
+
+                const freelancer =
+                    row.cells[0].textContent.toLowerCase();
+
+                const project =
+                    row.cells[1].textContent.toLowerCase();
+
+                const status =
+                    row.cells[4].textContent.trim();
+
+                const matchesSearch =
+                    freelancer.includes(searchValue) ||
+                    project.includes(searchValue);
+
+                const matchesStatus =
+                    statusValue === "all" ||
+                    status === statusValue;
+
+                const showRow =
+                    matchesSearch && matchesStatus;
+
+                row.style.display = showRow ? "" : "none";
+
+                if (showRow) visibleCount++;
+
+            });
+
+            document.getElementById("emptyMessage").style.display =
+                visibleCount === 0 ? "block" : "none";
+
+        }
+
+
+        document.getElementById("proposalSearch")
+            .addEventListener("input", filterProposals);
+
+        document.getElementById("statusFilter")
+            .addEventListener("change", filterProposals);
+
+
+        // Proposal actions
+        proposalTable.addEventListener("click", function (event) {
+
+            const button = event.target;
+
+            const row = button.closest("tr");
+
+            if (!row) return;
+
+
+            const freelancer =
+                row.cells[0].textContent.trim();
+
+            const project =
+                row.cells[1].textContent.trim();
+
+            const currentStatus =
+                row.cells[4].textContent.trim();
+
+
+            // View proposal
+            if (button.classList.contains("cpr-view")) {
+
+                alert(
+                    "FREELANCER PROPOSAL DETAILS\n\n" +
+                    "Freelancer: " + freelancer + "\n" +
+                    "Project: " + project + "\n" +
+                    "Proposed Budget: " + row.cells[2].textContent + "\n" +
+                    "Delivery Time: " + row.cells[3].textContent + "\n" +
+                    "Status: " + currentStatus
+                );
+
+            }
+
+
+            // Accept proposal
+            if (button.classList.contains("cpr-accept")) {
+
+                if (currentStatus !== "Pending") return;
+
+                const confirmation = confirm(
+                    "Are you sure you want to accept " +
+                    freelancer + "'s proposal for " + project + "?"
+                );
+
+                if (confirmation) {
+
+                    changeStatus(row, "Accepted");
+
+                    updateButtons(row, "Accepted");
+
+                    updateProposalCounts();
+
+                    filterProposals();
+
+                    alert(
+                        "Proposal accepted successfully!\n\n" +
+                        "You can now assign this freelancer to the project."
+                    );
+
+                }
+
+            }
+
+
+            // Reject proposal
+            if (button.classList.contains("cpr-reject")) {
+
+                if (currentStatus !== "Pending") return;
+
+                const confirmation = confirm(
+                    "Are you sure you want to reject " +
+                    freelancer + "'s proposal?"
+                );
+
+                if (confirmation) {
+
+                    changeStatus(row, "Rejected");
+
+                    updateButtons(row, "Rejected");
+
+                    updateProposalCounts();
+
+                    filterProposals();
+
+                }
+
+            }
+
+
+            // Assign freelancer
+            if (button.classList.contains("cpr-assign")) {
+
+                if (currentStatus !== "Accepted") return;
+
+                const confirmation = confirm(
+                    "CONFIRM PROJECT ASSIGNMENT\n\n" +
+                    "Project: " + project + "\n" +
+                    "Selected Freelancer: " + freelancer + "\n" +
+                    "Budget: " + row.cells[2].textContent + "\n" +
+                    "Delivery: " + row.cells[3].textContent +
+                    "\n\nDo you want to assign this project?"
+                );
+
+                if (confirmation) {
+
+                    // Assign selected freelancer
+                    changeStatus(row, "Assigned");
+
+                    updateButtons(row, "Assigned");
+
+
+                    // Reject other pending proposals for the same project
+                    Array.from(proposalTable.rows).forEach(otherRow => {
+
+                        if (
+                            otherRow !== row &&
+                            otherRow.cells[1].textContent.trim() === project &&
+                            otherRow.cells[4].textContent.trim() === "Pending"
+                        ) {
+
+                            changeStatus(otherRow, "Rejected");
+
+                            updateButtons(otherRow, "Rejected");
+
+                        }
+
+                    });
+
+
+                    updateProposalCounts();
+
+                    filterProposals();
+
+                    alert(
+                        "PROJECT ASSIGNED SUCCESSFULLY!\n\n" +
+                        "Project: " + project + "\n" +
+                        "Freelancer: " + freelancer +
+                        "\n\nThe freelancer has been selected for this project."
+                    );
+
+                }
+
+            }
+
+        });
+
+
+        // Initialize statistics
+        updateProposalCounts();
+
+    </script>
+
+</body>
+
+</html>

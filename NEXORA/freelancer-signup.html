@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Freelancer Registration | NEXORA</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="freelancer-container">
+
+        <!-- HEADER -->
+
+        <header class="freelancer-header">
+
+            <div class="signup-logo">
+                <img src="images/nexora-logo.png" alt="NEXORA Logo">
+                <h2>NEXORA</h2>
+            </div>
+
+            <a href="signup.html">← Back to Sign Up</a>
+
+        </header>
+
+
+        <!-- PAGE INTRODUCTION -->
+
+        <section class="freelancer-intro">
+
+            <h1>FREELANCER REGISTRATION</h1>
+
+            <p>
+                Create your professional profile and start discovering AI opportunities.
+            </p>
+
+        </section>
+
+
+        <!-- REGISTRATION FORM -->
+
+        <form id="freelancerForm">
+
+            <!-- PERSONAL INFORMATION -->
+
+            <h2>Personal Information</h2>
+
+            <div class="registration-grid">
+
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName"
+                        placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email"
+                        placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone"
+                        placeholder="Enter your phone number" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input type="text" id="location"
+                        placeholder="Enter your location" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password"
+                        placeholder="Create a password" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword"
+                        placeholder="Confirm your password" required>
+                </div>
+
+                <!-- PROFILE PICTURE -->
+
+                <div class="form-group">
+                    <label for="profilePicture">Profile Picture</label>
+                    <input type="file" id="profilePicture"
+                        accept="image/*">
+                </div>
+
+            </div>
+
+
+            <!-- PROFESSIONAL INFORMATION -->
+
+            <h2 class="professional-heading">
+                Professional Information
+            </h2>
+
+            <div class="registration-grid">
+
+                <div class="form-group">
+                    <label for="professionalTitle">Professional Title</label>
+                    <input type="text" id="professionalTitle"
+                        placeholder="e.g. AI Developer">
+                </div>
+
+                <div class="form-group">
+                    <label for="experience">Experience Level</label>
+
+                    <select id="experience">
+
+                        <option value="">Select Experience Level</option>
+                        <option>Beginner</option>
+                        <option>Intermediate</option>
+                        <option>Experienced</option>
+                        <option>Expert</option>
+
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="skills">AI Skills</label>
+                    <input type="text" id="skills"
+                        placeholder="e.g. Machine Learning, Python">
+                </div>
+
+                <div class="form-group">
+                    <label for="portfolio">Portfolio URL</label>
+                    <input type="url" id="portfolio"
+                        placeholder="Enter your portfolio link">
+                </div>
+
+            </div>
+
+
+            <!-- PROFESSIONAL BIO -->
+
+            <div class="form-group professional-bio">
+
+                <label for="bio">Professional Bio</label>
+
+                <textarea id="bio"
+                    placeholder="Tell us about your experience and skills..."></textarea>
+
+            </div>
+
+
+            <!-- AI SKILLS SELECTION -->
+
+            <h2 class="professional-heading">
+                AI Skills & Expertise
+            </h2>
+
+            <p class="skills-description">
+                Select the AI technologies and skills you are familiar with.
+            </p>
+
+            <div class="skills-selection">
+
+                <label>
+                    <input type="checkbox" name="aiSkills" value="Python">
+                    Python
+                </label>
+
+                <label>
+                    <input type="checkbox" name="aiSkills" value="Machine Learning">
+                    Machine Learning
+                </label>
+
+                <label>
+                    <input type="checkbox" name="aiSkills" value="Deep Learning">
+                    Deep Learning
+                </label>
+
+                <label>
+                    <input type="checkbox" name="aiSkills" value="Natural Language Processing">
+                    Natural Language Processing
+                </label>
+
+                <label>
+                    <input type="checkbox" name="aiSkills" value="Computer Vision">
+                    Computer Vision
+                </label>
+
+                <label>
+                    <input type="checkbox" name="aiSkills" value="Generative AI">
+                    Generative AI
+                </label>
+
+                <label>
+                    <input type="checkbox" name="aiSkills" value="Data Science">
+                    Data Science
+                </label>
+
+                <label>
+                    <input type="checkbox" name="aiSkills" value="Chatbot Development">
+                    Chatbot Development
+                </label>
+
+                <label>
+                    <input type="checkbox" name="aiSkills" value="AI Automation">
+                    AI Automation
+                </label>
+
+                <label>
+                    <input type="checkbox" name="aiSkills" value="Web Development">
+                    Web Development
+                </label>
+
+            </div>
+
+
+            <!-- SUBMIT BUTTON -->
+
+            <button type="submit">
+                Create Freelancer Account
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

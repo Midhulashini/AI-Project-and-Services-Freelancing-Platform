@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My AI Skills | NEXORA</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .ms-page {
+            display: flex;
+            min-height: 100vh;
+            background: #f5f6fc;
+            font-family: Arial, sans-serif;
+            color: #20243a;
+        }
+
+        .ms-sidebar {
+            width: 250px;
+            background: #151b35;
+            color: white;
+            padding: 28px 18px;
+            flex-shrink: 0;
+        }
+
+        .ms-brand {
+            font-size: 25px;
+            font-weight: bold;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .ms-brand span {
+            color: #8b78ff;
+        }
+
+        .ms-menu-title {
+            color: #929bb8;
+            font-size: 12px;
+            margin: 20px 12px 12px;
+            text-transform: uppercase;
+        }
+
+        .ms-sidebar a {
+            display: block;
+            color: #d5d9e8;
+            text-decoration: none;
+            padding: 13px 14px;
+            margin-bottom: 7px;
+            border-radius: 9px;
+            font-size: 14px;
+        }
+
+        .ms-sidebar a:hover,
+        .ms-sidebar a.ms-active {
+            background: #7357f6;
+            color: white;
+        }
+
+        .ms-main {
+            flex: 1;
+            padding: 35px;
+            min-width: 0;
+        }
+
+        .ms-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+
+        .ms-header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .ms-header p {
+            color: #777d91;
+            font-size: 14px;
+        }
+
+        .ms-profile {
+            background: white;
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-weight: bold;
+            color: #7357f6;
+        }
+
+        .ms-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .ms-stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 14px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+        }
+
+        .ms-stat-card p {
+            color: #777d91;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .ms-stat-card h2 {
+            font-size: 27px;
+            color: #7357f6;
+        }
+
+        .ms-content {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .ms-panel {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+        }
+
+        .ms-panel h2 {
+            font-size: 19px;
+            margin-bottom: 20px;
+        }
+
+        .ms-form-group {
+            margin-bottom: 17px;
+        }
+
+        .ms-form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .ms-form-group input,
+        .ms-form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e0e2ed;
+            border-radius: 8px;
+            outline: none;
+            font-size: 13px;
+        }
+
+        .ms-form-group input:focus,
+        .ms-form-group select:focus {
+            border-color: #7357f6;
+        }
+
+        .ms-btn {
+            width: 100%;
+            border: none;
+            background: #7357f6;
+            color: white;
+            padding: 13px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .ms-btn:hover {
+            background: #6045df;
+        }
+
+        .ms-list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .ms-search {
+            padding: 11px 13px;
+            border: 1px solid #e0e2ed;
+            border-radius: 8px;
+            outline: none;
+            width: 210px;
+        }
+
+        .ms-skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .ms-skill-card {
+            border: 1px solid #ececf4;
+            padding: 18px;
+            border-radius: 12px;
+        }
+
+        .ms-skill-card h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .ms-category {
+            display: inline-block;
+            background: #f0edff;
+            color: #7357f6;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 11px;
+            margin-bottom: 13px;
+        }
+
+        .ms-level {
+            color: #777d91;
+            font-size: 13px;
+            margin-bottom: 13px;
+        }
+
+        .ms-progress {
+            height: 7px;
+            background: #eeeef5;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .ms-progress span {
+            display: block;
+            height: 100%;
+            background: #7357f6;
+            border-radius: 10px;
+        }
+
+        .ms-card-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .ms-edit,
+        .ms-delete {
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .ms-edit {
+            background: #eeeaff;
+            color: #7357f6;
+        }
+
+        .ms-delete {
+            background: #ffecec;
+            color: #e34d4d;
+        }
+
+        .ms-empty {
+            color: #888;
+            text-align: center;
+            padding: 30px;
+            grid-column: 1 / -1;
+        }
+
+        .ms-note {
+            margin-top: 20px;
+            background: #f0edff;
+            color: #6552c8;
+            padding: 13px;
+            border-radius: 9px;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 1000px) {
+            .ms-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .ms-sidebar {
+                width: 190px;
+            }
+
+            .ms-main {
+                padding: 20px;
+            }
+
+            .ms-stats,
+            .ms-skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .ms-header,
+            .ms-list-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .ms-search {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="ms-page">
+
+    <!-- Sidebar -->
+    <aside class="ms-sidebar">
+
+        <div class="ms-brand">NEX<span>ORA</span></div>
+
+        <p class="ms-menu-title">Freelancer Menu</p>
+
+        <a href="freelancer-dashboard.html">Dashboard</a>
+        <a href="my-profile.html">My Profile</a>
+        <a href="my-skills.html" class="ms-active">My AI Skills</a>
+        <a href="find-projects.html">Find Projects</a>
+        <a href="my-projects.html">My Projects</a>
+        <a href="my-proposals.html">My Proposals</a>
+        <a href="earnings.html">Earnings</a>
+        <a href="reviews.html">Reviews</a>
+
+        <p class="ms-menu-title">Account</p>
+        <a href="index.html">Logout</a>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="ms-main">
+
+        <header class="ms-header">
+            <div>
+                <h1>My AI Skills</h1>
+                <p>Manage your artificial intelligence skills and expertise.</p>
+            </div>
+
+            <div class="ms-profile">Freelancer Account</div>
+        </header>
+
+        <!-- Statistics -->
+        <section class="ms-stats">
+
+            <div class="ms-stat-card">
+                <p>Total Skills</p>
+                <h2 id="ms-total">4</h2>
+            </div>
+
+            <div class="ms-stat-card">
+                <p>Advanced Skills</p>
+                <h2 id="ms-advanced">2</h2>
+            </div>
+
+            <div class="ms-stat-card">
+                <p>Skill Categories</p>
+                <h2 id="ms-categories">4</h2>
+            </div>
+
+        </section>
+
+        <section class="ms-content">
+
+            <!-- Add Skill Form -->
+            <div class="ms-panel">
+
+                <h2 id="ms-form-title">Add New Skill</h2>
+
+                <form id="ms-skill-form">
+
+                    <div class="ms-form-group">
+                        <label for="ms-name">Skill Name</label>
+                        <input type="text" id="ms-name"
+                               placeholder="Example: Python" required>
+                    </div>
+
+                    <div class="ms-form-group">
+                        <label for="ms-category">Skill Category</label>
+
+                        <select id="ms-category" required>
+                            <option value="">Select Category</option>
+                            <option>Machine Learning</option>
+                            <option>Deep Learning</option>
+                            <option>Natural Language Processing</option>
+                            <option>Computer Vision</option>
+                            <option>Generative AI</option>
+                            <option>Data Analytics</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="ms-form-group">
+                        <label for="ms-level">Proficiency Level</label>
+
+                        <select id="ms-level" required>
+                            <option value="">Select Level</option>
+                            <option>Beginner</option>
+                            <option>Intermediate</option>
+                            <option>Advanced</option>
+                            <option>Expert</option>
+                        </select>
+                    </div>
+
+                    <div class="ms-form-group">
+                        <label for="ms-experience">Years of Experience</label>
+                        <input type="number" id="ms-experience"
+                               min="0" max="50" step="0.5"
+                               placeholder="Example: 2">
+                    </div>
+
+                    <button type="submit" class="ms-btn" id="ms-submit">
+                        Add Skill
+                    </button>
+
+                    <div class="ms-note">
+                        💡 Keep your skills updated to help clients understand
+                        your expertise when reviewing your profile.
+                    </div>
+
+                </form>
+
+            </div>
+
+            <!-- Skills List -->
+            <div class="ms-panel">
+
+                <div class="ms-list-header">
+                    <h2>My Skills</h2>
+
+                    <input type="text"
+                           id="ms-search"
+                           class="ms-search"
+                           placeholder="Search skills...">
+                </div>
+
+                <div class="ms-skills-grid" id="ms-skills-list">
+
+                    <!-- Skills added using JavaScript -->
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+
+    // Sample frontend data
+    let skills = [
+        {
+            name: "Python",
+            category: "Machine Learning",
+            level: "Advanced",
+            experience: 3
+        },
+        {
+            name: "TensorFlow",
+            category: "Deep Learning",
+            level: "Advanced",
+            experience: 2
+        },
+        {
+            name: "Natural Language Processing",
+            category: "Natural Language Processing",
+            level: "Intermediate",
+            experience: 1
+        },
+        {
+            name: "Data Analysis",
+            category: "Data Analytics",
+            level: "Beginner",
+            experience: 1
+        }
+    ];
+
+    let editIndex = -1;
+
+    const form = document.getElementById("ms-skill-form");
+    const skillsList = document.getElementById("ms-skills-list");
+    const searchInput = document.getElementById("ms-search");
+
+    function getProgress(level) {
+
+        const levels = {
+            "Beginner": 25,
+            "Intermediate": 50,
+            "Advanced": 75,
+            "Expert": 100
+        };
+
+        return levels[level] || 0;
+    }
+
+    function updateStats() {
+
+        document.getElementById("ms-total").textContent = skills.length;
+
+        const advancedCount = skills.filter(skill =>
+            skill.level === "Advanced" || skill.level === "Expert"
+        ).length;
+
+        document.getElementById("ms-advanced").textContent = advancedCount;
+
+        const categories = new Set(skills.map(skill => skill.category));
+
+        document.getElementById("ms-categories").textContent = categories.size;
+    }
+
+    function displaySkills() {
+
+        const searchValue = searchInput.value.toLowerCase();
+
+        const filteredSkills = skills
+            .map((skill, index) => ({ ...skill, originalIndex: index }))
+            .filter(skill =>
+                skill.name.toLowerCase().includes(searchValue) ||
+                skill.category.toLowerCase().includes(searchValue)
+            );
+
+        skillsList.innerHTML = "";
+
+        if (filteredSkills.length === 0) {
+
+            skillsList.innerHTML =
+                '<p class="ms-empty">No skills found.</p>';
+
+            updateStats();
+            return;
+        }
+
+        filteredSkills.forEach(skill => {
+
+            const card = document.createElement("div");
+
+            card.className = "ms-skill-card";
+
+            card.innerHTML = `
+                <h3>${escapeHTML(skill.name)}</h3>
+
+                <span class="ms-category">
+                    ${escapeHTML(skill.category)}
+                </span>
+
+                <p class="ms-level">
+                    Proficiency: <strong>${escapeHTML(skill.level)}</strong>
+                </p>
+
+                <p class="ms-level">
+                    Experience: ${skill.experience || 0} year(s)
+                </p>
+
+                <div class="ms-progress">
+                    <span style="width:${getProgress(skill.level)}%"></span>
+                </div>
+
+                <div class="ms-card-actions">
+
+                    <button class="ms-edit"
+                        onclick="editSkill(${skill.originalIndex})">
+                        Edit
+                    </button>
+
+                    <button class="ms-delete"
+                        onclick="deleteSkill(${skill.originalIndex})">
+                        Delete
+                    </button>
+
+                </div>
+            `;
+
+            skillsList.appendChild(card);
+
+        });
+
+        updateStats();
+    }
+
+    function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[character]);
+    }
+
+    form.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const skill = {
+            name: document.getElementById("ms-name").value.trim(),
+            category: document.getElementById("ms-category").value,
+            level: document.getElementById("ms-level").value,
+            experience: document.getElementById("ms-experience").value || 0
+        };
+
+        if (!skill.name || !skill.category || !skill.level) {
+            alert("Please complete all required fields.");
+            return;
+        }
+
+        if (editIndex === -1) {
+
+            skills.push(skill);
+
+            alert("Skill added successfully!");
+
+        } else {
+
+            skills[editIndex] = skill;
+
+            alert("Skill updated successfully!");
+
+            editIndex = -1;
+
+            document.getElementById("ms-form-title").textContent =
+                "Add New Skill";
+
+            document.getElementById("ms-submit").textContent =
+                "Add Skill";
+        }
+
+        form.reset();
+
+        displaySkills();
+
+    });
+
+    function editSkill(index) {
+
+        const skill = skills[index];
+
+        document.getElementById("ms-name").value = skill.name;
+        document.getElementById("ms-category").value = skill.category;
+        document.getElementById("ms-level").value = skill.level;
+        document.getElementById("ms-experience").value = skill.experience;
+
+        editIndex = index;
+
+        document.getElementById("ms-form-title").textContent =
+            "Edit Skill";
+
+        document.getElementById("ms-submit").textContent =
+            "Update Skill";
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }
+
+    function deleteSkill(index) {
+
+        const confirmDelete = confirm(
+            "Are you sure you want to delete this skill?"
+        );
+
+        if (confirmDelete) {
+
+            skills.splice(index, 1);
+
+            if (editIndex === index) {
+                editIndex = -1;
+                form.reset();
+
+                document.getElementById("ms-form-title").textContent =
+                    "Add New Skill";
+
+                document.getElementById("ms-submit").textContent =
+                    "Add Skill";
+            }
+
+            displaySkills();
+
+        }
+
+    }
+
+    searchInput.addEventListener("input", displaySkills);
+
+    displaySkills();
+
+</script>
+
+</body>
+</html>

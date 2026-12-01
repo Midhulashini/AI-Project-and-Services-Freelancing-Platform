@@ -1,0 +1,672 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaints & Disputes | NEXORA</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f7f8fc;
+        }
+
+        .dispute-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .dispute-sidebar {
+            width: 250px;
+            min-width: 250px;
+            background: #151b35;
+            color: white;
+            padding: 25px 15px;
+            min-height: 100vh;
+        }
+
+        .dispute-logo {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .dispute-logo h2 {
+            font-size: 25px;
+            margin: 0;
+            color: white;
+            letter-spacing: 2px;
+        }
+
+        .dispute-logo p {
+            color: #aeb5d0;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .dispute-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .dispute-nav a {
+            display: block;
+            padding: 13px 15px;
+            color: #dce0f0;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .dispute-nav a:hover,
+        .dispute-nav a.active {
+            background: #7357f6;
+            color: white;
+        }
+
+        /* Main content */
+        .dispute-main {
+            flex: 1;
+            min-width: 0;
+            padding: 30px;
+        }
+
+        .dispute-header {
+            margin-bottom: 25px;
+        }
+
+        .dispute-header h1 {
+            color: #151b35;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .dispute-header p {
+            color: #777;
+        }
+
+        /* Statistics */
+        .dispute-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-card h3 {
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card p {
+            color: #7357f6;
+            font-size: 27px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        /* Dispute panel */
+        .dispute-panel {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .panel-header h2 {
+            color: #151b35;
+            font-size: 19px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .filters input,
+        .filters select {
+            padding: 11px 13px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .filters input {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .filters select {
+            min-width: 150px;
+        }
+
+        .filters input:focus,
+        .filters select:focus {
+            border-color: #7357f6;
+        }
+
+        /* Table */
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .dispute-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        .dispute-table th,
+        .dispute-table td {
+            padding: 15px 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+        }
+
+        .dispute-table th {
+            color: #777;
+            background: #fafaff;
+        }
+
+        .status {
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .pending {
+            background: #fff3d9;
+            color: #bd841b;
+        }
+
+        .investigating {
+            background: #e8f4ff;
+            color: #2878c7;
+        }
+
+        .resolved {
+            background: #e2f8eb;
+            color: #249451;
+        }
+
+        .rejected {
+            background: #ffe8e8;
+            color: #e04444;
+        }
+
+        .action-btn {
+            padding: 7px 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            margin: 2px;
+        }
+
+        .view-btn {
+            background: #e8f4ff;
+            color: #2878c7;
+        }
+
+        .resolve-btn {
+            background: #e2f8eb;
+            color: #249451;
+        }
+
+        .empty-message {
+            text-align: center !important;
+            padding: 30px !important;
+            color: #888;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-width: 500px;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .modal-content h2 {
+            color: #151b35;
+            margin-bottom: 20px;
+        }
+
+        .modal-content p {
+            color: #555;
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .modal-content strong {
+            color: #151b35;
+        }
+
+        .close-btn {
+            background: #7357f6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        @media(max-width: 1100px) {
+            .dispute-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 700px) {
+            .dispute-layout {
+                flex-direction: column;
+            }
+
+            .dispute-sidebar {
+                width: 100%;
+                min-width: 0;
+                min-height: auto;
+            }
+
+            .dispute-nav {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .dispute-main {
+                padding: 20px;
+            }
+
+            .dispute-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dispute-layout">
+
+        <!-- Sidebar -->
+        <aside class="dispute-sidebar">
+
+            <div class="dispute-logo">
+                <h2>NEXORA</h2>
+                <p>Admin Panel</p>
+            </div>
+
+            <nav class="dispute-nav">
+
+                <a href="admin-dashboard.html">Dashboard</a>
+
+                <a href="admin-users.html">Manage Users</a>
+
+                <a href="admin-projects.html">Manage Projects</a>
+
+                <a href="admin-skills.html">AI Skill Categories</a>
+
+                <a href="admin-services.html">AI Service Categories</a>
+
+                <a href="admin-disputes.html" class="active">
+                    Complaints & Disputes
+                </a>
+
+                <a href="admin-reports.html">Reports & Analytics</a>
+
+                <a href="admin-settings.html">Settings</a>
+
+                <a href="index.html">Logout</a>
+
+            </nav>
+
+        </aside>
+
+        <!-- Main content -->
+        <main class="dispute-main">
+
+            <div class="dispute-header">
+                <h1>Complaints & Disputes</h1>
+                <p>Review and manage complaints submitted by clients and freelancers.</p>
+            </div>
+
+            <!-- Statistics -->
+            <div class="dispute-stats">
+
+                <div class="stat-card">
+                    <h3>Total Complaints</h3>
+                    <p id="totalCount">6</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Pending</h3>
+                    <p id="pendingCount">2</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Investigating</h3>
+                    <p id="investigatingCount">2</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Resolved</h3>
+                    <p id="resolvedCount">2</p>
+                </div>
+
+            </div>
+
+            <!-- Complaint table -->
+            <section class="dispute-panel">
+
+                <div class="panel-header">
+                    <h2>Complaint Records</h2>
+                </div>
+
+                <div class="filters">
+
+                    <input type="text" id="searchInput"
+                        placeholder="Search by complaint ID, name or subject...">
+
+                    <select id="statusFilter">
+                        <option value="All">All Statuses</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Investigating">Investigating</option>
+                        <option value="Resolved">Resolved</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table class="dispute-table">
+
+                        <thead>
+                            <tr>
+                                <th>Complaint ID</th>
+                                <th>Submitted By</th>
+                                <th>Subject</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="disputeTableBody"></tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Complaint Details Modal -->
+    <div class="modal" id="detailsModal">
+
+        <div class="modal-content">
+
+            <h2>Complaint Details</h2>
+
+            <div id="modalDetails"></div>
+
+            <button class="close-btn" onclick="closeModal()">
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        let complaints = [
+            {
+                id: "DSP001",
+                name: "John Smith",
+                subject: "Delayed Project Delivery",
+                date: "2026-11-15",
+                description: "The freelancer has not delivered the project within the agreed deadline.",
+                status: "Pending"
+            },
+            {
+                id: "DSP002",
+                name: "Sarah Johnson",
+                subject: "Payment Issue",
+                date: "2026-11-16",
+                description: "The payment was not reflected after the project was completed.",
+                status: "Investigating"
+            },
+            {
+                id: "DSP003",
+                name: "Michael Brown",
+                subject: "Poor Project Quality",
+                date: "2026-11-18",
+                description: "The delivered work does not match the agreed project requirements.",
+                status: "Resolved"
+            },
+            {
+                id: "DSP004",
+                name: "Emma Wilson",
+                subject: "Communication Problem",
+                date: "2026-11-20",
+                description: "The client has not responded to messages regarding project updates.",
+                status: "Pending"
+            },
+            {
+                id: "DSP005",
+                name: "David Miller",
+                subject: "Unfair Project Cancellation",
+                date: "2026-11-22",
+                description: "The project was cancelled without a clear explanation.",
+                status: "Investigating"
+            },
+            {
+                id: "DSP006",
+                name: "Olivia Taylor",
+                subject: "Incorrect Payment Amount",
+                date: "2026-11-24",
+                description: "The received payment amount differs from the agreed amount.",
+                status: "Resolved"
+            }
+        ];
+
+        function escapeHTML(value) {
+            return String(value).replace(/[&<>"']/g, char => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            })[char]);
+        }
+
+        function displayComplaints() {
+
+            const tbody = document.getElementById("disputeTableBody");
+
+            const search = document.getElementById("searchInput")
+                .value.toLowerCase();
+
+            const filter = document.getElementById("statusFilter").value;
+
+            tbody.innerHTML = "";
+
+            const filtered = complaints.filter(item => {
+
+                const matchesSearch =
+                    item.id.toLowerCase().includes(search) ||
+                    item.name.toLowerCase().includes(search) ||
+                    item.subject.toLowerCase().includes(search);
+
+                const matchesStatus =
+                    filter === "All" || item.status === filter;
+
+                return matchesSearch && matchesStatus;
+
+            });
+
+            if (filtered.length === 0) {
+
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="empty-message">
+                            No complaints found.
+                        </td>
+                    </tr>
+                `;
+
+            }
+
+            filtered.forEach(item => {
+
+                const index = complaints.indexOf(item);
+
+                const statusClass = item.status.toLowerCase();
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td><strong>${escapeHTML(item.id)}</strong></td>
+                        <td>${escapeHTML(item.name)}</td>
+                        <td>${escapeHTML(item.subject)}</td>
+                        <td>${escapeHTML(item.date)}</td>
+                        <td>
+                            <span class="status ${statusClass}">
+                                ${escapeHTML(item.status)}
+                            </span>
+                        </td>
+                        <td>
+                            <button class="action-btn view-btn"
+                                onclick="viewComplaint(${index})">
+                                View
+                            </button>
+
+                            ${
+                                item.status !== "Resolved" &&
+                                item.status !== "Rejected"
+                                ? `
+                                    <button class="action-btn resolve-btn"
+                                        onclick="resolveComplaint(${index})">
+                                        Resolve
+                                    </button>
+                                `
+                                : ""
+                            }
+                        </td>
+                    </tr>
+                `;
+
+            });
+
+            updateStats();
+        }
+
+        function updateStats() {
+
+            document.getElementById("totalCount").textContent =
+                complaints.length;
+
+            document.getElementById("pendingCount").textContent =
+                complaints.filter(item => item.status === "Pending").length;
+
+            document.getElementById("investigatingCount").textContent =
+                complaints.filter(item => item.status === "Investigating").length;
+
+            document.getElementById("resolvedCount").textContent =
+                complaints.filter(item => item.status === "Resolved").length;
+        }
+
+        function viewComplaint(index) {
+
+            const item = complaints[index];
+
+            document.getElementById("modalDetails").innerHTML = `
+                <p><strong>Complaint ID:</strong> ${escapeHTML(item.id)}</p>
+                <p><strong>Submitted By:</strong> ${escapeHTML(item.name)}</p>
+                <p><strong>Subject:</strong> ${escapeHTML(item.subject)}</p>
+                <p><strong>Date:</strong> ${escapeHTML(item.date)}</p>
+                <p><strong>Status:</strong> ${escapeHTML(item.status)}</p>
+                <p><strong>Description:</strong> ${escapeHTML(item.description)}</p>
+            `;
+
+            document.getElementById("detailsModal").style.display = "flex";
+        }
+
+        function closeModal() {
+
+            document.getElementById("detailsModal").style.display = "none";
+        }
+
+        function resolveComplaint(index) {
+
+            if (confirm("Are you sure you want to mark this complaint as resolved?")) {
+
+                complaints[index].status = "Resolved";
+
+                displayComplaints();
+
+                alert("Complaint marked as resolved successfully!");
+            }
+        }
+
+        document.getElementById("searchInput")
+            .addEventListener("input", displayComplaints);
+
+        document.getElementById("statusFilter")
+            .addEventListener("change", displayComplaints);
+
+        displayComplaints();
+
+    </script>
+
+</body>
+</html>

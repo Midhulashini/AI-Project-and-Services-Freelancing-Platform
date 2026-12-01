@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Client Reviews | NEXORA</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        /* Layout */
+
+        .cr-layout {
+            display: flex;
+            min-height: 100vh;
+            background: #F7F8FC;
+        }
+
+        /* Sidebar */
+
+        .cr-sidebar {
+            width: 250px;
+            min-width: 250px;
+            background: #151B35;
+            min-height: 100vh;
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cr-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 10px;
+            margin-bottom: 45px;
+        }
+
+        .cr-brand img {
+            width: 38px;
+            height: 38px;
+            object-fit: contain;
+        }
+
+        .cr-brand span {
+            color: white;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .cr-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .cr-nav a {
+            display: block;
+            text-decoration: none;
+            color: #D1D5E5;
+            padding: 14px 15px;
+            border-radius: 9px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .cr-nav a:hover,
+        .cr-nav a.active {
+            background: #7357F6;
+            color: white;
+        }
+
+        .cr-logout {
+            display: block;
+            margin-top: auto;
+            padding: 14px 15px;
+            text-decoration: none;
+            color: #FF8B8B;
+            border-radius: 9px;
+        }
+
+        .cr-logout:hover {
+            background: rgba(255,255,255,0.08);
+        }
+
+        /* Main Content */
+
+        .cr-main {
+            flex: 1;
+            min-width: 0;
+            padding: 35px;
+        }
+
+        .cr-header {
+            margin-bottom: 30px;
+        }
+
+        .cr-header h1 {
+            color: #151B35;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .cr-header p {
+            color: #777;
+        }
+
+        /* Statistics */
+
+        .cr-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .cr-stat {
+            background: white;
+            padding: 23px;
+            border-radius: 14px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+        }
+
+        .cr-stat p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .cr-stat h2 {
+            color: #7357F6;
+            font-size: 27px;
+            margin-top: 12px;
+        }
+
+        /* Sections */
+
+        .cr-section {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+        }
+
+        .cr-section h2 {
+            color: #151B35;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* Review Cards */
+
+        .cr-review-card {
+            border: 1px solid #eee;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 18px;
+        }
+
+        .cr-review-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .cr-review-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .cr-freelancer {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .cr-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #F0EDFF;
+            color: #7357F6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .cr-freelancer h3 {
+            color: #151B35;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .cr-freelancer p {
+            color: #888;
+            font-size: 13px;
+        }
+
+        .cr-stars {
+            color: #F5B50A;
+            font-size: 18px;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .cr-review-text {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .cr-review-date {
+            color: #999;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        /* Review Form */
+
+        .cr-form {
+            display: flex;
+            flex-direction: column;
+            gap: 17px;
+        }
+
+        .cr-form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .cr-form-group label {
+            color: #333;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .cr-form-group input,
+        .cr-form-group select,
+        .cr-form-group textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .cr-form-group input:focus,
+        .cr-form-group select:focus,
+        .cr-form-group textarea:focus {
+            border-color: #7357F6;
+        }
+
+        .cr-form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .cr-rating {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+            gap: 5px;
+        }
+
+        .cr-rating input {
+            display: none;
+        }
+
+        .cr-rating label {
+            font-size: 30px;
+            color: #ccc;
+            cursor: pointer;
+        }
+
+        .cr-rating input:checked ~ label,
+        .cr-rating label:hover,
+        .cr-rating label:hover ~ label {
+            color: #F5B50A;
+        }
+
+        .cr-submit {
+            background: #7357F6;
+            color: white;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            width: fit-content;
+        }
+
+        .cr-submit:hover {
+            background: #5D43DB;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 1000px) {
+            .cr-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .cr-layout {
+                flex-direction: column;
+            }
+
+            .cr-sidebar {
+                width: 100%;
+                min-width: 0;
+                min-height: auto;
+            }
+
+            .cr-brand {
+                margin-bottom: 20px;
+            }
+
+            .cr-main {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .cr-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .cr-review-top {
+                flex-direction: column;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="cr-layout">
+
+    <!-- Sidebar -->
+
+    <aside class="cr-sidebar">
+
+        <div class="cr-brand">
+            <img src="images/nexora-logo.png" alt="NEXORA Logo">
+            <span>NEXORA</span>
+        </div>
+
+        <nav class="cr-nav">
+
+            <a href="client-dashboard.html">Dashboard</a>
+
+            <a href="post-project.html">Post a Project</a>
+
+            <a href="client-projects.html">My Projects</a>
+
+            <a href="client-proposals.html">Proposals</a>
+
+            <a href="client-tracking.html">Project Tracking</a>
+
+            <a href="client-payments.html">Payments</a>
+
+            <a href="client-reviews.html" class="active">Reviews</a>
+
+        </nav>
+
+        <a href="login.html" class="cr-logout">Logout</a>
+
+    </aside>
+
+
+    <!-- Main Content -->
+
+    <main class="cr-main">
+
+        <header class="cr-header">
+
+            <h1>Client Reviews</h1>
+
+            <p>Share your experience and review the freelancers you work with.</p>
+
+        </header>
+
+
+        <!-- Statistics -->
+
+        <section class="cr-stats">
+
+            <div class="cr-stat">
+                <p>Reviews Submitted</p>
+                <h2>12</h2>
+            </div>
+
+            <div class="cr-stat">
+                <p>Average Rating</p>
+                <h2>4.8 ⭐</h2>
+            </div>
+
+            <div class="cr-stat">
+                <p>Positive Reviews</p>
+                <h2>10</h2>
+            </div>
+
+            <div class="cr-stat">
+                <p>Pending Reviews</p>
+                <h2>03</h2>
+            </div>
+
+        </section>
+
+
+        <!-- Write a Review -->
+
+        <section class="cr-section">
+
+            <h2>Write a Review</h2>
+
+            <form class="cr-form" id="reviewForm">
+
+                <div class="cr-form-group">
+
+                    <label for="freelancer">Select Freelancer</label>
+
+                    <select id="freelancer" required>
+
+                        <option value="">Choose a freelancer</option>
+
+                        <option value="Sarah Johnson">Sarah Johnson</option>
+
+                        <option value="Michael Brown">Michael Brown</option>
+
+                        <option value="David Wilson">David Wilson</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="cr-form-group">
+
+                    <label for="project">Select Project</label>
+
+                    <select id="project" required>
+
+                        <option value="">Choose a project</option>
+
+                        <option value="AI Chatbot Development">
+                            AI Chatbot Development
+                        </option>
+
+                        <option value="Website UI/UX Design">
+                            Website UI/UX Design
+                        </option>
+
+                        <option value="Mobile App Development">
+                            Mobile App Development
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="cr-form-group">
+
+                    <label>Rate Your Experience</label>
+
+                    <div class="cr-rating">
+
+                        <input type="radio" id="star5" name="rating" value="5" required>
+                        <label for="star5">★</label>
+
+                        <input type="radio" id="star4" name="rating" value="4">
+                        <label for="star4">★</label>
+
+                        <input type="radio" id="star3" name="rating" value="3">
+                        <label for="star3">★</label>
+
+                        <input type="radio" id="star2" name="rating" value="2">
+                        <label for="star2">★</label>
+
+                        <input type="radio" id="star1" name="rating" value="1">
+                        <label for="star1">★</label>
+
+                    </div>
+
+                </div>
+
+
+                <div class="cr-form-group">
+
+                    <label for="review">Your Feedback</label>
+
+                    <textarea id="review"
+                        placeholder="Share your experience working with this freelancer..."
+                        required></textarea>
+
+                </div>
+
+
+                <button type="submit" class="cr-submit">
+                    Submit Review
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- Previous Reviews -->
+
+        <section class="cr-section">
+
+            <h2>Previous Reviews</h2>
+
+
+            <div class="cr-review-card">
+
+                <div class="cr-review-top">
+
+                    <div class="cr-freelancer">
+
+                        <div class="cr-avatar">SJ</div>
+
+                        <div>
+                            <h3>Sarah Johnson</h3>
+                            <p>AI Chatbot Development</p>
+                        </div>
+
+                    </div>
+
+                    <span class="cr-review-date">Nov 20, 2026</span>
+
+                </div>
+
+                <div class="cr-stars">★★★★★</div>
+
+                <p class="cr-review-text">
+                    Excellent work! The freelancer delivered the chatbot
+                    according to our requirements. Communication was
+                    professional and the project was completed on time.
+                </p>
+
+            </div>
+
+
+            <div class="cr-review-card">
+
+                <div class="cr-review-top">
+
+                    <div class="cr-freelancer">
+
+                        <div class="cr-avatar">MB</div>
+
+                        <div>
+                            <h3>Michael Brown</h3>
+                            <p>Website UI/UX Design</p>
+                        </div>
+
+                    </div>
+
+                    <span class="cr-review-date">Nov 18, 2026</span>
+
+                </div>
+
+                <div class="cr-stars">★★★★☆</div>
+
+                <p class="cr-review-text">
+                    Great design skills and creative ideas. The final
+                    website design was attractive and user-friendly.
+                </p>
+
+            </div>
+
+
+            <div class="cr-review-card">
+
+                <div class="cr-review-top">
+
+                    <div class="cr-freelancer">
+
+                        <div class="cr-avatar">DW</div>
+
+                        <div>
+                            <h3>David Wilson</h3>
+                            <p>Mobile App Development</p>
+                        </div>
+
+                    </div>
+
+                    <span class="cr-review-date">Nov 12, 2026</span>
+
+                </div>
+
+                <div class="cr-stars">★★★★★</div>
+
+                <p class="cr-review-text">
+                    Very professional and helpful throughout the project.
+                    The development quality was excellent.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script>
+
+    const reviewForm = document.getElementById("reviewForm");
+
+    reviewForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const freelancer =
+            document.getElementById("freelancer").value;
+
+        const project =
+            document.getElementById("project").value;
+
+        const review =
+            document.getElementById("review").value;
+
+        const rating =
+            document.querySelector('input[name="rating"]:checked');
+
+        if (!rating) {
+            alert("Please select a star rating.");
+            return;
+        }
+
+        alert(
+            "Thank you for your review!\n\n" +
+            "Freelancer: " + freelancer +
+            "\nProject: " + project +
+            "\nRating: " + rating.value + "/5" +
+            "\n\nThis is a frontend demonstration. " +
+            "Review saving will be connected to the backend later."
+        );
+
+        reviewForm.reset();
+
+    });
+
+</script>
+
+</body>
+</html>

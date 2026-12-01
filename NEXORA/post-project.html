@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Post a Project | NEXORA</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .pp-sidebar {
+            width: 250px;
+            min-width: 250px;
+            background: #151B35;
+            min-height: 100vh;
+            padding: 30px 18px;
+        }
+
+        .pp-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .pp-nav a {
+            display: block;
+            padding: 14px 16px;
+            color: #c5c9d8;
+            text-decoration: none;
+            border-radius: 9px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .pp-nav a:hover,
+        .pp-nav a.active {
+            background: #7357F6;
+            color: white;
+        }
+
+        .pp-nav .logout {
+            margin-top: 25px;
+            border-top: 1px solid #343a55;
+            padding-top: 22px;
+        }
+
+        .pp-container {
+            max-width: 950px;
+            margin: 25px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .pp-container h2 {
+            margin-bottom: 8px;
+            color: #151B35;
+        }
+
+        .pp-description {
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .pp-form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .pp-field {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .pp-field.full {
+            grid-column: 1 / -1;
+        }
+
+        .pp-field label {
+            font-weight: 600;
+            color: #252a40;
+            font-size: 14px;
+        }
+
+        .pp-field input,
+        .pp-field select,
+        .pp-field textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .pp-field input:focus,
+        .pp-field select:focus,
+        .pp-field textarea:focus {
+            border-color: #7357F6;
+        }
+
+        .pp-field textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .pp-submit {
+            margin-top: 25px;
+            background: #7357F6;
+            color: white;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .pp-submit:hover {
+            background: #5d43d8;
+        }
+
+        .pp-note {
+            margin-top: 12px;
+            font-size: 12px;
+            color: #888;
+        }
+
+        @media (max-width: 768px) {
+            .pp-sidebar {
+                width: 100%;
+                min-width: 100%;
+                min-height: auto;
+            }
+
+            .pp-nav {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .pp-form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pp-field.full {
+                grid-column: auto;
+            }
+
+            .pp-container {
+                padding: 22px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="fd-layout">
+
+        <!-- Sidebar -->
+        <aside class="pp-sidebar">
+
+            <div class="fd-brand">
+                <img src="images/nexora-logo.png" alt="NEXORA Logo">
+                <span>NEXORA</span>
+            </div>
+
+            <nav class="pp-nav">
+
+                <a href="client-dashboard.html">Dashboard</a>
+
+                <a href="post-project.html" class="active">Post a Project</a>
+
+                <a href="client-projects.html">My Projects</a>
+
+                <a href="client-proposals.html">Proposals</a>
+
+                <a href="client-tracking.html">Project Tracking</a>
+
+                <a href="client-payments.html">Payments</a>
+
+                <a href="client-reviews.html">Reviews</a>
+
+                <a href="login.html" class="logout">Logout</a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="fd-main">
+
+            <header class="fd-topbar">
+                <div>
+                    <h1>Post a Project</h1>
+                    <p>Share your project requirements and find the right AI talent.</p>
+                </div>
+            </header>
+
+
+            <!-- Project Form -->
+            <div class="pp-container">
+
+                <h2>Project Information</h2>
+
+                <p class="pp-description">
+                    Complete the details below to publish your project.
+                </p>
+
+                <form id="projectForm">
+
+                    <div class="pp-form-grid">
+
+                        <div class="pp-field full">
+                            <label for="projectTitle">Project Title</label>
+                            <input type="text" id="projectTitle"
+                                placeholder="e.g. AI Chatbot Development" required>
+                        </div>
+
+
+                        <div class="pp-field">
+                            <label for="category">Project Category</label>
+
+                            <select id="category" required>
+                                <option value="">Select Category</option>
+                                <option>Artificial Intelligence</option>
+                                <option>Machine Learning</option>
+                                <option>Data Science</option>
+                                <option>Web Development</option>
+                                <option>Mobile App Development</option>
+                                <option>Internet of Things (IoT)</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+
+                        <div class="pp-field">
+                            <label for="projectType">Project Type</label>
+
+                            <select id="projectType" required>
+                                <option value="">Select Project Type</option>
+                                <option>Fixed Price</option>
+                                <option>Hourly</option>
+                            </select>
+                        </div>
+
+
+                        <div class="pp-field full">
+                            <label for="description">Project Description</label>
+
+                            <textarea id="description"
+                                placeholder="Describe your project, goals and requirements..."
+                                required></textarea>
+                        </div>
+
+
+                        <div class="pp-field">
+                            <label for="budget">Estimated Budget (LKR)</label>
+
+                            <input type="number" id="budget"
+                                placeholder="e.g. 50000" min="1" required>
+                        </div>
+
+
+                        <div class="pp-field">
+                            <label for="deadline">Project Deadline</label>
+
+                            <input type="date" id="deadline" required>
+                        </div>
+
+
+                        <div class="pp-field">
+                            <label for="skills">Required Skills</label>
+
+                            <input type="text" id="skills"
+                                placeholder="e.g. Python, AI, HTML, CSS" required>
+                        </div>
+
+
+                        <div class="pp-field">
+                            <label for="experience">Required Experience</label>
+
+                            <select id="experience" required>
+                                <option value="">Select Experience</option>
+                                <option>Beginner</option>
+                                <option>Intermediate</option>
+                                <option>Expert</option>
+                            </select>
+                        </div>
+
+
+                        <div class="pp-field full">
+                            <label for="attachment">Project Attachment (Optional)</label>
+
+                            <input type="file" id="attachment">
+                        </div>
+
+                    </div>
+
+
+                    <button type="submit" class="pp-submit">
+                        Publish Project
+                    </button>
+
+                    <p class="pp-note">
+                        Your project details will be connected to the backend later.
+                    </p>
+
+                </form>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <script>
+        document.getElementById("projectForm").addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            alert("Project form completed! Backend integration will be added later.");
+
+        });
+    </script>
+
+</body>
+</html>
