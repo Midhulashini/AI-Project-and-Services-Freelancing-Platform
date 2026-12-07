@@ -1,0 +1,27 @@
+
+# Local database credentials
+backend/config/config.local.php
+
+# Environment secrets
+.env
+.env.*
+
+# Visual Studio temporary files
+.vs/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Dependencies (if installed locally)
+node_modules/
+vendor/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor temporary files
+*.swp
