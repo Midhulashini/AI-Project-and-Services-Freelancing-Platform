@@ -852,5 +852,27 @@
 
 </div>
 
+
+<!--API connection-->
+<script src="js/api.js"></script>
+
+<script>
+
+    document.addEventListener("DOMContentLoaded", async function () {
+
+        const user = await requirePage("Admin");
+
+        if (!user) return;
+
+        console.log("Logged in freelancer:", user);
+
+    });
+
+</script>
+
+
+<!--API connection-->
+<script src="js/api.js"></script>
+<script src="js/my-skills.js"></script>
 </body>
 </html>
