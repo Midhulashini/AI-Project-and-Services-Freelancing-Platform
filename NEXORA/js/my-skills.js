@@ -1,5 +1,7 @@
 document.addEventListener("DOMContentLoaded", async () => {
 
+    
+    if (!window.location.pathname.endsWith("my-skills.html")) return;
     const user = await requirePage("Freelancer");
 
     if (!user) return;
