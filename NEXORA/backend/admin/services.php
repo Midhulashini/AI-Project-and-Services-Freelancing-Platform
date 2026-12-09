@@ -1,29 +1,25 @@
-
 <?php
 
-require_once "../shared/functions.php";
+require_once __DIR__ . "/../shared/functions.php";
 
 $adminID = requireAdmin();
+
 $method = $_SERVER["REQUEST_METHOD"];
 
-// GET: Retrieve services
+// GET: Retrieve all AI services
 if ($method === "GET") {
-
-    requireMethod("GET");
 
     $sql = "
         SELECT
             s.ServiceID,
             s.ServiceName,
             s.Distribution,
-
             (
                 SELECT COUNT(*)
-                FROM FreelancerService fs
+                FROM dbo.FreelancerService fs
                 WHERE fs.ServiceID = s.ServiceID
             ) AS FreelancerCount
-
-        FROM AIService s
+        FROM dbo.AIService s
         ORDER BY s.ServiceName
     ";
 
@@ -35,13 +31,16 @@ if ($method === "GET") {
         $services[] = $row;
     }
 
-    sendResponse(true, $services, "AI services retrieved successfully.");
+    sendResponse(
+        true,
+        $services,
+        "AI services retrieved successfully."
+    );
 }
 
-// POST: Add service
-if ($method === "POST") {
 
-    requireMethod("POST");
+// POST: Add a new AI service
+if ($method === "POST") {
 
     $data = getRequestData();
 
@@ -53,20 +52,37 @@ if ($method === "POST") {
         mb_strlen($name) > 100 ||
         mb_strlen($distribution) > 100
     ) {
-        sendResponse(false, null, "Invalid service information.", 400);
+        sendResponse(
+            false,
+            null,
+            "Invalid service information.",
+            400
+        );
     }
 
     $check = executeQuery(
-        "SELECT ServiceID FROM AIService WHERE LOWER(ServiceName) = LOWER(?)",
+        "
+        SELECT ServiceID
+        FROM dbo.AIService
+        WHERE LOWER(ServiceName) = LOWER(?)
+        ",
         [$name]
     );
 
     if (sqlsrv_fetch_array($check, SQLSRV_FETCH_ASSOC)) {
-        sendResponse(false, null, "Service already exists.", 409);
+        sendResponse(
+            false,
+            null,
+            "Service already exists.",
+            409
+        );
     }
 
     $sql = "
-        INSERT INTO AIService (ServiceName, Distribution)
+        INSERT INTO dbo.AIService (
+            ServiceName,
+            Distribution
+        )
         OUTPUT INSERTED.ServiceID
         VALUES (?, ?)
     ";
@@ -78,15 +94,19 @@ if ($method === "POST") {
 
     $result = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC);
 
-    sendResponse(true, [
-        "serviceID" => $result["ServiceID"]
-    ], "AI service created successfully.", 201);
+    sendResponse(
+        true,
+        [
+            "serviceID" => $result["ServiceID"]
+        ],
+        "AI service created successfully.",
+        201
+    );
 }
 
-// PUT: Update service
-if ($method === "PUT") {
 
-    requireMethod("PUT");
+// PUT: Update an existing AI service
+if ($method === "PUT") {
 
     $data = getRequestData();
 
@@ -101,13 +121,19 @@ if ($method === "PUT") {
         mb_strlen($name) > 100 ||
         mb_strlen($distribution) > 100
     ) {
-        sendResponse(false, null, "Invalid service information.", 400);
+        sendResponse(
+            false,
+            null,
+            "Invalid service information.",
+            400
+        );
     }
 
+    // Check duplicate service name
     $duplicate = executeQuery(
         "
         SELECT ServiceID
-        FROM AIService
+        FROM dbo.AIService
         WHERE LOWER(ServiceName) = LOWER(?)
         AND ServiceID <> ?
         ",
@@ -115,60 +141,98 @@ if ($method === "PUT") {
     );
 
     if (sqlsrv_fetch_array($duplicate, SQLSRV_FETCH_ASSOC)) {
-        sendResponse(false, null, "Another service has this name.", 409);
+        sendResponse(
+            false,
+            null,
+            "Another service has this name.",
+            409
+        );
     }
 
+    // Check whether service exists
     $check = executeQuery(
-        "SELECT ServiceID FROM AIService WHERE ServiceID = ?",
+        "
+        SELECT ServiceID
+        FROM dbo.AIService
+        WHERE ServiceID = ?
+        ",
         [$serviceID]
     );
 
     if (!sqlsrv_fetch_array($check, SQLSRV_FETCH_ASSOC)) {
-        sendResponse(false, null, "Service not found.", 404);
+        sendResponse(
+            false,
+            null,
+            "Service not found.",
+            404
+        );
     }
 
-    executeQuery(
-        "
-        UPDATE AIService
-        SET ServiceName = ?, Distribution = ?
+    $sql = "
+        UPDATE dbo.AIService
+        SET
+            ServiceName = ?,
+            Distribution = ?
         WHERE ServiceID = ?
-        ",
-        [
-            $name,
-            $distribution !== "" ? $distribution : null,
-            $serviceID
-        ]
-    );
+    ";
 
-    sendResponse(true, null, "AI service updated successfully.");
+    executeQuery($sql, [
+        $name,
+        $distribution !== "" ? $distribution : null,
+        $serviceID
+    ]);
+
+    sendResponse(
+        true,
+        null,
+        "AI service updated successfully."
+    );
 }
 
-// DELETE: Delete service
-if ($method === "DELETE") {
 
-    requireMethod("DELETE");
+// DELETE: Delete an AI service
+if ($method === "DELETE") {
 
     $data = getRequestData();
 
     $serviceID = $data["serviceID"] ?? null;
 
-    if (!filter_var($serviceID, FILTER_VALIDATE_INT) || $serviceID <= 0) {
-        sendResponse(false, null, "Invalid service ID.", 400);
+    if (
+        !filter_var($serviceID, FILTER_VALIDATE_INT) ||
+        $serviceID <= 0
+    ) {
+        sendResponse(
+            false,
+            null,
+            "Invalid service ID.",
+            400
+        );
     }
 
+    // Check whether service exists
     $check = executeQuery(
-        "SELECT ServiceID FROM AIService WHERE ServiceID = ?",
+        "
+        SELECT ServiceID
+        FROM dbo.AIService
+        WHERE ServiceID = ?
+        ",
         [$serviceID]
     );
 
     if (!sqlsrv_fetch_array($check, SQLSRV_FETCH_ASSOC)) {
-        sendResponse(false, null, "Service not found.", 404);
+        sendResponse(
+            false,
+            null,
+            "Service not found.",
+            404
+        );
     }
 
+    // Check whether freelancers are using this service
     $usage = executeQuery(
         "
         SELECT COUNT(*) AS Total
-        FROM FreelancerService
+        FROM dbo.FreelancerService
         WHERE ServiceID = ?
         ",
         [$serviceID]
@@ -176,7 +240,7 @@ if ($method === "DELETE") {
 
     $usageData = sqlsrv_fetch_array($usage, SQLSRV_FETCH_ASSOC);
 
-    if ($usageData["Total"] > 0) {
+    if ((int)$usageData["Total"] > 0) {
         sendResponse(
             false,
             null,
@@ -186,13 +250,27 @@ if ($method === "DELETE") {
     }
 
     executeQuery(
-        "DELETE FROM AIService WHERE ServiceID = ?",
+        "
+        DELETE FROM dbo.AIService
+        WHERE ServiceID = ?
+        ",
         [$serviceID]
     );
 
-    sendResponse(true, null, "AI service deleted successfully.");
+    sendResponse(
+        true,
+        null,
+        "AI service deleted successfully."
+    );
 }
 
-sendResponse(false, null, "Method not allowed.", 405);
+
+// Unsupported HTTP method
+sendResponse(
+    false,
+    null,
+    "Method not allowed.",
+    405
+);
 
 ?>

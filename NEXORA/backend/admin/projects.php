@@ -1,12 +1,14 @@
-
 <?php
 
-require_once "../shared/functions.php";
+require_once __DIR__ . "/../shared/functions.php";
 
 $adminID = requireAdmin();
+
 $method = $_SERVER["REQUEST_METHOD"];
 
-// GET: Retrieve all projects or one project
+
+// GET: RETRIEVE ALL PROJECTS OR ONE PROJECT
+
 if ($method === "GET") {
 
     requireMethod("GET");
@@ -28,21 +30,21 @@ if ($method === "GET") {
 
             (
                 SELECT COUNT(*)
-                FROM Proposal pr
+                FROM dbo.Proposal pr
                 WHERE pr.ProjectID = p.ProjectID
             ) AS ProposalCount,
 
             (
                 SELECT COUNT(*)
-                FROM Assignment a
-                INNER JOIN Proposal pr
+                FROM dbo.Assignment a
+                INNER JOIN dbo.Proposal pr
                     ON a.ProposalID = pr.ProposalID
                 WHERE pr.ProjectID = p.ProjectID
             ) AS AssignmentCount
 
-        FROM Project p
+        FROM dbo.Project p
 
-        INNER JOIN Client c
+        INNER JOIN dbo.Client c
             ON p.ClientID = c.ClientID
 
         WHERE 1 = 1
@@ -52,17 +54,24 @@ if ($method === "GET") {
 
     if ($projectID !== null) {
 
-        if (!filter_var($projectID, FILTER_VALIDATE_INT) || $projectID <= 0) {
+        if (
+            !filter_var($projectID, FILTER_VALIDATE_INT) ||
+            (int)$projectID <= 0
+        ) {
             sendResponse(false, null, "Invalid project ID.", 400);
         }
 
         $sql .= " AND p.ProjectID = ?";
-        $params[] = $projectID;
+        $params[] = (int)$projectID;
     }
 
     $sql .= " ORDER BY p.ProjectID DESC";
 
     $stmt = executeQuery($sql, $params);
+
+    if ($stmt === false) {
+        sendResponse(false, null, "Unable to retrieve projects.", 500);
+    }
 
     $projects = [];
 
@@ -75,10 +84,17 @@ if ($method === "GET") {
         $projects[] = $row;
     }
 
-    sendResponse(true, $projects, "Projects retrieved successfully.");
+    sendResponse(
+        true,
+        $projects,
+        "Projects retrieved successfully."
+    );
 }
 
-// PUT: Cancel or reopen project
+ 
+// PUT: CANCEL OR REOPEN PROJECT
+
+
 if ($method === "PUT") {
 
     requireMethod("PUT");
@@ -90,11 +106,13 @@ if ($method === "PUT") {
 
     if (
         !filter_var($projectID, FILTER_VALIDATE_INT) ||
-        $projectID <= 0 ||
+        (int)$projectID <= 0 ||
         !in_array($newStatus, ["Open", "Cancelled"], true)
     ) {
         sendResponse(false, null, "Invalid project information.", 400);
     }
+
+    $projectID = (int)$projectID;
 
     if (!sqlsrv_begin_transaction($conn)) {
         sendResponse(false, null, "Unable to start transaction.", 500);
@@ -102,9 +120,10 @@ if ($method === "PUT") {
 
     try {
 
+        // Retrieve current project status
         $checkSql = "
             SELECT ProjectID, Status
-            FROM Project WITH (UPDLOCK, HOLDLOCK)
+            FROM dbo.Project WITH (UPDLOCK, HOLDLOCK)
             WHERE ProjectID = ?
         ";
 
@@ -133,15 +152,19 @@ if ($method === "PUT") {
             throw new Exception("Project already has this status.");
         }
 
+
+        // CANCEL PROJECT
         if ($newStatus === "Cancelled") {
 
             if ($currentStatus === "Completed") {
-                throw new Exception("Completed projects cannot be cancelled.");
+                throw new Exception(
+                    "Completed projects cannot be cancelled."
+                );
             }
 
             // Reject pending proposals
             $rejectSql = "
-                UPDATE Proposal
+                UPDATE dbo.Proposal
                 SET Status = 'Rejected'
                 WHERE ProjectID = ?
                 AND Status = 'Pending'
@@ -151,12 +174,12 @@ if ($method === "PUT") {
                 throw new Exception("Unable to update proposals.");
             }
 
-            // Cancel active assignments
+            // Cancel assignments that are in progress
             $assignmentSql = "
                 UPDATE a
                 SET Status = 'Cancelled'
-                FROM Assignment a
-                INNER JOIN Proposal pr
+                FROM dbo.Assignment a
+                INNER JOIN dbo.Proposal pr
                     ON a.ProposalID = pr.ProposalID
                 WHERE pr.ProjectID = ?
                 AND a.Status = 'In Progress'
@@ -166,21 +189,27 @@ if ($method === "PUT") {
                 throw new Exception("Unable to cancel assignments.");
             }
 
-        } else {
+        }
 
-            // Only reopen projects without existing assignments
+
+        // REOPEN PROJECT
+        else {
+
             if ($currentStatus !== "Cancelled") {
-                throw new Exception("Only cancelled projects can be reopened.");
+                throw new Exception(
+                    "Only cancelled projects can be reopened."
+                );
             }
 
+            // Check whether the project has assignments
             $assignmentCheck = sqlsrv_query(
                 $conn,
                 "
-                SELECT COUNT(*) AS Total
-                FROM Assignment a
-                INNER JOIN Proposal pr
-                    ON a.ProposalID = pr.ProposalID
-                WHERE pr.ProjectID = ?
+                    SELECT COUNT(*) AS Total
+                    FROM dbo.Assignment a
+                    INNER JOIN dbo.Proposal pr
+                        ON a.ProposalID = pr.ProposalID
+                    WHERE pr.ProjectID = ?
                 ",
                 [$projectID]
             );
@@ -194,32 +223,46 @@ if ($method === "PUT") {
                 SQLSRV_FETCH_ASSOC
             );
 
-            if ($assignmentData["Total"] > 0) {
-                throw new Exception("Projects with existing assignments cannot be reopened.");
+            if ((int)$assignmentData["Total"] > 0) {
+                throw new Exception(
+                    "Projects with existing assignments cannot be reopened."
+                );
             }
+
         }
 
+
+        // Update project status
         $updateSql = "
-            UPDATE Project
+            UPDATE dbo.Project
             SET Status = ?
             WHERE ProjectID = ?
         ";
 
-        if (!sqlsrv_query($conn, $updateSql, [
-            $newStatus,
-            $projectID
-        ])) {
+        $updateStmt = sqlsrv_query(
+            $conn,
+            $updateSql,
+            [$newStatus, $projectID]
+        );
+
+        if ($updateStmt === false) {
             throw new Exception("Unable to update project status.");
         }
 
+
+        // Commit transaction
         if (!sqlsrv_commit($conn)) {
             throw new Exception("Unable to commit transaction.");
         }
 
-        sendResponse(true, [
-            "projectID" => $projectID,
-            "status" => $newStatus
-        ], "Project status updated successfully.");
+        sendResponse(
+            true,
+            [
+                "projectID" => $projectID,
+                "status" => $newStatus
+            ],
+            "Project status updated successfully."
+        );
 
     } catch (Exception $e) {
 
@@ -229,8 +272,13 @@ if ($method === "PUT") {
 
         sendResponse(false, null, $e->getMessage(), 400);
     }
+
 }
+
+
+// INVALID REQUEST METHOD
 
 sendResponse(false, null, "Method not allowed.", 405);
 
 ?>
+

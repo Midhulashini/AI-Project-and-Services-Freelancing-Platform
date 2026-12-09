@@ -1,4 +1,3 @@
-
 <?php
 
 require_once "../shared/functions.php";
@@ -16,7 +15,8 @@ $sql = "
 
         a.AssignmentID,
         p.ProjectID,
-        p.Title AS ProjectTitle
+        p.Title AS ProjectTitle,
+        c.Name AS ClientName
 
     FROM Payment pay
 
@@ -28,6 +28,9 @@ $sql = "
 
     INNER JOIN Project p
         ON pr.ProjectID = p.ProjectID
+    
+    INNER JOIN Client c
+        ON p.ClientID = c.ClientID
 
     WHERE pr.FreelancerID = ?
 

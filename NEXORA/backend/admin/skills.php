@@ -1,24 +1,35 @@
-
 <?php
 
-require_once "../shared/functions.php";
+require_once __DIR__ . "/../shared/functions.php";
 
 $adminID = requireAdmin();
+
 $method = $_SERVER["REQUEST_METHOD"];
+
 
 // GET: Retrieve AI skills
 if ($method === "GET") {
 
-    requireMethod("GET");
-
     $sql = "
         SELECT
-            SkillID,
-            SkillName,
-            Distribution
+            s.SkillID,
+            s.SkillName,
+            s.Distribution,
 
-        FROM AISkill
-        ORDER BY SkillName
+            (
+                SELECT COUNT(*)
+                FROM dbo.FreelancerSkill fs
+                WHERE fs.SkillID = s.SkillID
+            ) AS FreelancerUsage,
+
+            (
+                SELECT COUNT(*)
+                FROM dbo.ProjectRequirements pr
+                WHERE pr.SkillID = s.SkillID
+            ) AS ProjectUsage
+
+        FROM dbo.AISkill s
+        ORDER BY s.SkillName
     ";
 
     $stmt = executeQuery($sql);
@@ -29,13 +40,16 @@ if ($method === "GET") {
         $skills[] = $row;
     }
 
-    sendResponse(true, $skills, "AI skills retrieved successfully.");
+    sendResponse(
+        true,
+        $skills,
+        "AI skills retrieved successfully."
+    );
 }
+
 
 // POST: Add new skill
 if ($method === "POST") {
-
-    requireMethod("POST");
 
     $data = getRequestData();
 
@@ -47,20 +61,39 @@ if ($method === "POST") {
         mb_strlen($name) > 100 ||
         mb_strlen($distribution) > 255
     ) {
-        sendResponse(false, null, "Invalid skill information.", 400);
+        sendResponse(
+            false,
+            null,
+            "Invalid skill information.",
+            400
+        );
     }
 
+    // Check duplicate skill
     $check = executeQuery(
-        "SELECT SkillID FROM AISkill WHERE LOWER(SkillName) = LOWER(?)",
+        "
+        SELECT SkillID
+        FROM dbo.AISkill
+        WHERE LOWER(SkillName) = LOWER(?)
+        ",
         [$name]
     );
 
     if (sqlsrv_fetch_array($check, SQLSRV_FETCH_ASSOC)) {
-        sendResponse(false, null, "Skill already exists.", 409);
+        sendResponse(
+            false,
+            null,
+            "Skill already exists.",
+            409
+        );
     }
 
+    // Insert new skill
     $sql = "
-        INSERT INTO AISkill (SkillName, Distribution)
+        INSERT INTO dbo.AISkill (
+            SkillName,
+            Distribution
+        )
         OUTPUT INSERTED.SkillID
         VALUES (?, ?)
     ";
@@ -72,15 +105,19 @@ if ($method === "POST") {
 
     $result = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC);
 
-    sendResponse(true, [
-        "skillID" => $result["SkillID"]
-    ], "AI skill created successfully.", 201);
+    sendResponse(
+        true,
+        [
+            "skillID" => $result["SkillID"]
+        ],
+        "AI skill created successfully.",
+        201
+    );
 }
+
 
 // PUT: Update skill
 if ($method === "PUT") {
-
-    requireMethod("PUT");
 
     $data = getRequestData();
 
@@ -95,13 +132,19 @@ if ($method === "PUT") {
         mb_strlen($name) > 100 ||
         mb_strlen($distribution) > 255
     ) {
-        sendResponse(false, null, "Invalid skill information.", 400);
+        sendResponse(
+            false,
+            null,
+            "Invalid skill information.",
+            400
+        );
     }
 
+    // Check duplicate skill name
     $duplicate = executeQuery(
         "
         SELECT SkillID
-        FROM AISkill
+        FROM dbo.AISkill
         WHERE LOWER(SkillName) = LOWER(?)
         AND SkillID <> ?
         ",
@@ -109,61 +152,111 @@ if ($method === "PUT") {
     );
 
     if (sqlsrv_fetch_array($duplicate, SQLSRV_FETCH_ASSOC)) {
-        sendResponse(false, null, "Another skill has this name.", 409);
+        sendResponse(
+            false,
+            null,
+            "Another skill has this name.",
+            409
+        );
     }
 
+    // Check whether skill exists
     $check = executeQuery(
-        "SELECT SkillID FROM AISkill WHERE SkillID = ?",
+        "
+        SELECT SkillID
+        FROM dbo.AISkill
+        WHERE SkillID = ?
+        ",
         [$skillID]
     );
 
     if (!sqlsrv_fetch_array($check, SQLSRV_FETCH_ASSOC)) {
-        sendResponse(false, null, "Skill not found.", 404);
+        sendResponse(
+            false,
+            null,
+            "Skill not found.",
+            404
+        );
     }
 
-    executeQuery(
-        "
-        UPDATE AISkill
-        SET SkillName = ?, Distribution = ?
+    // Update skill
+    $sql = "
+        UPDATE dbo.AISkill
+        SET
+            SkillName = ?,
+            Distribution = ?
         WHERE SkillID = ?
-        ",
-        [
-            $name,
-            $distribution !== "" ? $distribution : null,
-            $skillID
-        ]
-    );
+    ";
 
-    sendResponse(true, null, "AI skill updated successfully.");
+    executeQuery($sql, [
+        $name,
+        $distribution !== "" ? $distribution : null,
+        $skillID
+    ]);
+
+    sendResponse(
+        true,
+        null,
+        "AI skill updated successfully."
+    );
 }
+
 
 // DELETE: Delete skill
 if ($method === "DELETE") {
-
-    requireMethod("DELETE");
 
     $data = getRequestData();
 
     $skillID = $data["skillID"] ?? null;
 
-    if (!filter_var($skillID, FILTER_VALIDATE_INT) || $skillID <= 0) {
-        sendResponse(false, null, "Invalid skill ID.", 400);
+    if (
+        !filter_var($skillID, FILTER_VALIDATE_INT) ||
+        $skillID <= 0
+    ) {
+        sendResponse(
+            false,
+            null,
+            "Invalid skill ID.",
+            400
+        );
     }
 
+    // Check whether skill exists
     $check = executeQuery(
-        "SELECT SkillID FROM AISkill WHERE SkillID = ?",
+        "
+        SELECT SkillID
+        FROM dbo.AISkill
+        WHERE SkillID = ?
+        ",
         [$skillID]
     );
 
     if (!sqlsrv_fetch_array($check, SQLSRV_FETCH_ASSOC)) {
-        sendResponse(false, null, "Skill not found.", 404);
+        sendResponse(
+            false,
+            null,
+            "Skill not found.",
+            404
+        );
     }
 
+    // Check whether freelancers or projects use this skill
     $usage = executeQuery(
         "
         SELECT
-            (SELECT COUNT(*) FROM FreelancerSkill WHERE SkillID = ?) AS FreelancerUsage,
-            (SELECT COUNT(*) FROM ProjectRequirements WHERE SkillID = ?) AS ProjectUsage
+
+            (
+                SELECT COUNT(*)
+                FROM dbo.FreelancerSkill
+                WHERE SkillID = ?
+            ) AS FreelancerUsage,
+
+            (
+                SELECT COUNT(*)
+                FROM dbo.ProjectRequirements
+                WHERE SkillID = ?
+            ) AS ProjectUsage
+
         ",
         [$skillID, $skillID]
     );
@@ -171,8 +264,8 @@ if ($method === "DELETE") {
     $usageData = sqlsrv_fetch_array($usage, SQLSRV_FETCH_ASSOC);
 
     if (
-        $usageData["FreelancerUsage"] > 0 ||
-        $usageData["ProjectUsage"] > 0
+        (int)$usageData["FreelancerUsage"] > 0 ||
+        (int)$usageData["ProjectUsage"] > 0
     ) {
         sendResponse(
             false,
@@ -182,14 +275,29 @@ if ($method === "DELETE") {
         );
     }
 
+    // Delete skill
     executeQuery(
-        "DELETE FROM AISkill WHERE SkillID = ?",
+        "
+        DELETE FROM dbo.AISkill
+        WHERE SkillID = ?
+        ",
         [$skillID]
     );
 
-    sendResponse(true, null, "AI skill deleted successfully.");
+    sendResponse(
+        true,
+        null,
+        "AI skill deleted successfully."
+    );
 }
 
-sendResponse(false, null, "Method not allowed.", 405);
+
+// Unsupported HTTP method
+sendResponse(
+    false,
+    null,
+    "Method not allowed.",
+    405
+);
 
 ?>

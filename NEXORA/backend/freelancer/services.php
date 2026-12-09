@@ -1,4 +1,3 @@
-
 <?php
 
 require_once "../shared/functions.php";
@@ -14,9 +13,9 @@ if ($method === "GET") {
     $sql = "
         SELECT
             fs.ServiceID,
-            fs.ServiceTitle,
-            fs.Description,
-            fs.StartingPrice,
+            s.ServiceName AS ServiceTitle,
+            fs.ServiceDescription AS Description,
+            fs.Price AS StartingPrice,
             fs.DeliveryDays,
             fs.IsActive,
             s.ServiceName
@@ -29,7 +28,7 @@ if ($method === "GET") {
         WHERE fs.FreelancerID = ?
 
         ORDER BY s.ServiceName
-    ";
+        ";
 
     $stmt = executeQuery($sql, [$freelancerID]);
 
@@ -62,7 +61,6 @@ if ($method === "POST") {
     if (
         !filter_var($serviceID, FILTER_VALIDATE_INT) ||
         $serviceID <= 0 ||
-        $title === "" ||
         mb_strlen($title) > 150 ||
         $description === "" ||
         mb_strlen($description) > 1000 ||
@@ -106,19 +104,17 @@ if ($method === "POST") {
         (
             FreelancerID,
             ServiceID,
-            ServiceTitle,
-            Description,
-            StartingPrice,
+            ServiceDescription,
+            Price,
             DeliveryDays,
             IsActive
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, ?, ?)
     ";
 
     executeQuery($sql, [
         $freelancerID,
         $serviceID,
-        $title,
         $description,
         $price,
         $delivery,
@@ -145,8 +141,6 @@ if ($method === "PUT") {
     if (
         !filter_var($serviceID, FILTER_VALIDATE_INT) ||
         $serviceID <= 0 ||
-        $title === "" ||
-        mb_strlen($title) > 150 ||
         $description === "" ||
         mb_strlen($description) > 1000 ||
         !is_numeric($price) ||
@@ -164,9 +158,8 @@ if ($method === "PUT") {
         UPDATE FreelancerService
 
         SET
-            ServiceTitle = ?,
-            Description = ?,
-            StartingPrice = ?,
+            ServiceDescription = ?,
+            Price = ?,
             DeliveryDays = ?,
             IsActive = ?
 
@@ -175,7 +168,6 @@ if ($method === "PUT") {
     ";
 
     $stmt = executeQuery($sql, [
-        $title,
         $description,
         $price,
         $delivery,
