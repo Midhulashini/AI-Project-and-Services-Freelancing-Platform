@@ -55,7 +55,7 @@
 
             </nav>
 
-            <a href="login.html" class="fd-logout">Log Out</a>
+            <a href="#" class="fd-logout" onclick="logout(); return false;">Logout</a>
 
         </aside>
 
@@ -82,7 +82,7 @@
             <section class="fd-welcome">
 
                 <div>
-                    <h1>Hello, Freelancer!</h1>
+                    <h1 id="helloName">Hello, Freelancer!</h1>
 
                     <p>
                         Find exciting AI projects and grow your career
@@ -102,22 +102,22 @@
 
                 <div class="fd-stat-card">
                     <p>Active Projects</p>
-                    <h2>04</h2>
+                    <h2 id="statActive">0</h2>
                 </div>
 
                 <div class="fd-stat-card">
                     <p>Submitted Proposals</p>
-                    <h2>12</h2>
+                    <h2 id="statProposals">0</h2>
                 </div>
 
                 <div class="fd-stat-card">
                     <p>Completed Projects</p>
-                    <h2>08</h2>
+                    <h2 id="statCompleted">0</h2>
                 </div>
 
                 <div class="fd-stat-card">
                     <p>Total Earnings</p>
-                    <h2>Rs. 85,000</h2>
+                    <h2 id="statEarnings">Rs.0</h2>
                 </div>
 
             </section>
@@ -224,22 +224,33 @@
 <script src="js/api.js"></script>
 <script>
 
-    document.addEventListener("DOMContentLoaded", async function () {
+    document.addEventListener("DOMContentLoaded", async () => {
 
-        const user = await requirePage("Freelancer");
+    // Check authentication
+    const user = await requirePage("Freelancer");
 
-        if (!user) return;
+    if (!user) return;
 
-        console.log("Logged in freelancer:", user);
+    // Retrieve information from PHP
+    const r = await api("freelancer/dashboard.php");
 
-    });
+    if (!r.success) {
+        alert(r.message);
+        return;
+    }
+
+    const d = r.data;
+
+    document.getElementById("helloName").textContent = "Hello, " + d.Name + "!";
+    document.getElementById("statActive").textContent = d.OngoingProjects;
+    document.getElementById("statProposals").textContent = d.TotalProposals;
+    document.getElementById("statCompleted").textContent = d.CompletedProjects;
+    document.getElementById("statEarnings").textContent = money(d.TotalEarnings);
+});
 
 </script>
 
 
-<!--API connection-->
-<script src="js/api.js"></script>
-<script src="js/my-skills.js"></script>
 </body>
 </html>
 

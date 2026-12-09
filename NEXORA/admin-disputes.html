@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Complaints & Disputes | NEXORA</title>
 
     <link rel="stylesheet" href="css/style.css">
@@ -262,6 +262,7 @@
             align-items: center;
             padding: 20px;
             z-index: 1000;
+            overflow-y: auto;
         }
 
         .modal-content {
@@ -270,6 +271,8 @@
             max-width: 500px;
             padding: 25px;
             border-radius: 12px;
+            max-height: 90vh;
+            overflow-y: auto;
         }
 
         .modal-content h2 {
@@ -281,20 +284,70 @@
             color: #555;
             margin-bottom: 12px;
             line-height: 1.6;
+            overflow-wrap: anywhere;
         }
 
         .modal-content strong {
             color: #151b35;
         }
 
-        .close-btn {
-            background: #7357f6;
-            color: white;
+        .modal-content label {
+            display: block;
+            margin: 15px 0 7px;
+            color: #151b35;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .modal-content select,
+        .modal-content textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+        }
+
+        .modal-content textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .close-btn,
+        .save-btn {
             border: none;
             padding: 10px 20px;
             border-radius: 7px;
             cursor: pointer;
-            margin-top: 12px;
+        }
+
+        .close-btn {
+            background: #eee;
+            color: #333;
+        }
+
+        .save-btn {
+            background: #7357f6;
+            color: white;
+        }
+
+        .save-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .page-message {
+            text-align: center;
+            padding: 25px;
+            color: #888;
         }
 
         @media(max-width: 1100px) {
@@ -362,44 +415,50 @@
 
                 <a href="admin-settings.html">Settings</a>
 
-                <a href="index.html">Logout</a>
+                <a href="#" onclick="logout(); return false;">Logout</a>
 
             </nav>
 
         </aside>
+
 
         <!-- Main content -->
         <main class="dispute-main">
 
             <div class="dispute-header">
                 <h1>Complaints & Disputes</h1>
-                <p>Review and manage complaints submitted by clients and freelancers.</p>
+
+                <p>
+                    Review and manage complaints submitted by clients and freelancers.
+                </p>
             </div>
+
 
             <!-- Statistics -->
             <div class="dispute-stats">
 
                 <div class="stat-card">
                     <h3>Total Complaints</h3>
-                    <p id="totalCount">6</p>
+                    <p id="totalCount">0</p>
                 </div>
 
                 <div class="stat-card">
                     <h3>Pending</h3>
-                    <p id="pendingCount">2</p>
+                    <p id="pendingCount">0</p>
                 </div>
 
                 <div class="stat-card">
                     <h3>Investigating</h3>
-                    <p id="investigatingCount">2</p>
+                    <p id="investigatingCount">0</p>
                 </div>
 
                 <div class="stat-card">
                     <h3>Resolved</h3>
-                    <p id="resolvedCount">2</p>
+                    <p id="resolvedCount">0</p>
                 </div>
 
             </div>
+
 
             <!-- Complaint table -->
             <section class="dispute-panel">
@@ -410,8 +469,11 @@
 
                 <div class="filters">
 
-                    <input type="text" id="searchInput"
-                        placeholder="Search by complaint ID, name or subject...">
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search by complaint ID, name or subject..."
+                    >
 
                     <select id="statusFilter">
                         <option value="All">All Statuses</option>
@@ -438,7 +500,13 @@
                             </tr>
                         </thead>
 
-                        <tbody id="disputeTableBody"></tbody>
+                        <tbody id="disputeTableBody">
+                            <tr>
+                                <td colspan="6" class="empty-message">
+                                    Loading complaints...
+                                </td>
+                            </tr>
+                        </tbody>
 
                     </table>
 
@@ -450,6 +518,7 @@
 
     </div>
 
+
     <!-- Complaint Details Modal -->
     <div class="modal" id="detailsModal">
 
@@ -459,83 +528,132 @@
 
             <div id="modalDetails"></div>
 
-            <button class="close-btn" onclick="closeModal()">
-                Close
-            </button>
+            <label for="editStatus">Update Status</label>
+
+            <select id="editStatus">
+                <option value="Pending">Pending</option>
+                <option value="Investigating">Investigating</option>
+                <option value="Resolved">Resolved</option>
+                <option value="Rejected">Rejected</option>
+            </select>
+
+            <label for="adminNote">Admin Note</label>
+
+            <textarea
+                id="adminNote"
+                maxlength="500"
+                placeholder="Enter an administrative note..."
+            ></textarea>
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="save-btn"
+                    id="saveDisputeBtn"
+                    onclick="saveDispute()"
+                >
+                    Save Changes
+                </button>
+
+                <button
+                    type="button"
+                    class="close-btn"
+                    onclick="closeModal()"
+                >
+                    Close
+                </button>
+
+            </div>
 
         </div>
 
     </div>
 
+
+    <!-- Shared API -->
+    <script src="js/api.js"></script>
+
     <script>
 
-        let complaints = [
-            {
-                id: "DSP001",
-                name: "John Smith",
-                subject: "Delayed Project Delivery",
-                date: "2026-11-15",
-                description: "The freelancer has not delivered the project within the agreed deadline.",
-                status: "Pending"
-            },
-            {
-                id: "DSP002",
-                name: "Sarah Johnson",
-                subject: "Payment Issue",
-                date: "2026-11-16",
-                description: "The payment was not reflected after the project was completed.",
-                status: "Investigating"
-            },
-            {
-                id: "DSP003",
-                name: "Michael Brown",
-                subject: "Poor Project Quality",
-                date: "2026-11-18",
-                description: "The delivered work does not match the agreed project requirements.",
-                status: "Resolved"
-            },
-            {
-                id: "DSP004",
-                name: "Emma Wilson",
-                subject: "Communication Problem",
-                date: "2026-11-20",
-                description: "The client has not responded to messages regarding project updates.",
-                status: "Pending"
-            },
-            {
-                id: "DSP005",
-                name: "David Miller",
-                subject: "Unfair Project Cancellation",
-                date: "2026-11-22",
-                description: "The project was cancelled without a clear explanation.",
-                status: "Investigating"
-            },
-            {
-                id: "DSP006",
-                name: "Olivia Taylor",
-                subject: "Incorrect Payment Amount",
-                date: "2026-11-24",
-                description: "The received payment amount differs from the agreed amount.",
-                status: "Resolved"
-            }
-        ];
+        let complaints = [];
+        let selectedDisputeID = null;
 
+
+        // Escape HTML
         function escapeHTML(value) {
-            return String(value).replace(/[&<>"']/g, char => ({
+
+            return String(value ?? "").replace(/[&<>"']/g, char => ({
                 "&": "&amp;",
                 "<": "&lt;",
                 ">": "&gt;",
                 '"': "&quot;",
                 "'": "&#039;"
             })[char]);
+
         }
 
+
+        // Format date
+        function formatDate(value) {
+
+            if (!value) return "N/A";
+
+            const date = new Date(value);
+
+            if (Number.isNaN(date.getTime())) {
+                return String(value);
+            }
+
+            return date.toLocaleDateString();
+
+        }
+
+
+        // Load disputes from backend
+        async function loadComplaints() {
+
+            const tbody = document.getElementById("disputeTableBody");
+
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="6" class="empty-message">
+                        Loading complaints...
+                    </td>
+                </tr>
+            `;
+
+            const result = await api("admin/disputes.php");
+
+            if (!result.success) {
+
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="empty-message">
+                            ${escapeHTML(result.message)}
+                        </td>
+                    </tr>
+                `;
+
+                return;
+            }
+
+            complaints = result.data?.disputes || [];
+
+            displayComplaints();
+
+            updateStats(result.data?.counts || {});
+
+        }
+
+
+        // Display complaints
         function displayComplaints() {
 
             const tbody = document.getElementById("disputeTableBody");
 
             const search = document.getElementById("searchInput")
-                .value.toLowerCase();
+                .value.trim().toLowerCase();
 
             const filter = document.getElementById("statusFilter").value;
 
@@ -543,17 +661,24 @@
 
             const filtered = complaints.filter(item => {
 
+                const id = String(item.DisputeID ?? "");
+
+                const name = String(item.SubmittedBy ?? "");
+
+                const subject = String(item.Subject ?? "");
+
                 const matchesSearch =
-                    item.id.toLowerCase().includes(search) ||
-                    item.name.toLowerCase().includes(search) ||
-                    item.subject.toLowerCase().includes(search);
+                    id.toLowerCase().includes(search) ||
+                    name.toLowerCase().includes(search) ||
+                    subject.toLowerCase().includes(search);
 
                 const matchesStatus =
-                    filter === "All" || item.status === filter;
+                    filter === "All" || item.Status === filter;
 
                 return matchesSearch && matchesStatus;
 
             });
+
 
             if (filtered.length === 0) {
 
@@ -565,112 +690,245 @@
                     </tr>
                 `;
 
+                return;
             }
+
 
             filtered.forEach(item => {
 
-                const index = complaints.indexOf(item);
+                const statusClass = String(item.Status ?? "")
+                    .toLowerCase();
 
-                const statusClass = item.status.toLowerCase();
+                const disputeID = Number(item.DisputeID);
 
                 tbody.innerHTML += `
                     <tr>
-                        <td><strong>${escapeHTML(item.id)}</strong></td>
-                        <td>${escapeHTML(item.name)}</td>
-                        <td>${escapeHTML(item.subject)}</td>
-                        <td>${escapeHTML(item.date)}</td>
+
                         <td>
-                            <span class="status ${statusClass}">
-                                ${escapeHTML(item.status)}
+                            <strong>
+                                #${escapeHTML(item.DisputeID)}
+                            </strong>
+                        </td>
+
+                        <td>
+                            ${escapeHTML(item.SubmittedBy || "Unknown")}
+                            <br>
+                            <small>
+                                ${escapeHTML(item.SubmittedByRole || "")}
+                            </small>
+                        </td>
+
+                        <td>
+                            ${escapeHTML(item.Subject || "No subject")}
+                        </td>
+
+                        <td>
+                            ${escapeHTML(formatDate(item.CreatedAt))}
+                        </td>
+
+                        <td>
+                            <span class="status ${escapeHTML(statusClass)}">
+                                ${escapeHTML(item.Status)}
                             </span>
                         </td>
-                        <td>
-                            <button class="action-btn view-btn"
-                                onclick="viewComplaint(${index})">
-                                View
-                            </button>
 
-                            ${
-                                item.status !== "Resolved" &&
-                                item.status !== "Rejected"
-                                ? `
-                                    <button class="action-btn resolve-btn"
-                                        onclick="resolveComplaint(${index})">
-                                        Resolve
-                                    </button>
-                                `
-                                : ""
-                            }
+                        <td>
+                            <button
+                                class="action-btn view-btn"
+                                onclick="viewComplaint(${disputeID})"
+                            >
+                                View / Manage
+                            </button>
                         </td>
+
                     </tr>
                 `;
 
             });
 
-            updateStats();
         }
 
-        function updateStats() {
+
+        // Update statistics
+        function updateStats(counts) {
 
             document.getElementById("totalCount").textContent =
-                complaints.length;
+                counts.total ?? complaints.length;
 
             document.getElementById("pendingCount").textContent =
-                complaints.filter(item => item.status === "Pending").length;
+                counts.pending ?? 0;
 
             document.getElementById("investigatingCount").textContent =
-                complaints.filter(item => item.status === "Investigating").length;
+                counts.investigating ?? 0;
 
             document.getElementById("resolvedCount").textContent =
-                complaints.filter(item => item.status === "Resolved").length;
+                counts.resolved ?? 0;
+
         }
 
-        function viewComplaint(index) {
 
-            const item = complaints[index];
+        // View complaint details
+        function viewComplaint(disputeID) {
+
+            const item = complaints.find(
+                dispute => Number(dispute.DisputeID) === disputeID
+            );
+
+            if (!item) return;
+
+            selectedDisputeID = disputeID;
 
             document.getElementById("modalDetails").innerHTML = `
-                <p><strong>Complaint ID:</strong> ${escapeHTML(item.id)}</p>
-                <p><strong>Submitted By:</strong> ${escapeHTML(item.name)}</p>
-                <p><strong>Subject:</strong> ${escapeHTML(item.subject)}</p>
-                <p><strong>Date:</strong> ${escapeHTML(item.date)}</p>
-                <p><strong>Status:</strong> ${escapeHTML(item.status)}</p>
-                <p><strong>Description:</strong> ${escapeHTML(item.description)}</p>
+
+                <p>
+                    <strong>Complaint ID:</strong>
+                    #${escapeHTML(item.DisputeID)}
+                </p>
+
+                <p>
+                    <strong>Submitted By:</strong>
+                    ${escapeHTML(item.SubmittedBy || "Unknown")}
+                </p>
+
+                <p>
+                    <strong>Role:</strong>
+                    ${escapeHTML(item.SubmittedByRole || "N/A")}
+                </p>
+
+                <p>
+                    <strong>Subject:</strong>
+                    ${escapeHTML(item.Subject || "N/A")}
+                </p>
+
+                <p>
+                    <strong>Date:</strong>
+                    ${escapeHTML(formatDate(item.CreatedAt))}
+                </p>
+
+                <p>
+                    <strong>Assignment ID:</strong>
+                    ${escapeHTML(item.AssignmentID ?? "N/A")}
+                </p>
+
+                <p>
+                    <strong>Description:</strong>
+                    ${escapeHTML(item.Description || "No description provided.")}
+                </p>
+
+                <p>
+                    <strong>Current Status:</strong>
+                    ${escapeHTML(item.Status)}
+                </p>
+
+                <p>
+                    <strong>Resolved Date:</strong>
+                    ${escapeHTML(formatDate(item.ResolvedAt))}
+                </p>
+
             `;
 
+            document.getElementById("editStatus").value =
+                item.Status;
+
+            document.getElementById("adminNote").value =
+                item.AdminNote || "";
+
             document.getElementById("detailsModal").style.display = "flex";
+
         }
 
+
+        // Close modal
         function closeModal() {
 
             document.getElementById("detailsModal").style.display = "none";
+
+            selectedDisputeID = null;
+
         }
 
-        function resolveComplaint(index) {
 
-            if (confirm("Are you sure you want to mark this complaint as resolved?")) {
+        // Save dispute changes
+        async function saveDispute() {
 
-                complaints[index].status = "Resolved";
+            if (!selectedDisputeID) return;
 
-                displayComplaints();
+            const status = document.getElementById("editStatus").value;
 
-                alert("Complaint marked as resolved successfully!");
+            const adminNote = document.getElementById("adminNote").value.trim();
+
+            const saveButton = document.getElementById("saveDisputeBtn");
+
+            if (adminNote.length > 500) {
+
+                alert("Admin note cannot exceed 500 characters.");
+
+                return;
             }
+
+            saveButton.disabled = true;
+            saveButton.textContent = "Saving...";
+
+            const result = await api(
+                "admin/disputes.php",
+                "PUT",
+                {
+                    disputeID: selectedDisputeID,
+                    status: status,
+                    adminNote: adminNote
+                }
+            );
+
+            saveButton.disabled = false;
+            saveButton.textContent = "Save Changes";
+
+            if (!result.success) {
+
+                alert(result.message || "Unable to update dispute.");
+
+                return;
+            }
+
+            alert("Dispute updated successfully.");
+
+            closeModal();
+
+            await loadComplaints();
+
         }
 
+
+        // Search and filter
         document.getElementById("searchInput")
             .addEventListener("input", displayComplaints);
 
         document.getElementById("statusFilter")
             .addEventListener("change", displayComplaints);
 
-        displayComplaints();
+
+        // Close modal when clicking outside
+        document.getElementById("detailsModal")
+            .addEventListener("click", function(event) {
+
+                if (event.target === this) {
+                    closeModal();
+                }
+
+            });
+
+
+        // Initialize page
+        document.addEventListener("DOMContentLoaded", async () => {
+
+            const user = await requirePage("Admin");
+
+            if (!user) return;
+
+            await loadComplaints();
+
+        });
 
     </script>
 
-
-<!--API connection-->
-<script src="js/api.js"></script>
-<script src="js/my-skills.js"></script>
 </body>
 </html>

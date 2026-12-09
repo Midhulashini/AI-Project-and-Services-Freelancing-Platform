@@ -117,7 +117,7 @@
                     Reviews
                 </a>
 
-                <a href="login.html" class="cd-logout">
+                <a href="#" class="cd-logout" onclick="logout(); return false;">
                     Logout
                 </a>
 
@@ -142,25 +142,25 @@
 
                 <div class="fd-stat-card">
                     <h3>Total Projects</h3>
-                    <h2>12</h2>
+                    <h2 id="clientTotalProjects">0</h2>
                     <p>All posted projects</p>
                 </div>
 
                 <div class="fd-stat-card">
                     <h3>Active Projects</h3>
-                    <h2>05</h2>
+                    <h2 id="clientOpenProjects">0</h2>
                     <p>Currently in progress</p>
                 </div>
 
                 <div class="fd-stat-card">
                     <h3>Received Proposals</h3>
-                    <h2>28</h2>
+                    <h2 id="clientPendingProposals">0</h2>
                     <p>Waiting for review</p>
                 </div>
 
                 <div class="fd-stat-card">
                     <h3>Completed Projects</h3>
-                    <h2>07</h2>
+                    <h2 id="clientCompletedProjects">0</h2>
                     <p>Successfully completed</p>
                 </div>
 
@@ -265,21 +265,31 @@
 <script src="js/api.js"></script>
 <script>
 
-    document.addEventListener("DOMContentLoaded", async function () {
+    document.addEventListener("DOMContentLoaded", async () => {
 
-        const user = await requirePage("Client");
+    // Check authentication
+    const user = await requirePage("Client");
 
-        if (!user) return;
+    if (!user) return;
 
-        console.log("Logged in client:", user);
+    // Retrieve information from PHP
+    const r = await api("client/dashboard.php");
 
-    });
+    if (!r.success) {
+        alert(r.message);
+        return;
+    }
+
+    const d = r.data;
+
+    document.getElementById("clientTotalProjects").textContent = d.TotalProjects;
+    document.getElementById("clientOpenProjects").textContent = d.OpenProjects;
+    document.getElementById("clientPendingProposals").textContent = d.PendingProposals;
+    document.getElementById("clientCompletedProjects").textContent = d.CompletedProjects;
+});
 
 </script>
 
 
-<!--API connection-->
-<script src="js/api.js"></script>
-<script src="js/my-skills.js"></script>
 </body>
 </html>

@@ -14,15 +14,11 @@
             box-sizing: border-box;
         }
 
-        /* Layout */
-
         .cr-layout {
             display: flex;
             min-height: 100vh;
             background: #F7F8FC;
         }
-
-        /* Sidebar */
 
         .cr-sidebar {
             width: 250px;
@@ -89,8 +85,6 @@
             background: rgba(255,255,255,0.08);
         }
 
-        /* Main Content */
-
         .cr-main {
             flex: 1;
             min-width: 0;
@@ -110,8 +104,6 @@
         .cr-header p {
             color: #777;
         }
-
-        /* Statistics */
 
         .cr-stats {
             display: grid;
@@ -138,8 +130,6 @@
             margin-top: 12px;
         }
 
-        /* Sections */
-
         .cr-section {
             background: white;
             padding: 25px;
@@ -153,8 +143,6 @@
             font-size: 20px;
             margin-bottom: 20px;
         }
-
-        /* Review Cards */
 
         .cr-review-card {
             border: 1px solid #eee;
@@ -223,8 +211,6 @@
             font-size: 12px;
             white-space: nowrap;
         }
-
-        /* Review Form */
 
         .cr-form {
             display: flex;
@@ -306,7 +292,22 @@
             background: #5D43DB;
         }
 
-        /* Responsive */
+        .cr-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #cr-form-message {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .cr-empty {
+            color: #777;
+            font-size: 14px;
+            padding: 15px 0;
+        }
 
         @media (max-width: 1000px) {
             .cr-stats {
@@ -343,7 +344,6 @@
                 flex-direction: column;
             }
         }
-
     </style>
 
 </head>
@@ -379,7 +379,9 @@
 
         </nav>
 
-        <a href="login.html" class="cr-logout">Logout</a>
+        <a href="#" class="cr-logout" onclick="logout(); return false;">
+            Logout
+        </a>
 
     </aside>
 
@@ -392,7 +394,9 @@
 
             <h1>Client Reviews</h1>
 
-            <p>Share your experience and review the freelancers you work with.</p>
+            <p>
+                Share your experience and review the freelancers you work with.
+            </p>
 
         </header>
 
@@ -403,22 +407,22 @@
 
             <div class="cr-stat">
                 <p>Reviews Submitted</p>
-                <h2>12</h2>
+                <h2 id="cr-total">0</h2>
             </div>
 
             <div class="cr-stat">
                 <p>Average Rating</p>
-                <h2>4.8 ⭐</h2>
+                <h2 id="cr-average">0.0 ⭐</h2>
             </div>
 
             <div class="cr-stat">
                 <p>Positive Reviews</p>
-                <h2>10</h2>
+                <h2 id="cr-positive">0</h2>
             </div>
 
             <div class="cr-stat">
                 <p>Pending Reviews</p>
-                <h2>03</h2>
+                <h2 id="cr-pending">0</h2>
             </div>
 
         </section>
@@ -434,43 +438,14 @@
 
                 <div class="cr-form-group">
 
-                    <label for="freelancer">Select Freelancer</label>
+                    <label for="assignment">
+                        Select Completed Project
+                    </label>
 
-                    <select id="freelancer" required>
-
-                        <option value="">Choose a freelancer</option>
-
-                        <option value="Sarah Johnson">Sarah Johnson</option>
-
-                        <option value="Michael Brown">Michael Brown</option>
-
-                        <option value="David Wilson">David Wilson</option>
-
-                    </select>
-
-                </div>
-
-
-                <div class="cr-form-group">
-
-                    <label for="project">Select Project</label>
-
-                    <select id="project" required>
-
-                        <option value="">Choose a project</option>
-
-                        <option value="AI Chatbot Development">
-                            AI Chatbot Development
+                    <select id="assignment" required>
+                        <option value="">
+                            Loading completed projects...
                         </option>
-
-                        <option value="Website UI/UX Design">
-                            Website UI/UX Design
-                        </option>
-
-                        <option value="Mobile App Development">
-                            Mobile App Development
-                        </option>
-
                     </select>
 
                 </div>
@@ -506,9 +481,12 @@
 
                     <label for="review">Your Feedback</label>
 
-                    <textarea id="review"
+                    <textarea
+                        id="review"
                         placeholder="Share your experience working with this freelancer..."
-                        required></textarea>
+                        maxlength="500"
+                        required
+                    ></textarea>
 
                 </div>
 
@@ -519,6 +497,8 @@
 
             </form>
 
+            <p id="cr-form-message"></p>
+
         </section>
 
 
@@ -528,92 +508,8 @@
 
             <h2>Previous Reviews</h2>
 
-
-            <div class="cr-review-card">
-
-                <div class="cr-review-top">
-
-                    <div class="cr-freelancer">
-
-                        <div class="cr-avatar">SJ</div>
-
-                        <div>
-                            <h3>Sarah Johnson</h3>
-                            <p>AI Chatbot Development</p>
-                        </div>
-
-                    </div>
-
-                    <span class="cr-review-date">Nov 20, 2026</span>
-
-                </div>
-
-                <div class="cr-stars">★★★★★</div>
-
-                <p class="cr-review-text">
-                    Excellent work! The freelancer delivered the chatbot
-                    according to our requirements. Communication was
-                    professional and the project was completed on time.
-                </p>
-
-            </div>
-
-
-            <div class="cr-review-card">
-
-                <div class="cr-review-top">
-
-                    <div class="cr-freelancer">
-
-                        <div class="cr-avatar">MB</div>
-
-                        <div>
-                            <h3>Michael Brown</h3>
-                            <p>Website UI/UX Design</p>
-                        </div>
-
-                    </div>
-
-                    <span class="cr-review-date">Nov 18, 2026</span>
-
-                </div>
-
-                <div class="cr-stars">★★★★☆</div>
-
-                <p class="cr-review-text">
-                    Great design skills and creative ideas. The final
-                    website design was attractive and user-friendly.
-                </p>
-
-            </div>
-
-
-            <div class="cr-review-card">
-
-                <div class="cr-review-top">
-
-                    <div class="cr-freelancer">
-
-                        <div class="cr-avatar">DW</div>
-
-                        <div>
-                            <h3>David Wilson</h3>
-                            <p>Mobile App Development</p>
-                        </div>
-
-                    </div>
-
-                    <span class="cr-review-date">Nov 12, 2026</span>
-
-                </div>
-
-                <div class="cr-stars">★★★★★</div>
-
-                <p class="cr-review-text">
-                    Very professional and helpful throughout the project.
-                    The development quality was excellent.
-                </p>
-
+            <div id="cr-review-list">
+                <p class="cr-empty">Loading reviews...</p>
             </div>
 
         </section>
@@ -623,49 +519,266 @@
 </div>
 
 
+<!-- API Connection -->
+
+<script src="js/api.js"></script>
+
 <script>
 
-    const reviewForm = document.getElementById("reviewForm");
+    // DISPLAY STAR RATINGS
 
-    reviewForm.addEventListener("submit", function(event) {
+    function crStars(rating) {
 
-        event.preventDefault();
+        const value = Math.max(
+            0,
+            Math.min(5, Math.round(Number(rating) || 0))
+        );
 
-        const freelancer =
-            document.getElementById("freelancer").value;
+        return "★".repeat(value) + "☆".repeat(5 - value);
+    }
 
-        const project =
-            document.getElementById("project").value;
 
-        const review =
-            document.getElementById("review").value;
+    // FORMAT REVIEW DATE
 
-        const rating =
-            document.querySelector('input[name="rating"]:checked');
+    function crDate(value) {
 
-        if (!rating) {
-            alert("Please select a star rating.");
+        if (!value) return "N/A";
+
+        if (typeof value === "object" && value.date) {
+            value = value.date;
+        }
+
+        return String(value).substring(0, 10);
+    }
+
+
+    // LOAD REVIEWS AND COMPLETED ASSIGNMENTS
+
+    async function loadClientReviews() {
+
+        const result = await api("client/reviews.php");
+
+        if (!result.success) {
+
+            document.getElementById("cr-review-list").innerHTML =
+                '<p class="cr-empty">Unable to load reviews.</p>';
+
+            document.getElementById("cr-form-message").textContent =
+                result.message || "Unable to retrieve reviews.";
+
             return;
         }
 
-        alert(
-            "Thank you for your review!\n\n" +
-            "Freelancer: " + freelancer +
-            "\nProject: " + project +
-            "\nRating: " + rating.value + "/5" +
-            "\n\nThis is a frontend demonstration. " +
-            "Review saving will be connected to the backend later."
-        );
+        const data = result.data || {};
 
-        reviewForm.reset();
+        const reviews = data.reviews || [];
+        const assignments = data.reviewableAssignments || [];
+
+
+        // UPDATE STATISTICS
+
+        document.getElementById("cr-total").textContent =
+            data.totalReviews ?? reviews.length;
+
+        document.getElementById("cr-average").textContent =
+            (Number(data.averageRating) || 0).toFixed(1) + " ⭐";
+
+        document.getElementById("cr-positive").textContent =
+            data.positiveReviews ?? 0;
+
+        document.getElementById("cr-pending").textContent =
+            data.pendingReviews ?? assignments.length;
+
+
+        // LOAD COMPLETED ASSIGNMENTS
+
+        const assignmentSelect =
+            document.getElementById("assignment");
+
+        if (assignments.length === 0) {
+
+            assignmentSelect.innerHTML = `
+                <option value="">
+                    No completed projects available for review
+                </option>
+            `;
+
+        } else {
+
+            assignmentSelect.innerHTML = `
+                <option value="">
+                    Choose a completed project
+                </option>
+            `;
+
+            assignments.forEach(item => {
+
+                const option = document.createElement("option");
+
+                option.value = item.AssignmentID;
+
+                option.textContent =
+                    `${item.ProjectTitle} - ${item.FreelancerName}`;
+
+                assignmentSelect.appendChild(option);
+
+            });
+        }
+
+
+        // DISPLAY PREVIOUS REVIEWS
+
+        const reviewList =
+            document.getElementById("cr-review-list");
+
+        if (reviews.length === 0) {
+
+            reviewList.innerHTML = `
+                <p class="cr-empty">
+                    You have not submitted any reviews yet.
+                </p>
+            `;
+
+            return;
+        }
+
+
+        reviewList.innerHTML = reviews.map(item => {
+
+            const name = item.FreelancerName || "Freelancer";
+
+            const initials = name
+                .split(" ")
+                .filter(Boolean)
+                .map(part => part[0])
+                .join("")
+                .substring(0, 2)
+                .toUpperCase();
+
+            return `
+
+                <div class="cr-review-card">
+
+                    <div class="cr-review-top">
+
+                        <div class="cr-freelancer">
+
+                            <div class="cr-avatar">
+                                ${esc(initials)}
+                            </div>
+
+                            <div>
+
+                                <h3>${esc(name)}</h3>
+
+                                <p>
+                                    ${esc(item.ProjectTitle || "Project")}
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <span class="cr-review-date">
+                            ${esc(crDate(item.ReviewDate))}
+                        </span>
+
+                    </div>
+
+                    <div class="cr-stars">
+                        ${crStars(item.Rating)}
+                    </div>
+
+                    <p class="cr-review-text">
+                        ${esc(item.Comment || "No written feedback provided.")}
+                    </p>
+
+                </div>
+
+            `;
+
+        }).join("");
+
+    }
+
+
+    // SUBMIT REVIEW
+
+    document.getElementById("reviewForm").addEventListener(
+        "submit",
+        async function(event) {
+
+            event.preventDefault();
+
+            const assignmentID =
+                document.getElementById("assignment").value;
+
+            const rating =
+                document.querySelector(
+                    'input[name="rating"]:checked'
+                );
+
+            const comment =
+                document.getElementById("review").value.trim();
+
+            const message =
+                document.getElementById("cr-form-message");
+
+            if (!assignmentID || !rating || !comment) {
+
+                message.textContent =
+                    "Please complete all review fields.";
+
+                return;
+            }
+
+            const submitButton =
+                this.querySelector("button[type='submit']");
+
+            submitButton.disabled = true;
+            submitButton.textContent = "Submitting...";
+
+            const result = await api(
+                "client/reviews.php",
+                "POST",
+                {
+                    assignmentID: Number(assignmentID),
+                    rating: Number(rating.value),
+                    comment: comment
+                }
+            );
+
+            submitButton.disabled = false;
+            submitButton.textContent = "Submit Review";
+
+            message.textContent =
+                result.message || "";
+
+            if (!result.success) {
+                return;
+            }
+
+            this.reset();
+
+            await loadClientReviews();
+
+        }
+    );
+
+
+    // INITIALIZE PAGE
+
+    document.addEventListener("DOMContentLoaded", async () => {
+
+        const user = await requirePage("Client");
+
+        if (!user) return;
+
+        await loadClientReviews();
 
     });
 
 </script>
 
-
-<!--API connection-->
-<script src="js/api.js"></script>
-<script src="js/my-skills.js"></script>
 </body>
 </html>

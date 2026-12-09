@@ -396,7 +396,7 @@
             <h4>ACCOUNT</h4>
 
             <nav class="au-nav">
-                <a href="login.html">Logout</a>
+                <a href="#" onclick="logout(); return false;">Logout</a>
             </nav>
 
         </aside>
@@ -489,135 +489,9 @@
                         </thead>
 
                         <tbody id="au-user-list">
-
-                            <tr data-role="Freelancer" data-status="Active">
-                                <td>
-                                    <div class="au-user">
-                                        <div class="au-avatar">JD</div>
-                                        <div>
-                                            <div class="au-user-name">John David</div>
-                                            <div class="au-user-email">john@gmail.com</div>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td><span class="au-role">Freelancer</span></td>
-                                <td>2026-10-12</td>
-                                <td><span class="au-status au-active-status">Active</span></td>
-                                <td><button class="au-action" onclick="toggleUser(this)">Deactivate</button></td>
+                            <tr>
+                                <td colspan="5" style="text-align:center;">Loading users...</td>
                             </tr>
-
-                            <tr data-role="Freelancer" data-status="Active">
-                                <td>
-                                    <div class="au-user">
-                                        <div class="au-avatar">SM</div>
-                                        <div>
-                                            <div class="au-user-name">Sarah Miller</div>
-                                            <div class="au-user-email">sarah@gmail.com</div>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td><span class="au-role">Freelancer</span></td>
-                                <td>2026-10-15</td>
-                                <td><span class="au-status au-active-status">Active</span></td>
-                                <td><button class="au-action" onclick="toggleUser(this)">Deactivate</button></td>
-                            </tr>
-
-                            <tr data-role="Client" data-status="Active">
-                                <td>
-                                    <div class="au-user">
-                                        <div class="au-avatar">MK</div>
-                                        <div>
-                                            <div class="au-user-name">Michael King</div>
-                                            <div class="au-user-email">michael@gmail.com</div>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td><span class="au-role">Client</span></td>
-                                <td>2026-10-18</td>
-                                <td><span class="au-status au-active-status">Active</span></td>
-                                <td><button class="au-action" onclick="toggleUser(this)">Deactivate</button></td>
-                            </tr>
-
-                            <tr data-role="Freelancer" data-status="Active">
-                                <td>
-                                    <div class="au-user">
-                                        <div class="au-avatar">EW</div>
-                                        <div>
-                                            <div class="au-user-name">Emily Wilson</div>
-                                            <div class="au-user-email">emily@gmail.com</div>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td><span class="au-role">Freelancer</span></td>
-                                <td>2026-10-20</td>
-                                <td><span class="au-status au-active-status">Active</span></td>
-                                <td><button class="au-action" onclick="toggleUser(this)">Deactivate</button></td>
-                            </tr>
-
-                            <tr data-role="Client" data-status="Pending">
-                                <td>
-                                    <div class="au-user">
-                                        <div class="au-avatar">RJ</div>
-                                        <div>
-                                            <div class="au-user-name">Robert James</div>
-                                            <div class="au-user-email">robert@gmail.com</div>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td><span class="au-role">Client</span></td>
-                                <td>2026-10-22</td>
-                                <td><span class="au-status au-pending-status">Pending</span></td>
-                                <td><button class="au-action" onclick="toggleUser(this)">Activate</button></td>
-                            </tr>
-
-                            <tr data-role="Freelancer" data-status="Pending">
-                                <td>
-                                    <div class="au-user">
-                                        <div class="au-avatar">OL</div>
-                                        <div>
-                                            <div class="au-user-name">Olivia Lee</div>
-                                            <div class="au-user-email">olivia@gmail.com</div>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td><span class="au-role">Freelancer</span></td>
-                                <td>2026-10-25</td>
-                                <td><span class="au-status au-pending-status">Pending</span></td>
-                                <td><button class="au-action" onclick="toggleUser(this)">Activate</button></td>
-                            </tr>
-
-                            <tr data-role="Client" data-status="Active">
-                                <td>
-                                    <div class="au-user">
-                                        <div class="au-avatar">DW</div>
-                                        <div>
-                                            <div class="au-user-name">Daniel White</div>
-                                            <div class="au-user-email">daniel@gmail.com</div>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td><span class="au-role">Client</span></td>
-                                <td>2026-10-27</td>
-                                <td><span class="au-status au-active-status">Active</span></td>
-                                <td><button class="au-action" onclick="toggleUser(this)">Deactivate</button></td>
-                            </tr>
-
-                            <tr data-role="Admin" data-status="Active">
-                                <td>
-                                    <div class="au-user">
-                                        <div class="au-avatar">AD</div>
-                                        <div>
-                                            <div class="au-user-name">Admin User</div>
-                                            <div class="au-user-email">admin@nexora.com</div>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td><span class="au-role">Admin</span></td>
-                                <td>2026-09-01</td>
-                                <td><span class="au-status au-active-status">Active</span></td>
-                                <td><button class="au-action" disabled>Protected</button></td>
-                            </tr>
-
                         </tbody>
 
                     </table>
@@ -634,129 +508,167 @@
 
     </div>
 
-    <!-- Frontend JavaScript -->
-
-    <script>
-
-        const searchInput = document.getElementById("au-search");
-        const filterInput = document.getElementById("au-filter");
-
-        function filterUsers() {
-
-            const searchValue = searchInput.value.toLowerCase();
-            const roleValue = filterInput.value;
-
-            const rows = document.querySelectorAll("#au-user-list tr");
-
-            let visibleCount = 0;
-
-            rows.forEach(row => {
-
-                const name = row.querySelector(".au-user-name").textContent.toLowerCase();
-                const email = row.querySelector(".au-user-email").textContent.toLowerCase();
-                const role = row.dataset.role;
-
-                const matchesSearch =
-                    name.includes(searchValue) || email.includes(searchValue);
-
-                const matchesRole =
-                    roleValue === "all" || role === roleValue;
-
-                if (matchesSearch && matchesRole) {
-                    row.style.display = "";
-                    visibleCount++;
-                } else {
-                    row.style.display = "none";
-                }
-
-            });
-
-            document.getElementById("au-empty").style.display =
-                visibleCount === 0 ? "block" : "none";
-        }
-
-        searchInput.addEventListener("input", filterUsers);
-        filterInput.addEventListener("change", filterUsers);
 
 
-        function toggleUser(button) {
-
-            const row = button.closest("tr");
-
-            if (row.dataset.role === "Admin") {
-                alert("Admin account is protected.");
-                return;
-            }
-
-            const currentStatus = row.dataset.status;
-
-            if (currentStatus === "Active") {
-
-                const confirmAction = confirm("Are you sure you want to deactivate this user?");
-
-                if (!confirmAction) return;
-
-                row.dataset.status = "Pending";
-
-            } else {
-
-                const confirmAction = confirm("Do you want to activate this user?");
-
-                if (!confirmAction) return;
-
-                row.dataset.status = "Active";
-
-            }
-
-            const statusCell = row.querySelector(".au-status");
-
-            if (row.dataset.status === "Active") {
-
-                statusCell.textContent = "Active";
-                statusCell.className = "au-status au-active-status";
-                button.textContent = "Deactivate";
-
-            } else {
-
-                statusCell.textContent = "Pending";
-                statusCell.className = "au-status au-pending-status";
-                button.textContent = "Activate";
-
-            }
-
-            updateStatistics();
-
-        }
-
-
-        function updateStatistics() {
-
-            const rows = document.querySelectorAll("#au-user-list tr");
-
-            let freelancers = 0;
-            let clients = 0;
-            let active = 0;
-
-            rows.forEach(row => {
-
-                if (row.dataset.role === "Freelancer") freelancers++;
-                if (row.dataset.role === "Client") clients++;
-                if (row.dataset.status === "Active") active++;
-
-            });
-
-            document.getElementById("au-total").textContent = rows.length;
-            document.getElementById("au-freelancers").textContent = freelancers;
-            document.getElementById("au-clients").textContent = clients;
-            document.getElementById("au-active").textContent = active;
-
-        }
-
-    </script>
-
-
-<!--API connection-->
+<!-- API connection -->
 <script src="js/api.js"></script>
-<script src="js/my-skills.js"></script>
+
+<script>
+let allUsers = [];
+
+function getUserName(u) {
+    return u.FreelancerName ||
+           u.ClientName ||
+           u.AdminName ||
+           u.Email ||
+           "Unknown User";
+}
+
+function isUserActive(value) {
+    return value === true || value === 1 || value === "1";
+}
+
+async function loadUsers() {
+    const result = await api("admin/users.php");
+
+    if (!result.success) {
+        alert(result.message || "Unable to load users.");
+        return;
+    }
+
+    allUsers = result.data || [];
+
+    // Update statistics
+    document.getElementById("au-total").textContent = allUsers.length;
+
+    document.getElementById("au-freelancers").textContent =
+        allUsers.filter(u => u.Role === "Freelancer").length;
+
+    document.getElementById("au-clients").textContent =
+        allUsers.filter(u => u.Role === "Client").length;
+
+    document.getElementById("au-active").textContent =
+        allUsers.filter(u => isUserActive(u.IsActive)).length;
+
+    displayUsers();
+}
+
+function displayUsers() {
+    const searchValue =
+        document.getElementById("au-search").value.toLowerCase();
+
+    const roleValue =
+        document.getElementById("au-filter").value;
+
+    const filteredUsers = allUsers.filter(u => {
+        const name = getUserName(u).toLowerCase();
+        const email = String(u.Email || "").toLowerCase();
+
+        const matchesSearch =
+            name.includes(searchValue) || email.includes(searchValue);
+
+        const matchesRole =
+            roleValue === "all" || u.Role === roleValue;
+
+        return matchesSearch && matchesRole;
+    });
+
+    const tbody = document.getElementById("au-user-list");
+    const emptyMessage = document.getElementById("au-empty");
+
+    if (filteredUsers.length === 0) {
+        tbody.innerHTML = "";
+        emptyMessage.style.display = "block";
+        return;
+    }
+
+    emptyMessage.style.display = "none";
+
+    tbody.innerHTML = filteredUsers.map(u => {
+        const active = isUserActive(u.IsActive);
+        const name = getUserName(u);
+        const initials = name
+            .split(" ")
+            .map(part => part.charAt(0))
+            .join("")
+            .substring(0, 2)
+            .toUpperCase();
+
+        const joinedDate = u.CreatedAt
+            ? String(u.CreatedAt).substring(0, 10)
+            : "N/A";
+
+        const action = u.Role === "Admin"
+            ? `<button class="au-action" disabled>Protected</button>`
+            : `<button class="au-action"
+                    onclick="toggleUser(${Number(u.UserID)}, ${!active})">
+                    ${active ? "Deactivate" : "Activate"}
+               </button>`;
+
+        return `
+            <tr>
+                <td>
+                    <div class="au-user">
+                        <div class="au-avatar">${esc(initials)}</div>
+                        <div>
+                            <div class="au-user-name">${esc(name)}</div>
+                            <div class="au-user-email">${esc(u.Email)}</div>
+                        </div>
+                    </div>
+                </td>
+
+                <td><span class="au-role">${esc(u.Role)}</span></td>
+
+                <td>${esc(joinedDate)}</td>
+
+                <td>
+                    <span class="au-status ${active ? "au-active-status" : "au-pending-status"}">
+                        ${active ? "Active" : "Inactive"}
+                    </span>
+                </td>
+
+                <td>${action}</td>
+            </tr>
+        `;
+    }).join("");
+}
+
+// Activate or deactivate a user through the backend
+async function toggleUser(userID, isActive) {
+    const action = isActive ? "activate" : "deactivate";
+
+    if (!confirm(`Are you sure you want to ${action} this user?`)) {
+        return;
+    }
+
+    const result = await api("admin/users.php", "PUT", {
+        userID: userID,
+        isActive: isActive
+    });
+
+    alert(result.message || (result.success ? "User updated." : "Update failed."));
+
+    if (result.success) {
+        await loadUsers();
+    }
+}
+
+// Search and role filter
+document.getElementById("au-search")
+    .addEventListener("input", displayUsers);
+
+document.getElementById("au-filter")
+    .addEventListener("change", displayUsers);
+
+// Check admin authentication and load database users
+document.addEventListener("DOMContentLoaded", async () => {
+    const user = await requirePage("Admin");
+
+    if (!user) return;
+
+    await loadUsers();
+});
+</script>
+
 </body>
 </html>

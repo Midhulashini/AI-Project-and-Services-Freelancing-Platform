@@ -277,6 +277,72 @@
             font-weight: 600;
         }
 
+
+/* Payment and assignment actions */
+
+        .ct-project-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+            padding-top: 18px;
+            border-top: 1px solid #eee;
+        }
+
+        .ct-payment-form {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .ct-payment-form input,
+        .ct-payment-form select {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            font-size: 13px;
+        }
+
+        .ct-payment-form input {
+            width: 150px;
+        }
+
+        .ct-payment-form button,
+        .ct-complete-btn {
+            border: none;
+            background: #7357F6;
+            color: white;
+            padding: 11px 17px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .ct-payment-form button:hover,
+        .ct-complete-btn:hover {
+            background: #4D27C8;
+        }
+
+        .ct-payment-form button:disabled,
+        .ct-complete-btn:disabled {
+            background: #aaa;
+            cursor: not-allowed;
+        }
+
+        .ct-payment-note {
+            width: 100%;
+            color: #777;
+            font-size: 12px;
+        }
+
+        .ct-no-projects {
+            padding: 20px;
+            color: #777;
+            text-align: center;
+        }
+
+
         /* Responsive */
 
         @media (max-width: 1000px) {
@@ -356,7 +422,7 @@
 
         </nav>
 
-        <a href="login.html" class="ct-logout">Logout</a>
+        <a href="#" class="ct-logout" onclick="logout(); return false;">Logout</a>
 
     </aside>
 
@@ -375,236 +441,42 @@
 
 
         <!-- Statistics -->
-
+        
         <section class="ct-stats">
 
             <div class="ct-stat">
                 <p>Total Projects</p>
-                <h2>08</h2>
+                <h2 id="ct-total">0</h2>
             </div>
 
             <div class="ct-stat">
                 <p>Ongoing Projects</p>
-                <h2>05</h2>
+                <h2 id="ct-ongoing">0</h2>
             </div>
 
             <div class="ct-stat">
                 <p>Completed Projects</p>
-                <h2>02</h2>
+                <h2 id="ct-completed">0</h2>
             </div>
 
             <div class="ct-stat">
-                <p>Pending Milestones</p>
-                <h2>04</h2>
+                <p>Outstanding Balance</p>
+                <h2 id="ct-balance">Rs. 0</h2>
             </div>
 
         </section>
-
 
         <!-- Project Progress -->
-
         <section class="ct-section">
 
-            <h2>Project Progress</h2>
+            <h2>My Assigned Projects</h2>
 
-            <div class="ct-project">
-
-                <div class="ct-project-top">
-
-                    <div>
-                        <h3>AI Chatbot Development</h3>
-                        <p>Freelancer: Sarah Johnson</p>
-                    </div>
-
-                    <span class="ct-status">In Progress</span>
-
-                </div>
-
-                <div class="ct-progress-info">
-                    <span>Project Completion</span>
-                    <strong>75%</strong>
-                </div>
-
-                <div class="ct-progress">
-                    <div class="ct-progress-fill" style="width: 75%;"></div>
-                </div>
-
-                <div class="ct-details">
-
-                    <div>
-                        <span>Start Date</span>
-                        <strong>Nov 05, 2026</strong>
-                    </div>
-
-                    <div>
-                        <span>Deadline</span>
-                        <strong>Dec 15, 2026</strong>
-                    </div>
-
-                    <div>
-                        <span>Budget</span>
-                        <strong>Rs. 45,000</strong>
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <div class="ct-project">
-
-                <div class="ct-project-top">
-
-                    <div>
-                        <h3>Website UI/UX Design</h3>
-                        <p>Freelancer: Michael Brown</p>
-                    </div>
-
-                    <span class="ct-status">In Progress</span>
-
-                </div>
-
-                <div class="ct-progress-info">
-                    <span>Project Completion</span>
-                    <strong>45%</strong>
-                </div>
-
-                <div class="ct-progress">
-                    <div class="ct-progress-fill" style="width: 45%;"></div>
-                </div>
-
-                <div class="ct-details">
-
-                    <div>
-                        <span>Start Date</span>
-                        <strong>Nov 10, 2026</strong>
-                    </div>
-
-                    <div>
-                        <span>Deadline</span>
-                        <strong>Dec 20, 2026</strong>
-                    </div>
-
-                    <div>
-                        <span>Budget</span>
-                        <strong>Rs. 35,000</strong>
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <div class="ct-project">
-
-                <div class="ct-project-top">
-
-                    <div>
-                        <h3>Mobile App Development</h3>
-                        <p>Freelancer: David Wilson</p>
-                    </div>
-
-                    <span class="ct-status">In Progress</span>
-
-                </div>
-
-                <div class="ct-progress-info">
-                    <span>Project Completion</span>
-                    <strong>30%</strong>
-                </div>
-
-                <div class="ct-progress">
-                    <div class="ct-progress-fill" style="width: 30%;"></div>
-                </div>
-
-                <div class="ct-details">
-
-                    <div>
-                        <span>Start Date</span>
-                        <strong>Nov 15, 2026</strong>
-                    </div>
-
-                    <div>
-                        <span>Deadline</span>
-                        <strong>Jan 15, 2027</strong>
-                    </div>
-
-                    <div>
-                        <span>Budget</span>
-                        <strong>Rs. 60,000</strong>
-                    </div>
-
-                </div>
-
+            <div id="ct-project-list">
+                <p>Loading assigned projects...</p>
             </div>
 
         </section>
-
-
-        <!-- Project Milestones -->
-
-        <section class="ct-section">
-
-            <h2>Project Milestones</h2>
-
-            <div class="ct-table-container">
-
-                <table class="ct-milestones">
-
-                    <thead>
-                        <tr>
-                            <th>Milestone</th>
-                            <th>Project</th>
-                            <th>Due Date</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
-                        <tr>
-                            <td>Requirement Analysis</td>
-                            <td>AI Chatbot</td>
-                            <td>Nov 12, 2026</td>
-                            <td class="ct-complete">Completed</td>
-                        </tr>
-
-                        <tr>
-                            <td>UI Design</td>
-                            <td>AI Chatbot</td>
-                            <td>Nov 25, 2026</td>
-                            <td class="ct-complete">Completed</td>
-                        </tr>
-
-                        <tr>
-                            <td>Development</td>
-                            <td>AI Chatbot</td>
-                            <td>Dec 05, 2026</td>
-                            <td class="ct-pending">In Progress</td>
-                        </tr>
-
-                        <tr>
-                            <td>Final Testing</td>
-                            <td>AI Chatbot</td>
-                            <td>Dec 15, 2026</td>
-                            <td class="ct-pending">Pending</td>
-                        </tr>
-
-                        <tr>
-                            <td>Prototype Design</td>
-                            <td>Mobile App</td>
-                            <td>Dec 10, 2026</td>
-                            <td class="ct-pending">Pending</td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        </section>
-
+        
     </main>
 
 </div>
@@ -612,6 +484,326 @@
 
 <!--API connection-->
 <script src="js/api.js"></script>
-<script src="js/my-skills.js"></script>
+
+<script>
+
+let clientAssignments = [];
+
+function getAssignmentStatus(assignment) {
+    return String(assignment.AssignmentStatus || "").trim();
+}
+
+function formatDate(value) {
+
+    if (!value) return "N/A";
+
+    if (typeof value === "object" && value.date) {
+        value = value.date;
+    }
+
+    return String(value).substring(0, 10);
+}
+
+
+// Retrieve assigned projects
+async function loadAssignments() {
+
+    const box = document.getElementById("ct-project-list");
+
+    box.innerHTML = "<p>Loading assigned projects...</p>";
+
+    const result = await api("client/assignments.php");
+
+    if (!result.success) {
+        box.innerHTML = "<p>Unable to load assigned projects.</p>";
+        alert(result.message || "Unable to load projects.");
+        return;
+    }
+
+    clientAssignments = result.data || [];
+
+    updateAssignmentStatistics();
+    displayAssignments();
+}
+
+
+// Update statistics
+function updateAssignmentStatistics() {
+
+    const total = clientAssignments.length;
+
+    const ongoing = clientAssignments.filter(a =>
+        getAssignmentStatus(a).toLowerCase() === "in progress"
+    ).length;
+
+    const completed = clientAssignments.filter(a =>
+        getAssignmentStatus(a).toLowerCase() === "completed"
+    ).length;
+
+    const outstandingBalance = clientAssignments.reduce(
+        (sum, a) => sum + Math.max(0, Number(a.Balance) || 0),
+        0
+    );
+
+    document.getElementById("ct-total").textContent = total;
+    document.getElementById("ct-ongoing").textContent = ongoing;
+    document.getElementById("ct-completed").textContent = completed;
+    document.getElementById("ct-balance").textContent =
+        money(outstandingBalance);
+}
+
+
+// Display assigned projects
+function displayAssignments() {
+
+    const box = document.getElementById("ct-project-list");
+
+    if (clientAssignments.length === 0) {
+        box.innerHTML = `
+            <div class="ct-no-projects">
+                No assigned projects found.
+            </div>
+        `;
+        return;
+    }
+
+    box.innerHTML = clientAssignments.map(a => {
+
+        const assignmentID = Number(a.AssignmentID);
+        const status = getAssignmentStatus(a);
+        const isCompleted = status.toLowerCase() === "completed";
+
+        const agreedAmount = Number(a.AgreedAmount) || 0;
+        const paidAmount = Number(a.PaidAmount) || 0;
+        const balance = Math.max(0, Number(a.Balance) || 0);
+
+        return `
+            <div class="ct-project">
+
+                <div class="ct-project-top">
+
+                    <div>
+                        <h3>${esc(a.ProjectTitle || "Untitled Project")}</h3>
+                        <p>
+                            Freelancer:
+                            ${esc(a.FreelancerName || "Not available")}
+                        </p>
+                    </div>
+
+                    <span class="ct-status">
+                        ${esc(status)}
+                    </span>
+
+                </div>
+
+                <div class="ct-details">
+
+                    <div>
+                        <span>Start Date</span>
+                        <strong>${esc(formatDate(a.StartDate))}</strong>
+                    </div>
+
+                    <div>
+                        <span>Deadline</span>
+                        <strong>${esc(formatDate(a.Deadline))}</strong>
+                    </div>
+
+                    <div>
+                        <span>Agreed Amount</span>
+                        <strong>${money(agreedAmount)}</strong>
+                    </div>
+
+                    <div>
+                        <span>Paid Amount</span>
+                        <strong>${money(paidAmount)}</strong>
+                    </div>
+
+                    <div>
+                        <span>Remaining Balance</span>
+                        <strong>${money(balance)}</strong>
+                    </div>
+
+                    <div>
+                        <span>Freelancer Rating</span>
+                        <strong>${esc(a.AverageRating ?? "N/A")}</strong>
+                    </div>
+
+                </div>
+
+                <div class="ct-project-actions">
+
+                    ${
+                        !isCompleted && balance > 0
+                        ? `
+                            <form class="ct-payment-form"
+                                  data-assignment-id="${assignmentID}">
+
+                                <input
+                                    type="number"
+                                    name="amount"
+                                    min="0.01"
+                                    max="${balance}"
+                                    step="0.01"
+                                    value="${balance.toFixed(2)}"
+                                    required
+                                    aria-label="Payment amount">
+
+                                <select name="paymentMethod" required>
+                                    <option value="Bank Transfer">Bank Transfer</option>
+                                    <option value="Card">Card</option>
+                                    <option value="Cash">Cash</option>
+                                </select>
+
+                                <button type="submit">
+                                    Make Payment
+                                </button>
+
+                                <p class="ct-payment-note">
+                                    Payment records are created as pending
+                                    until verified.
+                                </p>
+
+                            </form>
+                        `
+                        : `
+                            <p class="ct-payment-note">
+                                ${
+                                    isCompleted
+                                    ? "This assignment is completed."
+                                    : "No outstanding balance."
+                                }
+                            </p>
+                        `
+                    }
+
+                    ${
+                        !isCompleted
+                        ? `
+                            <button
+                                type="button"
+                                class="ct-complete-btn"
+                                data-complete-id="${assignmentID}">
+                                Mark as Completed
+                            </button>
+                        `
+                        : ""
+                    }
+
+                </div>
+
+            </div>
+        `;
+
+    }).join("");
+}
+
+
+// Handle payment form submissions
+document.getElementById("ct-project-list")
+    .addEventListener("submit", async event => {
+
+        const form = event.target.closest(".ct-payment-form");
+
+        if (!form) return;
+
+        event.preventDefault();
+
+        const assignmentID = Number(form.dataset.assignmentId);
+        const amount = Number(form.elements.amount.value);
+        const paymentMethod = form.elements.paymentMethod.value;
+
+        const assignment = clientAssignments.find(
+            a => Number(a.AssignmentID) === assignmentID
+        );
+
+        if (!assignment || !Number.isFinite(amount) || amount <= 0) {
+            alert("Please enter a valid payment amount.");
+            return;
+        }
+
+        if (amount > Number(assignment.Balance)) {
+            alert("Payment amount cannot exceed the remaining balance.");
+            return;
+        }
+
+        const button = form.querySelector("button");
+        button.disabled = true;
+        button.textContent = "Submitting...";
+
+        const result = await api(
+            "client/make-payment.php",
+            "POST",
+            {
+                assignmentID,
+                amount,
+                paymentMethod
+            }
+        );
+
+        alert(result.message || (
+            result.success ? "Payment submitted." : "Payment failed."
+        ));
+
+        if (result.success) {
+            await loadAssignments();
+        } else {
+            button.disabled = false;
+            button.textContent = "Make Payment";
+        }
+    });
+
+
+// Handle assignment completion
+document.getElementById("ct-project-list")
+    .addEventListener("click", async event => {
+
+        const button = event.target.closest("[data-complete-id]");
+
+        if (!button) return;
+
+        const assignmentID = Number(button.dataset.completeId);
+
+        if (!confirm(
+            "Are you sure you want to mark this assignment as completed?"
+        )) {
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Updating...";
+
+        const result = await api(
+            "client/complete-assignment.php",
+            "POST",
+            {
+                assignmentID
+            }
+        );
+
+        alert(result.message || (
+            result.success ? "Assignment completed." : "Unable to complete assignment."
+        ));
+
+        if (result.success) {
+            await loadAssignments();
+        } else {
+            button.disabled = false;
+            button.textContent = "Mark as Completed";
+        }
+    });
+
+
+// Initialize page
+document.addEventListener("DOMContentLoaded", async () => {
+
+    const user = await requirePage("Client");
+
+    if (!user) return;
+
+    await loadAssignments();
+
+});
+
+</script>
 </body>
 </html>

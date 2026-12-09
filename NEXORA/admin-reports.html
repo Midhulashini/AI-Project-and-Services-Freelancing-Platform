@@ -144,6 +144,7 @@
         .ar-stat-card h2 {
             margin: 0;
             font-size: 27px;
+            overflow-wrap: anywhere;
         }
 
         .ar-stat-card span {
@@ -167,6 +168,7 @@
             padding: 25px;
             border-radius: 14px;
             box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+            min-width: 0;
         }
 
         .ar-card h2 {
@@ -183,13 +185,14 @@
         /* Bar Chart */
 
         .ar-chart {
-            height: 220px;
+            min-height: 220px;
             display: flex;
             align-items: flex-end;
             justify-content: space-around;
-            gap: 15px;
+            gap: 12px;
             padding: 10px 5px 0;
             border-bottom: 1px solid #E8E8EF;
+            overflow-x: auto;
         }
 
         .ar-bar-group {
@@ -197,12 +200,14 @@
             flex-direction: column;
             align-items: center;
             justify-content: flex-end;
-            height: 100%;
+            height: 210px;
             flex: 1;
+            min-width: 35px;
         }
 
         .ar-bar {
             width: 38px;
+            max-width: 100%;
             background: #7357F6;
             border-radius: 7px 7px 0 0;
             transition: 0.3s;
@@ -217,6 +222,7 @@
             color: #777D91;
             margin-top: 10px;
             margin-bottom: 5px;
+            text-align: center;
         }
 
         .ar-bar-value {
@@ -226,7 +232,7 @@
             font-weight: bold;
         }
 
-        /* Project Distribution */
+        /* Distribution */
 
         .ar-distribution {
             display: flex;
@@ -242,6 +248,7 @@
         .ar-distribution-info {
             display: flex;
             justify-content: space-between;
+            gap: 10px;
             font-size: 13px;
             margin-bottom: 9px;
         }
@@ -255,36 +262,18 @@
 
         .ar-progress-fill {
             height: 100%;
+            background: #7357F6;
             border-radius: 20px;
         }
 
-        .ar-fill-purple {
-            width: 65%;
-            background: #7357F6;
-        }
-
-        .ar-fill-cyan {
-            width: 45%;
-            background: #35C6E8;
-        }
-
-        .ar-fill-green {
-            width: 80%;
-            background: #36B37E;
-        }
-
-        .ar-fill-orange {
-            width: 30%;
-            background: #F0A43C;
-        }
-
-        /* Activity Table */
+        /* Tables */
 
         .ar-activity {
             background: white;
             padding: 25px;
             border-radius: 14px;
             box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+            margin-bottom: 25px;
         }
 
         .ar-activity h2 {
@@ -316,24 +305,14 @@
             font-size: 13px;
         }
 
-        .ar-status {
-            padding: 6px 10px;
-            border-radius: 20px;
-            font-size: 11px;
-        }
-
-        .ar-success {
-            background: #E4F8EC;
-            color: #219653;
-        }
-
-        .ar-pending {
-            background: #FFF3D9;
-            color: #C58A19;
+        .ar-empty {
+            text-align: center;
+            padding: 25px !important;
+            color: #888;
         }
 
         .ar-download {
-            margin-top: 25px;
+            margin-top: 20px;
             padding: 12px 20px;
             background: #7357F6;
             border: none;
@@ -345,6 +324,11 @@
 
         .ar-download:hover {
             background: #5E43DB;
+        }
+
+        .ar-download:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
         }
 
         @media (max-width: 1000px) {
@@ -429,10 +413,11 @@
             <h4>ACCOUNT</h4>
 
             <nav class="ar-nav">
-                <a href="login.html">Logout</a>
+                <a href="#" onclick="logout(); return false;">Logout</a>
             </nav>
 
         </aside>
+
 
         <!-- Main Content -->
 
@@ -442,7 +427,9 @@
 
                 <div>
                     <h1>Reports & Analytics</h1>
-                    <p>Analyze platform performance and monitor business activities.</p>
+                    <p>
+                        Analyze platform performance and monitor business activities.
+                    </p>
                 </div>
 
                 <div class="ar-admin">
@@ -451,167 +438,114 @@
 
             </header>
 
+
             <!-- Statistics -->
 
             <section class="ar-stats">
 
                 <div class="ar-stat-card">
                     <p>Total Users</p>
-                    <h2>1,250</h2>
-                    <span>Platform members</span>
+                    <h2 id="totalUsers">0</h2>
+                    <span>Freelancers, clients and admins</span>
                 </div>
 
                 <div class="ar-stat-card">
                     <p>Total Projects</p>
-                    <h2>486</h2>
+                    <h2 id="totalProjects">0</h2>
                     <span>Projects posted</span>
                 </div>
 
                 <div class="ar-stat-card">
                     <p>Completed Projects</p>
-                    <h2>325</h2>
-                    <span>Successfully delivered</span>
+                    <h2 id="completedProjects">0</h2>
+                    <span>Successfully completed</span>
                 </div>
 
                 <div class="ar-stat-card">
                     <p>Total Revenue</p>
-                    <h2>Rs. 2.4M</h2>
-                    <span>Platform revenue</span>
+                    <h2 id="totalRevenue">Rs. 0</h2>
+                    <span>Payments with Paid status</span>
                 </div>
 
             </section>
+
+
+            <!-- Additional Statistics -->
+
+            <section class="ar-stats">
+
+                <div class="ar-stat-card">
+                    <p>Total Freelancers</p>
+                    <h2 id="totalFreelancers">0</h2>
+                    <span>Registered freelancers</span>
+                </div>
+
+                <div class="ar-stat-card">
+                    <p>Total Clients</p>
+                    <h2 id="totalClients">0</h2>
+                    <span>Registered clients</span>
+                </div>
+
+                <div class="ar-stat-card">
+                    <p>Total Proposals</p>
+                    <h2 id="totalProposals">0</h2>
+                    <span>Submitted proposals</span>
+                </div>
+
+                <div class="ar-stat-card">
+                    <p>Total Assignments</p>
+                    <h2 id="totalAssignments">0</h2>
+                    <span>Project assignments</span>
+                </div>
+
+            </section>
+
 
             <!-- Charts -->
 
             <section class="ar-grid">
 
-                <!-- Monthly Projects Chart -->
+                <!-- Monthly Revenue -->
 
                 <div class="ar-card">
 
-                    <h2>Monthly Projects</h2>
+                    <h2>Monthly Revenue Trend</h2>
 
                     <p class="ar-description">
-                        Number of projects posted during the year.
+                        Revenue from successful payments, grouped by month.
                     </p>
 
-                    <div class="ar-chart">
-
-                        <div class="ar-bar-group">
-                            <span class="ar-bar-value">25</span>
-                            <div class="ar-bar" style="height: 35%;"></div>
-                            <span class="ar-bar-label">Jan</span>
-                        </div>
-
-                        <div class="ar-bar-group">
-                            <span class="ar-bar-value">38</span>
-                            <div class="ar-bar" style="height: 50%;"></div>
-                            <span class="ar-bar-label">Feb</span>
-                        </div>
-
-                        <div class="ar-bar-group">
-                            <span class="ar-bar-value">45</span>
-                            <div class="ar-bar" style="height: 65%;"></div>
-                            <span class="ar-bar-label">Mar</span>
-                        </div>
-
-                        <div class="ar-bar-group">
-                            <span class="ar-bar-value">32</span>
-                            <div class="ar-bar" style="height: 45%;"></div>
-                            <span class="ar-bar-label">Apr</span>
-                        </div>
-
-                        <div class="ar-bar-group">
-                            <span class="ar-bar-value">55</span>
-                            <div class="ar-bar" style="height: 80%;"></div>
-                            <span class="ar-bar-label">May</span>
-                        </div>
-
-                        <div class="ar-bar-group">
-                            <span class="ar-bar-value">68</span>
-                            <div class="ar-bar" style="height: 100%;"></div>
-                            <span class="ar-bar-label">Jun</span>
-                        </div>
-
+                    <div class="ar-chart" id="monthlyRevenueChart">
+                        <p class="ar-empty">Loading revenue data...</p>
                     </div>
 
                 </div>
 
-                <!-- Project Distribution -->
+
+                <!-- Project Status -->
 
                 <div class="ar-card">
 
-                    <h2>Project Categories</h2>
+                    <h2>Project Status Distribution</h2>
 
                     <p class="ar-description">
-                        Distribution of projects by category.
+                        Number of projects in each status.
                     </p>
 
-                    <div class="ar-distribution">
-
-                        <div class="ar-distribution-item">
-
-                            <div class="ar-distribution-info">
-                                <span>Web Development</span>
-                                <strong>65%</strong>
-                            </div>
-
-                            <div class="ar-progress-bg">
-                                <div class="ar-progress-fill ar-fill-purple"></div>
-                            </div>
-
-                        </div>
-
-                        <div class="ar-distribution-item">
-
-                            <div class="ar-distribution-info">
-                                <span>Artificial Intelligence</span>
-                                <strong>45%</strong>
-                            </div>
-
-                            <div class="ar-progress-bg">
-                                <div class="ar-progress-fill ar-fill-cyan"></div>
-                            </div>
-
-                        </div>
-
-                        <div class="ar-distribution-item">
-
-                            <div class="ar-distribution-info">
-                                <span>UI/UX Design</span>
-                                <strong>80%</strong>
-                            </div>
-
-                            <div class="ar-progress-bg">
-                                <div class="ar-progress-fill ar-fill-green"></div>
-                            </div>
-
-                        </div>
-
-                        <div class="ar-distribution-item">
-
-                            <div class="ar-distribution-info">
-                                <span>Data Science</span>
-                                <strong>30%</strong>
-                            </div>
-
-                            <div class="ar-progress-bg">
-                                <div class="ar-progress-fill ar-fill-orange"></div>
-                            </div>
-
-                        </div>
-
+                    <div class="ar-distribution" id="projectStatusChart">
+                        <p class="ar-empty">Loading project data...</p>
                     </div>
 
                 </div>
 
             </section>
 
-            <!-- Recent Activities -->
+
+            <!-- Payment Report -->
 
             <section class="ar-activity">
 
-                <h2>Recent Platform Activities</h2>
+                <h2>Payment & Revenue Report</h2>
 
                 <div class="ar-table-wrapper">
 
@@ -619,59 +553,209 @@
 
                         <thead>
                             <tr>
-                                <th>ACTIVITY</th>
-                                <th>USER</th>
-                                <th>DATE</th>
-                                <th>STATUS</th>
+                                <th>PAYMENT INFORMATION</th>
+                                <th>AMOUNT / COUNT</th>
                             </tr>
                         </thead>
 
-                        <tbody>
-
+                        <tbody id="paymentTableBody">
                             <tr>
-                                <td>New Project Posted</td>
-                                <td>Michael King</td>
-                                <td>2026-11-28</td>
-                                <td>
-                                    <span class="ar-status ar-success">Completed</span>
+                                <td colspan="2" class="ar-empty">
+                                    Loading payment data...
                                 </td>
                             </tr>
-
-                            <tr>
-                                <td>New Freelancer Registered</td>
-                                <td>Sarah Miller</td>
-                                <td>2026-11-27</td>
-                                <td>
-                                    <span class="ar-status ar-success">Completed</span>
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td>Payment Processing</td>
-                                <td>Daniel White</td>
-                                <td>2026-11-26</td>
-                                <td>
-                                    <span class="ar-status ar-pending">Pending</span>
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td>Project Completed</td>
-                                <td>Emily Wilson</td>
-                                <td>2026-11-25</td>
-                                <td>
-                                    <span class="ar-status ar-success">Completed</span>
-                                </td>
-                            </tr>
-
                         </tbody>
 
                     </table>
 
                 </div>
 
-                <button class="ar-download" onclick="downloadReport()">
-                    Download Report
+            </section>
+
+
+            <!-- Proposal Status -->
+
+            <section class="ar-activity">
+
+                <h2>Proposal Status Report</h2>
+
+                <div class="ar-table-wrapper">
+
+                    <table class="ar-table">
+
+                        <thead>
+                            <tr>
+                                <th>PROPOSAL STATUS</th>
+                                <th>TOTAL PROPOSALS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="proposalTableBody">
+                            <tr>
+                                <td colspan="2" class="ar-empty">
+                                    Loading proposal data...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- Popular Skills -->
+
+            <section class="ar-activity">
+
+                <h2>Popular AI Skills</h2>
+
+                <div class="ar-table-wrapper">
+
+                    <table class="ar-table">
+
+                        <thead>
+                            <tr>
+                                <th>SKILL</th>
+                                <th>FREELANCERS</th>
+                                <th>PROJECTS REQUIRING SKILL</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="skillsTableBody">
+                            <tr>
+                                <td colspan="3" class="ar-empty">
+                                    Loading skills...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- Popular Services -->
+
+            <section class="ar-activity">
+
+                <h2>Popular AI Services</h2>
+
+                <div class="ar-table-wrapper">
+
+                    <table class="ar-table">
+
+                        <thead>
+                            <tr>
+                                <th>SERVICE</th>
+                                <th>FREELANCERS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="servicesTableBody">
+                            <tr>
+                                <td colspan="2" class="ar-empty">
+                                    Loading services...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- Freelancer Performance -->
+
+            <section class="ar-activity">
+
+                <h2>Freelancer Performance</h2>
+
+                <div class="ar-table-wrapper">
+
+                    <table class="ar-table">
+
+                        <thead>
+                            <tr>
+                                <th>FREELANCER</th>
+                                <th>EMAIL</th>
+                                <th>RATING</th>
+                                <th>ASSIGNMENTS</th>
+                                <th>TOTAL EARNINGS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="freelancerTableBody">
+                            <tr>
+                                <td colspan="5" class="ar-empty">
+                                    Loading freelancer data...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- Client Activity -->
+
+            <section class="ar-activity">
+
+                <h2>Client Activity Report</h2>
+
+                <div class="ar-table-wrapper">
+
+                    <table class="ar-table">
+
+                        <thead>
+                            <tr>
+                                <th>CLIENT</th>
+                                <th>ORGANIZATION</th>
+                                <th>PROJECTS</th>
+                                <th>PROPOSALS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="clientTableBody">
+                            <tr>
+                                <td colspan="4" class="ar-empty">
+                                    Loading client data...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- Download -->
+
+            <section class="ar-activity">
+
+                <h2>Export Reports</h2>
+
+                <p class="ar-description">
+                    Download the retrieved platform reports as a CSV file.
+                </p>
+
+                <button
+                    class="ar-download"
+                    id="downloadButton"
+                    onclick="downloadReport()"
+                    disabled
+                >
+                    Download Report (CSV)
                 </button>
 
             </section>
@@ -680,38 +764,643 @@
 
     </div>
 
+
+    <!-- Shared API -->
+
+    <script src="js/api.js"></script>
+
     <script>
 
-        function downloadReport() {
+        let reportData = null;
 
-            const report = `
-NEXORA PLATFORM REPORT
-=====================
 
-Total Users: 1250
-Total Projects: 486
-Completed Projects: 325
-Total Revenue: Rs. 2.4M
+        // Escape HTML
+        function escapeHTML(value) {
 
-Monthly Projects:
-January: 25
-February: 38
-March: 45
-April: 32
-May: 55
-June: 68
+            return String(value ?? "").replace(/[&<>"']/g, char => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            })[char]);
 
-Project Categories:
-Web Development: 65%
-Artificial Intelligence: 45%
-UI/UX Design: 80%
-Data Science: 30%
+        }
 
-Note: This report contains sample demonstration data.
+
+        // Format numbers
+        function formatNumber(value) {
+
+            const number = Number(value ?? 0);
+
+            return Number.isFinite(number)
+                ? number.toLocaleString("en-US")
+                : "0";
+
+        }
+
+
+        // Format currency
+        function formatMoney(value) {
+
+            const number = Number(value ?? 0);
+
+            return "Rs. " + (
+                Number.isFinite(number)
+                    ? number.toLocaleString("en-US", {
+                        maximumFractionDigits: 2
+                    })
+                    : "0"
+            );
+
+        }
+
+
+        // Show empty table message
+        function showEmptyTable(elementID, columns, message) {
+
+            document.getElementById(elementID).innerHTML = `
+                <tr>
+                    <td colspan="${columns}" class="ar-empty">
+                        ${escapeHTML(message)}
+                    </td>
+                </tr>
             `;
 
-            const blob = new Blob([report], {
-                type: "text/plain"
+        }
+
+
+        // Load overview statistics
+        function displayOverview(data) {
+
+            const overview = data.overview || {};
+            const payments = data.payments || {};
+
+            const totalUsers =
+                Number(overview.TotalFreelancers || 0) +
+                Number(overview.TotalClients || 0) +
+                Number(overview.TotalAdmins || 0);
+
+            document.getElementById("totalUsers").textContent =
+                formatNumber(totalUsers);
+
+            document.getElementById("totalProjects").textContent =
+                formatNumber(overview.TotalProjects);
+
+            document.getElementById("completedProjects").textContent =
+                formatNumber(overview.CompletedProjects);
+
+            document.getElementById("totalRevenue").textContent =
+                formatMoney(payments.TotalRevenue);
+
+            document.getElementById("totalFreelancers").textContent =
+                formatNumber(overview.TotalFreelancers);
+
+            document.getElementById("totalClients").textContent =
+                formatNumber(overview.TotalClients);
+
+            document.getElementById("totalProposals").textContent =
+                formatNumber(overview.TotalProposals);
+
+            document.getElementById("totalAssignments").textContent =
+                formatNumber(overview.TotalAssignments);
+
+        }
+
+
+        // Monthly revenue chart
+        function displayMonthlyRevenue(rows) {
+
+            const container =
+                document.getElementById("monthlyRevenueChart");
+
+            container.innerHTML = "";
+
+            if (!rows || rows.length === 0) {
+
+                container.innerHTML = `
+                    <p class="ar-empty">
+                        No paid revenue records available.
+                    </p>
+                `;
+
+                return;
+            }
+
+            const months = [
+                "Jan", "Feb", "Mar", "Apr",
+                "May", "Jun", "Jul", "Aug",
+                "Sep", "Oct", "Nov", "Dec"
+            ];
+
+            const values = rows.map(item =>
+                Number(item.TotalRevenue || 0)
+            );
+
+            const maxValue = Math.max(...values, 1);
+
+            rows.forEach(item => {
+
+                const monthNumber = Number(item.PayMonth);
+
+                const monthName =
+                    months[monthNumber - 1] || "Month";
+
+                const year = item.PayYear ?? "";
+
+                const revenue = Number(item.TotalRevenue || 0);
+
+                const height = Math.max(
+                    2,
+                    (revenue / maxValue) * 100
+                );
+
+                const group = document.createElement("div");
+
+                group.className = "ar-bar-group";
+
+                group.innerHTML = `
+                    <span class="ar-bar-value">
+                        ${escapeHTML(formatMoney(revenue))}
+                    </span>
+
+                    <div
+                        class="ar-bar"
+                        style="height: ${height}%"
+                        title="${escapeHTML(formatMoney(revenue))}"
+                    ></div>
+
+                    <span class="ar-bar-label">
+                        ${escapeHTML(monthName)} ${escapeHTML(year)}
+                    </span>
+                `;
+
+                container.appendChild(group);
+
+            });
+
+        }
+
+
+        // Project status chart
+        function displayProjectStatuses(rows) {
+
+            const container =
+                document.getElementById("projectStatusChart");
+
+            container.innerHTML = "";
+
+            if (!rows || rows.length === 0) {
+
+                container.innerHTML = `
+                    <p class="ar-empty">
+                        No project records available.
+                    </p>
+                `;
+
+                return;
+            }
+
+            const total = rows.reduce(
+                (sum, item) => sum + Number(item.Total || 0),
+                0
+            );
+
+            rows.forEach(item => {
+
+                const count = Number(item.Total || 0);
+
+                const percentage = total > 0
+                    ? (count / total) * 100
+                    : 0;
+
+                const element = document.createElement("div");
+
+                element.className = "ar-distribution-item";
+
+                element.innerHTML = `
+
+                    <div class="ar-distribution-info">
+
+                        <span>
+                            ${escapeHTML(item.Status)}
+                        </span>
+
+                        <strong>
+                            ${formatNumber(count)}
+                            (${percentage.toFixed(1)}%)
+                        </strong>
+
+                    </div>
+
+                    <div class="ar-progress-bg">
+
+                        <div
+                            class="ar-progress-fill"
+                            style="width: ${percentage}%"
+                        ></div>
+
+                    </div>
+
+                `;
+
+                container.appendChild(element);
+
+            });
+
+        }
+
+
+        // Payment report
+        function displayPayments(payments) {
+
+            const tbody =
+                document.getElementById("paymentTableBody");
+
+            const rows = [
+                {
+                    label: "Total Payments",
+                    value: formatNumber(payments.TotalPayments)
+                },
+                {
+                    label: "Total Revenue (Paid)",
+                    value: formatMoney(payments.TotalRevenue)
+                },
+                {
+                    label: "Pending Payments",
+                    value: formatMoney(payments.PendingPayments)
+                },
+                {
+                    label: "Failed Payments",
+                    value: formatMoney(payments.FailedPayments)
+                },
+                {
+                    label: "Refunded Payments",
+                    value: formatMoney(payments.RefundedPayments)
+                }
+            ];
+
+            tbody.innerHTML = rows.map(item => `
+
+                <tr>
+                    <td>${escapeHTML(item.label)}</td>
+                    <td><strong>${escapeHTML(item.value)}</strong></td>
+                </tr>
+
+            `).join("");
+
+        }
+
+
+        // Proposal status report
+        function displayProposalStatuses(rows) {
+
+            const tbody =
+                document.getElementById("proposalTableBody");
+
+            if (!rows || rows.length === 0) {
+
+                showEmptyTable(
+                    "proposalTableBody",
+                    2,
+                    "No proposal records available."
+                );
+
+                return;
+            }
+
+            tbody.innerHTML = rows.map(item => `
+
+                <tr>
+                    <td>${escapeHTML(item.Status)}</td>
+                    <td>${formatNumber(item.Total)}</td>
+                </tr>
+
+            `).join("");
+
+        }
+
+
+        // Popular skills
+        function displaySkills(rows) {
+
+            const tbody =
+                document.getElementById("skillsTableBody");
+
+            if (!rows || rows.length === 0) {
+
+                showEmptyTable(
+                    "skillsTableBody",
+                    3,
+                    "No AI skill records available."
+                );
+
+                return;
+            }
+
+            tbody.innerHTML = rows.map(item => `
+
+                <tr>
+                    <td>${escapeHTML(item.SkillName)}</td>
+                    <td>${formatNumber(item.FreelancerCount)}</td>
+                    <td>${formatNumber(item.ProjectCount)}</td>
+                </tr>
+
+            `).join("");
+
+        }
+
+
+        // Popular services
+        function displayServices(rows) {
+
+            const tbody =
+                document.getElementById("servicesTableBody");
+
+            if (!rows || rows.length === 0) {
+
+                showEmptyTable(
+                    "servicesTableBody",
+                    2,
+                    "No AI service records available."
+                );
+
+                return;
+            }
+
+            tbody.innerHTML = rows.map(item => `
+
+                <tr>
+                    <td>${escapeHTML(item.ServiceName)}</td>
+                    <td>${formatNumber(item.FreelancerCount)}</td>
+                </tr>
+
+            `).join("");
+
+        }
+
+
+        // Freelancer performance
+        function displayFreelancers(rows) {
+
+            const tbody =
+                document.getElementById("freelancerTableBody");
+
+            if (!rows || rows.length === 0) {
+
+                showEmptyTable(
+                    "freelancerTableBody",
+                    5,
+                    "No freelancer records available."
+                );
+
+                return;
+            }
+
+            tbody.innerHTML = rows.map(item => `
+
+                <tr>
+
+                    <td>${escapeHTML(item.Name)}</td>
+
+                    <td>${escapeHTML(item.Email)}</td>
+
+                    <td>
+                        ${escapeHTML(item.AverageRating ?? "N/A")}
+                    </td>
+
+                    <td>
+                        ${formatNumber(item.TotalAssignments)}
+                    </td>
+
+                    <td>
+                        ${escapeHTML(formatMoney(item.TotalEarnings))}
+                    </td>
+
+                </tr>
+
+            `).join("");
+
+        }
+
+
+        // Client activity
+        function displayClients(rows) {
+
+            const tbody =
+                document.getElementById("clientTableBody");
+
+            if (!rows || rows.length === 0) {
+
+                showEmptyTable(
+                    "clientTableBody",
+                    4,
+                    "No client records available."
+                );
+
+                return;
+            }
+
+            tbody.innerHTML = rows.map(item => `
+
+                <tr>
+
+                    <td>${escapeHTML(item.Name)}</td>
+
+                    <td>
+                        ${escapeHTML(item.OrganizationName || "N/A")}
+                    </td>
+
+                    <td>
+                        ${formatNumber(item.TotalProjects)}
+                    </td>
+
+                    <td>
+                        ${formatNumber(item.TotalProposals)}
+                    </td>
+
+                </tr>
+
+            `).join("");
+
+        }
+
+
+        // Display all reports
+        function displayReports(data) {
+
+            displayOverview(data);
+
+            displayMonthlyRevenue(data.monthlyRevenue);
+
+            displayProjectStatuses(data.projectStatuses);
+
+            displayPayments(data.payments || {});
+
+            displayProposalStatuses(data.proposalStatuses);
+
+            displaySkills(data.popularSkills);
+
+            displayServices(data.popularServices);
+
+            displayFreelancers(data.freelancerPerformance);
+
+            displayClients(data.clientActivity);
+
+        }
+
+
+        // CSV helper
+        function csvValue(value) {
+
+            const text = String(value ?? "");
+
+            return '"' + text.replace(/"/g, '""') + '"';
+
+        }
+
+
+        // Download actual report data
+        function downloadReport() {
+
+            if (!reportData) {
+
+                alert("Report data is not available.");
+
+                return;
+            }
+
+            const lines = [];
+
+            function addSection(title, headers, rows) {
+
+                lines.push(csvValue(title));
+
+                lines.push(headers.map(csvValue).join(","));
+
+                rows.forEach(row => {
+                    lines.push(row.map(csvValue).join(","));
+                });
+
+                lines.push("");
+
+            }
+
+
+            const overview = reportData.overview || {};
+            const payments = reportData.payments || {};
+
+            addSection(
+                "Platform Overview",
+                ["Metric", "Value"],
+                [
+                    ["Total Freelancers", overview.TotalFreelancers],
+                    ["Total Clients", overview.TotalClients],
+                    ["Total Admins", overview.TotalAdmins],
+                    ["Total Projects", overview.TotalProjects],
+                    ["Total Proposals", overview.TotalProposals],
+                    ["Total Assignments", overview.TotalAssignments],
+                    ["Completed Projects", overview.CompletedProjects],
+                    ["Ongoing Projects", overview.OngoingProjects]
+                ]
+            );
+
+
+            addSection(
+                "Payment Report",
+                ["Metric", "Value"],
+                [
+                    ["Total Payments", payments.TotalPayments],
+                    ["Total Revenue", payments.TotalRevenue],
+                    ["Pending Payments", payments.PendingPayments],
+                    ["Failed Payments", payments.FailedPayments],
+                    ["Refunded Payments", payments.RefundedPayments]
+                ]
+            );
+
+
+            addSection(
+                "Project Statuses",
+                ["Status", "Total"],
+                (reportData.projectStatuses || []).map(item => [
+                    item.Status,
+                    item.Total
+                ])
+            );
+
+
+            addSection(
+                "Proposal Statuses",
+                ["Status", "Total"],
+                (reportData.proposalStatuses || []).map(item => [
+                    item.Status,
+                    item.Total
+                ])
+            );
+
+
+            addSection(
+                "Popular AI Skills",
+                ["Skill", "Freelancers", "Projects"],
+                (reportData.popularSkills || []).map(item => [
+                    item.SkillName,
+                    item.FreelancerCount,
+                    item.ProjectCount
+                ])
+            );
+
+
+            addSection(
+                "Popular AI Services",
+                ["Service", "Freelancers"],
+                (reportData.popularServices || []).map(item => [
+                    item.ServiceName,
+                    item.FreelancerCount
+                ])
+            );
+
+
+            addSection(
+                "Freelancer Performance",
+                ["Name", "Email", "Rating", "Assignments", "Earnings"],
+                (reportData.freelancerPerformance || []).map(item => [
+                    item.Name,
+                    item.Email,
+                    item.AverageRating,
+                    item.TotalAssignments,
+                    item.TotalEarnings
+                ])
+            );
+
+
+            addSection(
+                "Client Activity",
+                ["Client", "Organization", "Projects", "Proposals"],
+                (reportData.clientActivity || []).map(item => [
+                    item.Name,
+                    item.OrganizationName,
+                    item.TotalProjects,
+                    item.TotalProposals
+                ])
+            );
+
+
+            addSection(
+                "Monthly Revenue",
+                ["Year", "Month", "Payment Count", "Revenue"],
+                (reportData.monthlyRevenue || []).map(item => [
+                    item.PayYear,
+                    item.PayMonth,
+                    item.PaymentCount,
+                    item.TotalRevenue
+                ])
+            );
+
+
+            const csv = "\uFEFF" + lines.join("\n");
+
+            const blob = new Blob([csv], {
+                type: "text/csv;charset=utf-8;"
             });
 
             const url = URL.createObjectURL(blob);
@@ -719,19 +1408,47 @@ Note: This report contains sample demonstration data.
             const link = document.createElement("a");
 
             link.href = url;
-            link.download = "NEXORA-Platform-Report.txt";
+            link.download = "NEXORA-Platform-Reports.csv";
+
+            document.body.appendChild(link);
 
             link.click();
+
+            link.remove();
 
             URL.revokeObjectURL(url);
 
         }
 
+
+        // Initialize page
+        document.addEventListener("DOMContentLoaded", async () => {
+
+            const user = await requirePage("Admin");
+
+            if (!user) return;
+
+            const result = await api("admin/reports.php");
+
+            if (!result.success) {
+
+                alert(
+                    result.message ||
+                    "Unable to retrieve administrative reports."
+                );
+
+                return;
+            }
+
+            reportData = result.data;
+
+            displayReports(reportData);
+
+            document.getElementById("downloadButton").disabled = false;
+
+        });
+
     </script>
 
-
-<!--API connection-->
-<script src="js/api.js"></script>
-<script src="js/my-skills.js"></script>
 </body>
 </html>

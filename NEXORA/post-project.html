@@ -188,7 +188,7 @@
 
                 <a href="client-reviews.html">Reviews</a>
 
-                <a href="login.html" class="logout">Logout</a>
+                <a href="#" class="logout" onclick="logout(); return false;">Logout</a>
 
             </nav>
 
@@ -257,6 +257,7 @@
                             <label for="description">Project Description</label>
 
                             <textarea id="description"
+                                maxlength="500"
                                 placeholder="Describe your project, goals and requirements..."
                                 required></textarea>
                         </div>
@@ -280,8 +281,7 @@
                         <div class="pp-field">
                             <label for="skills">Required Skills</label>
 
-                            <input type="text" id="skills"
-                                placeholder="e.g. Python, AI, HTML, CSS" required>
+                            <div id="skillBox">Loading skills...</div>
                         </div>
 
 
@@ -310,10 +310,6 @@
                         Publish Project
                     </button>
 
-                    <p class="pp-note">
-                        Your project details will be connected to the backend later.
-                    </p>
-
                 </form>
 
             </div>
@@ -328,14 +324,41 @@
 
             event.preventDefault();
 
-            alert("Project form completed! Backend integration will be added later.");
-
         });
     </script>
 
 
 <!--API connection-->
 <script src="js/api.js"></script>
-<script src="js/my-skills.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    const user = await requirePage("Client");
+    if (!user) return;
+
+    // load skills as checkboxes
+    const lk = await api("shared/lookups.php");
+    document.getElementById("skillBox").innerHTML = lk.data.skills.map(s =>
+        `<label style="margin-right:12px">
+            <input type="checkbox" name="skill" value="${s.SkillID}"> ${esc(s.SkillName)}
+        </label>`).join("");
+
+        // submit
+        document.getElementById("projectForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const skillIDs = [...document.querySelectorAll('input[name="skill"]:checked')]
+                                .map(c => Number(c.value));
+            const body = {
+                title: document.getElementById("projectTitle").value,
+                description: document.getElementById("description").value, // max 500 chars
+                budget: document.getElementById("budget").value,
+                deadline: document.getElementById("deadline").value, // YYYY-MM-DD
+                skillIDs: skillIDs
+            };
+            const r = await api("client/post-project.php", "POST", body);
+            alert(r.message);
+            if (r.success) window.location.href = "client-projects.html";
+        });
+});
+</script>
 </body>
 </html>

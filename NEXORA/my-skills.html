@@ -336,7 +336,7 @@
         <a href="reviews.html">Reviews</a>
 
         <p class="ms-menu-title">Account</p>
-        <a href="index.html">Logout</a>
+        <a href="#" onclick="logout(); return false;">Logout</a>
 
     </aside>
 
@@ -383,22 +383,8 @@
 
                     <div class="ms-form-group">
                         <label for="ms-name">Skill Name</label>
-                        <input type="text" id="ms-name"
-                               placeholder="Example: Python" required>
-                    </div>
-
-                    <div class="ms-form-group">
-                        <label for="ms-category">Skill Category</label>
-
-                        <select id="ms-category" required>
-                            <option value="">Select Category</option>
-                            <option>Machine Learning</option>
-                            <option>Deep Learning</option>
-                            <option>Natural Language Processing</option>
-                            <option>Computer Vision</option>
-                            <option>Generative AI</option>
-                            <option>Data Analytics</option>
-                            <option>Other</option>
+                        <select id="ms-name" required>
+                            <option value="">Loading Skills...</option>   
                         </select>
                     </div>
 
@@ -417,7 +403,7 @@
                     <div class="ms-form-group">
                         <label for="ms-experience">Years of Experience</label>
                         <input type="number" id="ms-experience"
-                               min="0" max="50" step="0.5"
+                               min="0" max="60" step="1"
                                placeholder="Example: 2">
                     </div>
 
@@ -460,251 +446,11 @@
 
 </div>
 
-<script>
-
-    // Sample frontend data
-    let skills = [
-        {
-            name: "Python",
-            category: "Machine Learning",
-            level: "Advanced",
-            experience: 3
-        },
-        {
-            name: "TensorFlow",
-            category: "Deep Learning",
-            level: "Advanced",
-            experience: 2
-        },
-        {
-            name: "Natural Language Processing",
-            category: "Natural Language Processing",
-            level: "Intermediate",
-            experience: 1
-        },
-        {
-            name: "Data Analysis",
-            category: "Data Analytics",
-            level: "Beginner",
-            experience: 1
-        }
-    ];
-
-    let editIndex = -1;
-
-    const form = document.getElementById("ms-skill-form");
-    const skillsList = document.getElementById("ms-skills-list");
-    const searchInput = document.getElementById("ms-search");
-
-    function getProgress(level) {
-
-        const levels = {
-            "Beginner": 25,
-            "Intermediate": 50,
-            "Advanced": 75,
-            "Expert": 100
-        };
-
-        return levels[level] || 0;
-    }
-
-    function updateStats() {
-
-        document.getElementById("ms-total").textContent = skills.length;
-
-        const advancedCount = skills.filter(skill =>
-            skill.level === "Advanced" || skill.level === "Expert"
-        ).length;
-
-        document.getElementById("ms-advanced").textContent = advancedCount;
-
-        const categories = new Set(skills.map(skill => skill.category));
-
-        document.getElementById("ms-categories").textContent = categories.size;
-    }
-
-    function displaySkills() {
-
-        const searchValue = searchInput.value.toLowerCase();
-
-        const filteredSkills = skills
-            .map((skill, index) => ({ ...skill, originalIndex: index }))
-            .filter(skill =>
-                skill.name.toLowerCase().includes(searchValue) ||
-                skill.category.toLowerCase().includes(searchValue)
-            );
-
-        skillsList.innerHTML = "";
-
-        if (filteredSkills.length === 0) {
-
-            skillsList.innerHTML =
-                '<p class="ms-empty">No skills found.</p>';
-
-            updateStats();
-            return;
-        }
-
-        filteredSkills.forEach(skill => {
-
-            const card = document.createElement("div");
-
-            card.className = "ms-skill-card";
-
-            card.innerHTML = `
-                <h3>${escapeHTML(skill.name)}</h3>
-
-                <span class="ms-category">
-                    ${escapeHTML(skill.category)}
-                </span>
-
-                <p class="ms-level">
-                    Proficiency: <strong>${escapeHTML(skill.level)}</strong>
-                </p>
-
-                <p class="ms-level">
-                    Experience: ${skill.experience || 0} year(s)
-                </p>
-
-                <div class="ms-progress">
-                    <span style="width:${getProgress(skill.level)}%"></span>
-                </div>
-
-                <div class="ms-card-actions">
-
-                    <button class="ms-edit"
-                        onclick="editSkill(${skill.originalIndex})">
-                        Edit
-                    </button>
-
-                    <button class="ms-delete"
-                        onclick="deleteSkill(${skill.originalIndex})">
-                        Delete
-                    </button>
-
-                </div>
-            `;
-
-            skillsList.appendChild(card);
-
-        });
-
-        updateStats();
-    }
-
-    function escapeHTML(value) {
-        return String(value).replace(/[&<>"']/g, character => ({
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-        })[character]);
-    }
-
-    form.addEventListener("submit", function(event) {
-
-        event.preventDefault();
-
-        const skill = {
-            name: document.getElementById("ms-name").value.trim(),
-            category: document.getElementById("ms-category").value,
-            level: document.getElementById("ms-level").value,
-            experience: document.getElementById("ms-experience").value || 0
-        };
-
-        if (!skill.name || !skill.category || !skill.level) {
-            alert("Please complete all required fields.");
-            return;
-        }
-
-        if (editIndex === -1) {
-
-            skills.push(skill);
-
-            alert("Skill added successfully!");
-
-        } else {
-
-            skills[editIndex] = skill;
-
-            alert("Skill updated successfully!");
-
-            editIndex = -1;
-
-            document.getElementById("ms-form-title").textContent =
-                "Add New Skill";
-
-            document.getElementById("ms-submit").textContent =
-                "Add Skill";
-        }
-
-        form.reset();
-
-        displaySkills();
-
-    });
-
-    function editSkill(index) {
-
-        const skill = skills[index];
-
-        document.getElementById("ms-name").value = skill.name;
-        document.getElementById("ms-category").value = skill.category;
-        document.getElementById("ms-level").value = skill.level;
-        document.getElementById("ms-experience").value = skill.experience;
-
-        editIndex = index;
-
-        document.getElementById("ms-form-title").textContent =
-            "Edit Skill";
-
-        document.getElementById("ms-submit").textContent =
-            "Update Skill";
-
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
-
-    }
-
-    function deleteSkill(index) {
-
-        const confirmDelete = confirm(
-            "Are you sure you want to delete this skill?"
-        );
-
-        if (confirmDelete) {
-
-            skills.splice(index, 1);
-
-            if (editIndex === index) {
-                editIndex = -1;
-                form.reset();
-
-                document.getElementById("ms-form-title").textContent =
-                    "Add New Skill";
-
-                document.getElementById("ms-submit").textContent =
-                    "Add Skill";
-            }
-
-            displaySkills();
-
-        }
-
-    }
-
-    searchInput.addEventListener("input", displaySkills);
-
-    displaySkills();
-
-</script>
 
 
 <!--API connection-->
 <script src="js/api.js"></script>
 <script src="js/my-skills.js"></script>
+
 </body>
 </html>

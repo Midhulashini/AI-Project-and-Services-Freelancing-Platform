@@ -143,7 +143,6 @@
         }
 
         .skill-form input,
-        .skill-form select,
         .skill-search {
             width: 100%;
             padding: 12px;
@@ -154,7 +153,6 @@
         }
 
         .skill-form input:focus,
-        .skill-form select:focus,
         .skill-search:focus {
             border-color: #7357f6;
         }
@@ -172,6 +170,11 @@
 
         .skill-btn:hover {
             background: #5c43d5;
+        }
+
+        .skill-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
         }
 
         .skill-search {
@@ -226,6 +229,12 @@
             border-radius: 6px;
             cursor: pointer;
             margin-right: 4px;
+        }
+
+        .skill-message {
+            color: #777;
+            padding: 18px 10px;
+            text-align: center;
         }
 
         @media(max-width: 1000px) {
@@ -299,7 +308,7 @@
 
                 <a href="admin-settings.html">Settings</a>
 
-                <a href="login.html">Logout</a>
+                <a href="#" onclick="logout(); return false;">Logout</a>
 
             </nav>
 
@@ -318,16 +327,16 @@
 
                 <div class="skill-stat">
                     <h3>Total Skill Categories</h3>
-                    <p id="totalSkills">6</p>
+                    <p id="totalSkills">0</p>
                 </div>
 
                 <div class="skill-stat">
-                    <h3>Active Categories</h3>
-                    <p id="activeSkills">6</p>
+                    <h3>Used by Freelancers</h3>
+                    <p id="activeSkills">0</p>
                 </div>
 
                 <div class="skill-stat">
-                    <h3>Inactive Categories</h3>
+                    <h3>Required by Projects</h3>
                     <p id="inactiveSkills">0</p>
                 </div>
 
@@ -345,19 +354,14 @@
                         <label for="skillName">Skill Category Name</label>
 
                         <input type="text" id="skillName"
-                            placeholder="Example: Machine Learning" required>
+                            placeholder="Example: Machine Learning"
+                            maxlength="100" required>
 
                         <label for="skillDescription">Description</label>
 
                         <input type="text" id="skillDescription"
-                            placeholder="Enter a short description" required>
-
-                        <label for="skillStatus">Status</label>
-
-                        <select id="skillStatus">
-                            <option value="Active">Active</option>
-                            <option value="Inactive">Inactive</option>
-                        </select>
+                            placeholder="Enter a short description"
+                            maxlength="255">
 
                         <button type="submit" class="skill-btn" id="submitBtn">
                             Add Skill Category
@@ -383,12 +387,19 @@
                                 <tr>
                                     <th>Skill Category</th>
                                     <th>Description</th>
-                                    <th>Status</th>
+                                    <th>Freelancers</th>
+                                    <th>Projects</th>
                                     <th>Actions</th>
                                 </tr>
                             </thead>
 
-                            <tbody id="skillTableBody"></tbody>
+                            <tbody id="skillTableBody">
+                                <tr>
+                                    <td colspan="5" class="skill-message">
+                                        Loading skill categories...
+                                    </td>
+                                </tr>
+                            </tbody>
 
                         </table>
 
@@ -402,47 +413,19 @@
 
     </div>
 
+    <script src="js/api.js"></script>
+
     <script>
 
-        let skills = [
-            {
-                name: "Machine Learning",
-                description: "Building intelligent learning models",
-                status: "Active"
-            },
-            {
-                name: "Deep Learning",
-                description: "Neural networks and deep learning",
-                status: "Active"
-            },
-            {
-                name: "Natural Language Processing",
-                description: "Working with human language and text",
-                status: "Active"
-            },
-            {
-                name: "Computer Vision",
-                description: "Image and video recognition",
-                status: "Active"
-            },
-            {
-                name: "Generative AI",
-                description: "Creating AI-generated content",
-                status: "Active"
-            },
-            {
-                name: "Data Science",
-                description: "Data analysis and prediction",
-                status: "Active"
-            }
-        ];
-
-        let editingIndex = -1;
+        let skills = [];
+        let editingSkillID = null;
 
         const form = document.getElementById("skillForm");
+        const tbody = document.getElementById("skillTableBody");
+        const submitBtn = document.getElementById("submitBtn");
 
         function escapeHTML(value) {
-            return String(value).replace(/[&<>"']/g, char => ({
+            return String(value ?? "").replace(/[&<>"']/g, char => ({
                 "&": "&amp;",
                 "<": "&lt;",
                 ">": "&gt;",
@@ -451,65 +434,152 @@
             })[char]);
         }
 
-        function displaySkills() {
+        function getSkillID(skill) {
+            return skill.SkillID ?? skill.skillID;
+        }
 
-            const tbody = document.getElementById("skillTableBody");
+        function getSkillName(skill) {
+            return skill.SkillName ?? skill.skillName ?? "";
+        }
 
-            const search = document.getElementById("skillSearch")
-                .value.toLowerCase();
+        function getSkillDescription(skill) {
+            return skill.Distribution ?? skill.distribution ?? "";
+        }
 
-            tbody.innerHTML = "";
+        function getFreelancerCount(skill) {
+            return Number(skill.FreelancerUsage ?? skill.freelancerUsage ?? 0);
+        }
 
-            skills.forEach((skill, index) => {
+        function getProjectCount(skill) {
+            return Number(skill.ProjectUsage ?? skill.projectUsage ?? 0);
+        }
 
-                if (
-                    !skill.name.toLowerCase().includes(search) &&
-                    !skill.description.toLowerCase().includes(search)
-                ) {
-                    return;
-                }
+        async function loadSkills() {
 
-                tbody.innerHTML += `
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="5" class="skill-message">
+                        Loading skill categories...
+                    </td>
+                </tr>
+            `;
+
+            const result = await api("admin/skills.php");
+
+            if (!result.success) {
+
+                tbody.innerHTML = `
                     <tr>
-                        <td><strong>${escapeHTML(skill.name)}</strong></td>
-                        <td>${escapeHTML(skill.description)}</td>
-                        <td>
-                            <span class="skill-badge">
-                                ${escapeHTML(skill.status)}
-                            </span>
-                        </td>
-                        <td>
-                            <button class="edit-btn"
-                                onclick="editSkill(${index})">
-                                Edit
-                            </button>
-
-                            <button class="delete-btn"
-                                onclick="deleteSkill(${index})">
-                                Delete
-                            </button>
+                        <td colspan="5" class="skill-message">
+                            ${escapeHTML(result.message || "Unable to load skills.")}
                         </td>
                     </tr>
                 `;
 
+                alert(result.message || "Unable to load skill categories.");
+                return;
+            }
+
+            skills = Array.isArray(result.data) ? result.data : [];
+
+            displaySkills();
+            updateStats();
+        }
+
+        function displaySkills() {
+
+            const search = document.getElementById("skillSearch")
+                .value.trim().toLowerCase();
+
+            const filteredSkills = skills.filter(skill => {
+
+                const name = getSkillName(skill).toLowerCase();
+                const description = getSkillDescription(skill).toLowerCase();
+
+                return name.includes(search) || description.includes(search);
             });
 
-            updateStats();
+            tbody.innerHTML = "";
+
+            if (filteredSkills.length === 0) {
+
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="skill-message">
+                            No skill categories found.
+                        </td>
+                    </tr>
+                `;
+
+                return;
+            }
+
+            filteredSkills.forEach(skill => {
+
+                const skillID = Number(getSkillID(skill));
+
+                const row = document.createElement("tr");
+
+                row.innerHTML = `
+                    <td>
+                        <strong>${escapeHTML(getSkillName(skill))}</strong>
+                    </td>
+
+                    <td>
+                        ${escapeHTML(getSkillDescription(skill) || "No description")}
+                    </td>
+
+                    <td>
+                        <span class="skill-badge">
+                            ${getFreelancerCount(skill)}
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="skill-badge">
+                            ${getProjectCount(skill)}
+                        </span>
+                    </td>
+
+                    <td>
+                        <button type="button" class="edit-btn"
+                            data-action="edit" data-id="${skillID}">
+                            Edit
+                        </button>
+
+                        <button type="button" class="delete-btn"
+                            data-action="delete" data-id="${skillID}">
+                            Delete
+                        </button>
+                    </td>
+                `;
+
+                tbody.appendChild(row);
+            });
         }
 
         function updateStats() {
 
-            document.getElementById("totalSkills").textContent =
-                skills.length;
+            const total = skills.length;
+
+            const freelancerUsage = skills.filter(skill =>
+                getFreelancerCount(skill) > 0
+            ).length;
+
+            const projectUsage = skills.filter(skill =>
+                getProjectCount(skill) > 0
+            ).length;
+
+            document.getElementById("totalSkills").textContent = total;
 
             document.getElementById("activeSkills").textContent =
-                skills.filter(skill => skill.status === "Active").length;
+                freelancerUsage;
 
             document.getElementById("inactiveSkills").textContent =
-                skills.filter(skill => skill.status === "Inactive").length;
+                projectUsage;
         }
 
-        form.addEventListener("submit", function(event) {
+        form.addEventListener("submit", async function(event) {
 
             event.preventDefault();
 
@@ -518,16 +588,14 @@
             const description =
                 document.getElementById("skillDescription").value.trim();
 
-            const status = document.getElementById("skillStatus").value;
-
-            if (!name || !description) {
-                alert("Please fill in all fields.");
+            if (!name) {
+                alert("Please enter a skill category name.");
                 return;
             }
 
-            const duplicate = skills.some((skill, index) =>
-                skill.name.toLowerCase() === name.toLowerCase() &&
-                index !== editingIndex
+            const duplicate = skills.some(skill =>
+                getSkillName(skill).toLowerCase() === name.toLowerCase() &&
+                Number(getSkillID(skill)) !== Number(editingSkillID)
             );
 
             if (duplicate) {
@@ -535,50 +603,77 @@
                 return;
             }
 
-            const newSkill = {
-                name,
-                description,
-                status
+            const requestData = {
+                skillName: name,
+                distribution: description
             };
 
-            if (editingIndex === -1) {
+            submitBtn.disabled = true;
 
-                skills.push(newSkill);
+            try {
 
-                alert("Skill category added successfully!");
+                let result;
 
-            } else {
+                if (editingSkillID === null) {
 
-                skills[editingIndex] = newSkill;
+                    result = await api(
+                        "admin/skills.php",
+                        "POST",
+                        requestData
+                    );
 
-                alert("Skill category updated successfully!");
+                } else {
 
+                    result = await api(
+                        "admin/skills.php",
+                        "PUT",
+                        {
+                            ...requestData,
+                            skillID: editingSkillID
+                        }
+                    );
+
+                }
+
+                if (!result.success) {
+                    alert(result.message || "Unable to save skill category.");
+                    return;
+                }
+
+                alert(result.message || "Skill category saved successfully.");
+
+                resetForm();
+
+                await loadSkills();
+
+            } finally {
+                submitBtn.disabled = false;
             }
-
-            resetForm();
-
-            displaySkills();
-
         });
 
-        function editSkill(index) {
+        function editSkill(skillID) {
 
-            const skill = skills[index];
+            const skill = skills.find(item =>
+                Number(getSkillID(item)) === Number(skillID)
+            );
 
-            document.getElementById("skillName").value = skill.name;
+            if (!skill) {
+                alert("Skill category not found.");
+                return;
+            }
+
+            editingSkillID = Number(skillID);
+
+            document.getElementById("skillName").value =
+                getSkillName(skill);
 
             document.getElementById("skillDescription").value =
-                skill.description;
-
-            document.getElementById("skillStatus").value = skill.status;
-
-            editingIndex = index;
+                getSkillDescription(skill);
 
             document.getElementById("formTitle").textContent =
                 "Edit Skill Category";
 
-            document.getElementById("submitBtn").textContent =
-                "Update Skill Category";
+            submitBtn.textContent = "Update Skill Category";
 
             window.scrollTo({
                 top: 0,
@@ -586,41 +681,88 @@
             });
         }
 
-        function deleteSkill(index) {
+        async function deleteSkill(skillID) {
 
-            if (confirm("Are you sure you want to delete this category?")) {
+            const skill = skills.find(item =>
+                Number(getSkillID(item)) === Number(skillID)
+            );
 
-                skills.splice(index, 1);
-
-                resetForm();
-
-                displaySkills();
-
+            if (!skill) {
+                alert("Skill category not found.");
+                return;
             }
+
+            const confirmed = confirm(
+                `Are you sure you want to delete "${getSkillName(skill)}"?`
+            );
+
+            if (!confirmed) return;
+
+            const result = await api(
+                "admin/skills.php",
+                "DELETE",
+                {
+                    skillID: Number(skillID)
+                }
+            );
+
+            if (!result.success) {
+                alert(result.message || "Unable to delete skill category.");
+                return;
+            }
+
+            alert(result.message || "Skill category deleted successfully.");
+
+            if (Number(editingSkillID) === Number(skillID)) {
+                resetForm();
+            }
+
+            await loadSkills();
         }
 
         function resetForm() {
 
             form.reset();
 
-            editingIndex = -1;
+            editingSkillID = null;
 
             document.getElementById("formTitle").textContent =
                 "Add New Skill Category";
 
-            document.getElementById("submitBtn").textContent =
-                "Add Skill Category";
+            submitBtn.textContent = "Add Skill Category";
         }
+
+        tbody.addEventListener("click", function(event) {
+
+            const button = event.target.closest("button[data-action]");
+
+            if (!button) return;
+
+            const skillID = Number(button.dataset.id);
+
+            if (button.dataset.action === "edit") {
+                editSkill(skillID);
+            }
+
+            if (button.dataset.action === "delete") {
+                deleteSkill(skillID);
+            }
+        });
 
         document.getElementById("skillSearch")
             .addEventListener("input", displaySkills);
 
-        displaySkills();
+        document.addEventListener("DOMContentLoaded", async () => {
+
+            const user = await requirePage("Admin");
+
+            if (!user) return;
+
+            await loadSkills();
+
+        });
 
     </script>
 
-<!--API connection-->
-<script src="js/api.js"></script>
-<script src="js/my-skills.js"></script>
 </body>
 </html>

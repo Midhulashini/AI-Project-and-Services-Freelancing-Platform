@@ -189,7 +189,7 @@
 
             </nav>
 
-            <a href="login.html" class="fd-logout">Log Out</a>
+            <a href="#" class="fd-logout" onclick="logout(); return false;">Logout</a>
 
         </aside>
 
@@ -272,121 +272,8 @@
 
                         </thead>
 
-                        <tbody>
+                        <tbody id="proposalTable">
 
-                            <tr>
-
-                                <td>AI Chatbot Development</td>
-
-                                <td>Rs. 25,000</td>
-
-                                <td>25 Nov 2026</td>
-
-                                <td>
-                                    <span class="pr-status pr-pending">
-                                        Pending
-                                    </span>
-                                </td>
-
-                                <td>
-                                    <button class="pr-view-btn">
-                                        View
-                                    </button>
-                                </td>
-
-                            </tr>
-
-
-                            <tr>
-
-                                <td>Machine Learning Model</td>
-
-                                <td>Rs. 35,000</td>
-
-                                <td>22 Nov 2026</td>
-
-                                <td>
-                                    <span class="pr-status pr-accepted">
-                                        Accepted
-                                    </span>
-                                </td>
-
-                                <td>
-                                    <button class="pr-view-btn">
-                                        View
-                                    </button>
-                                </td>
-
-                            </tr>
-
-
-                            <tr>
-
-                                <td>AI Portfolio Website</td>
-
-                                <td>Rs. 18,000</td>
-
-                                <td>20 Nov 2026</td>
-
-                                <td>
-                                    <span class="pr-status pr-rejected">
-                                        Rejected
-                                    </span>
-                                </td>
-
-                                <td>
-                                    <button class="pr-view-btn">
-                                        View
-                                    </button>
-                                </td>
-
-                            </tr>
-
-
-                            <tr>
-
-                                <td>Data Analysis System</td>
-
-                                <td>Rs. 45,000</td>
-
-                                <td>18 Nov 2026</td>
-
-                                <td>
-                                    <span class="pr-status pr-pending">
-                                        Pending
-                                    </span>
-                                </td>
-
-                                <td>
-                                    <button class="pr-view-btn">
-                                        View
-                                    </button>
-                                </td>
-
-                            </tr>
-
-
-                            <tr>
-
-                                <td>AI Image Recognition</td>
-
-                                <td>Rs. 30,000</td>
-
-                                <td>15 Nov 2026</td>
-
-                                <td>
-                                    <span class="pr-status pr-accepted">
-                                        Accepted
-                                    </span>
-                                </td>
-
-                                <td>
-                                    <button class="pr-view-btn">
-                                        View
-                                    </button>
-                                </td>
-
-                            </tr>
 
                         </tbody>
 
@@ -394,10 +281,6 @@
 
                 </div>
 
-                <p class="pr-note">
-                    Note: The proposal information shown here is sample
-                    frontend data. It will be connected to the backend later.
-                </p>
 
             </section>
 
@@ -408,6 +291,38 @@
 
 <!--API connection-->
 <script src="js/api.js"></script>
-<script src="js/my-skills.js"></script>
+<script>
+
+    document.addEventListener("DOMContentLoaded", async () => {
+
+    // Check authentication
+    const user = await requirePage("Freelancer");
+
+    if (!user) return;
+
+    // Retrieve information from PHP
+    const result = await api("freelancer/my-proposals.php");
+
+    if (!result.success) {
+        alert(result.message);
+        return;
+    }
+
+    const body = document.getElementById("proposalTable");
+    if (result.data.length === 0) {
+        body.innerHTML = '<tr><td colspan="5">You have not submitted any proposals yet.</td></tr>';
+        return;
+    }
+    body.innerHTML = result.data.map(p => `
+        <tr>
+            <td>${esc(p.ProjectTitle)}</td>
+            <td>${money(p.Amount)}</td>
+            <td>${esc(String(p.SubmittedDate).substring(0, 10))}</td>
+            <td><span class="pr-status">${esc(p.Status)}</span></td>
+            <td>${esc(p.Status)}</td>
+        </tr>`).join("");
+});
+
+</script>
 </body>
 </html>
