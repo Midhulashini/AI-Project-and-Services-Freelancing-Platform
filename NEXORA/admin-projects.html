@@ -4,15 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Project Management | NEXORA</title>
-
     <link rel="stylesheet" href="css/style.css">
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             margin: 0;
@@ -21,10 +17,7 @@
             color: #20243A;
         }
 
-        .ap-layout {
-            display: flex;
-            min-height: 100vh;
-        }
+        .ap-layout { display: flex; min-height: 100vh; }
 
         .ap-sidebar {
             width: 250px;
@@ -48,10 +41,7 @@
             object-fit: contain;
         }
 
-        .ap-brand span {
-            font-size: 23px;
-            font-weight: bold;
-        }
+        .ap-brand span { font-size: 23px; font-weight: bold; }
 
         .ap-sidebar h4 {
             color: #9299B5;
@@ -60,11 +50,7 @@
             margin: 25px 10px 12px;
         }
 
-        .ap-nav {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
+        .ap-nav { display: flex; flex-direction: column; gap: 8px; }
 
         .ap-nav a {
             display: block;
@@ -96,16 +82,8 @@
             margin-bottom: 30px;
         }
 
-        .ap-header h1 {
-            margin: 0 0 8px;
-            font-size: 27px;
-        }
-
-        .ap-header p {
-            color: #777D91;
-            margin: 0;
-            font-size: 14px;
-        }
+        .ap-header h1 { margin: 0 0 8px; font-size: 27px; }
+        .ap-header p { color: #777D91; margin: 0; font-size: 14px; }
 
         .ap-admin {
             background: white;
@@ -126,7 +104,7 @@
             background: white;
             padding: 22px;
             border-radius: 13px;
-            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
         }
 
         .ap-stat-card p {
@@ -135,11 +113,7 @@
             margin: 0 0 12px;
         }
 
-        .ap-stat-card h2 {
-            margin: 0;
-            font-size: 27px;
-        }
-
+        .ap-stat-card h2 { margin: 0; font-size: 27px; }
         .ap-stat-card span {
             display: inline-block;
             margin-top: 8px;
@@ -151,7 +125,7 @@
             background: white;
             padding: 25px;
             border-radius: 14px;
-            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
         }
 
         .ap-section-header {
@@ -161,10 +135,7 @@
             margin-bottom: 22px;
         }
 
-        .ap-section-header h2 {
-            margin: 0;
-            font-size: 20px;
-        }
+        .ap-section-header h2 { margin: 0; font-size: 20px; }
 
         .ap-controls {
             display: flex;
@@ -172,8 +143,7 @@
             margin-bottom: 22px;
         }
 
-        .ap-search,
-        .ap-filter {
+        .ap-search, .ap-filter {
             padding: 12px;
             border: 1px solid #E1E3ED;
             border-radius: 8px;
@@ -182,25 +152,15 @@
             font-size: 13px;
         }
 
-        .ap-search {
-            flex: 1;
-            min-width: 100px;
-        }
+        .ap-search { flex: 1; min-width: 100px; }
+        .ap-search:focus, .ap-filter:focus { border-color: #7357F6; }
 
-        .ap-search:focus,
-        .ap-filter:focus {
-            border-color: #7357F6;
-        }
-
-        .ap-table-wrapper {
-            width: 100%;
-            overflow-x: auto;
-        }
+        .ap-table-wrapper { width: 100%; overflow-x: auto; }
 
         .ap-table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 750px;
+            min-width: 850px;
         }
 
         .ap-table th {
@@ -217,10 +177,7 @@
             font-size: 13px;
         }
 
-        .ap-project-name {
-            font-weight: bold;
-        }
-
+        .ap-project-name { font-weight: bold; }
         .ap-project-category {
             color: #9297A8;
             font-size: 11px;
@@ -228,30 +185,19 @@
         }
 
         .ap-status {
+            display: inline-block;
             padding: 6px 10px;
             border-radius: 20px;
             font-size: 11px;
+            white-space: nowrap;
         }
 
-        .ap-completed {
-            background: #E4F8EC;
-            color: #219653;
-        }
+        .ap-completed { background: #E4F8EC; color: #219653; }
+        .ap-progress { background: #EEE9FF; color: #7357F6; }
+        .ap-pending { background: #FFF3D9; color: #C58A19; }
+        .ap-cancelled { background: #FFE9E9; color: #D64545; }
 
-        .ap-progress {
-            background: #EEE9FF;
-            color: #7357F6;
-        }
-
-        .ap-pending {
-            background: #FFF3D9;
-            color: #C58A19;
-        }
-
-        .ap-actions {
-            display: flex;
-            gap: 7px;
-        }
+        .ap-actions { display: flex; gap: 7px; }
 
         .ap-action {
             border: none;
@@ -263,450 +209,563 @@
             font-size: 12px;
         }
 
-        .ap-action:hover {
-            background: #7357F6;
-            color: white;
-        }
+        .ap-action:hover { background: #7357F6; color: white; }
 
-        .ap-delete {
+        .ap-cancel {
             background: #FFE9E9;
             color: #D64545;
         }
 
-        .ap-delete:hover {
-            background: #D64545;
-            color: white;
+        .ap-cancel:hover { background: #D64545; color: white; }
+
+        .ap-action:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
         }
+
+        .ap-message {
+            display: none;
+            padding: 13px 15px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 13px;
+        }
+
+        .ap-error { display: block; background: #FFE9E9; color: #B42318; }
+        .ap-success { display: block; background: #E4F8EC; color: #167A3E; }
 
         .ap-empty {
             text-align: center;
             padding: 30px;
             color: #777D91;
-            display: none;
+        }
+
+        .ap-loading {
+            text-align: center;
+            padding: 30px;
+            color: #777D91;
         }
 
         @media (max-width: 1000px) {
-            .ap-stats {
-                grid-template-columns: repeat(2, 1fr);
-            }
+            .ap-stats { grid-template-columns: repeat(2, 1fr); }
         }
 
         @media (max-width: 700px) {
-            .ap-sidebar {
-                width: 190px;
-                min-width: 190px;
-            }
-
-            .ap-main {
-                padding: 20px;
-            }
-
-            .ap-header {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
-            .ap-controls {
-                flex-direction: column;
-            }
+            .ap-sidebar { width: 190px; min-width: 190px; }
+            .ap-main { padding: 20px; }
+            .ap-header { align-items: flex-start; flex-direction: column; }
+            .ap-controls { flex-direction: column; }
         }
 
         @media (max-width: 500px) {
-            .ap-layout {
-                flex-direction: column;
-            }
-
-            .ap-sidebar {
-                width: 100%;
-            }
-
-            .ap-stats {
-                grid-template-columns: 1fr;
-            }
+            .ap-layout { flex-direction: column; }
+            .ap-sidebar { width: 100%; }
+            .ap-stats { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 
 <body>
 
-    <div class="ap-layout">
+<div class="ap-layout">
 
-        <!-- Sidebar -->
+    <aside class="ap-sidebar">
 
-        <aside class="ap-sidebar">
+        <div class="ap-brand">
+            <img src="images/nexora-logo.png" alt="NEXORA">
+            <span>NEXORA</span>
+        </div>
 
-            <div class="ap-brand">
-                <img src="images/nexora-logo.png" alt="NEXORA Logo">
-                <span>NEXORA</span>
+        <h4>ADMIN MENU</h4>
+
+        <nav class="ap-nav">
+            <a href="admin-dashboard.html">Dashboard</a>
+            <a href="admin-users.html">User Management</a>
+            <a href="admin-projects.html" class="ap-active">Project Management</a>
+            <a href="admin-skills.html">AI Skill Categories</a>
+            <a href="admin-services.html">AI Service Categories</a>
+            <a href="admin-disputes.html">Complaints & Disputes</a>
+            <a href="admin-reports.html">Reports & Analytics</a>
+            <a href="admin-settings.html">Settings</a>
+        </nav>
+
+        <h4>ACCOUNT</h4>
+
+        <nav class="ap-nav">
+            <a href="#" onclick="logout(); return false;">Logout</a>
+        </nav>
+
+    </aside>
+
+
+    <main class="ap-main">
+
+        <header class="ap-header">
+            <div>
+                <h1>Project Management</h1>
+                <p>Monitor and manage projects across the NEXORA platform.</p>
             </div>
 
-            <h4>ADMIN MENU</h4>
+            <div class="ap-admin">Administrator</div>
+        </header>
 
-            <nav class="ap-nav">
 
-                <a href="admin-dashboard.html">Dashboard</a>
+        <div id="ap-message" class="ap-message"></div>
 
-                <a href="admin-users.html">User Management</a>
 
-                <a href="admin-projects.html" class="ap-active">
-                    Project Management
-                </a>
+        <!-- Statistics -->
 
-                <a href="admin-skills.html">
-                    AI Skill Categories
-                </a>
+        <section class="ap-stats">
 
-                <a href="admin-services.html">
-                    AI Service Categories
-                </a>
+            <div class="ap-stat-card">
+                <p>Total Projects</p>
+                <h2 id="ap-total">--</h2>
+                <span>All platform projects</span>
+            </div>
 
-                <a href="admin-disputes.html">
-                    Complaints & Disputes
-                </a>
+            <div class="ap-stat-card">
+                <p>Open Projects</p>
+                <h2 id="ap-open-count">--</h2>
+                <span>Available for proposals</span>
+            </div>
 
-                <a href="admin-reports.html">
-                    Reports & Analytics
-                </a>
+            <div class="ap-stat-card">
+                <p>In Progress</p>
+                <h2 id="ap-progress-count">--</h2>
+                <span>Currently ongoing</span>
+            </div>
 
-                <a href="admin-settings.html">
-                    Settings
-                </a>
+            <div class="ap-stat-card">
+                <p>Completed</p>
+                <h2 id="ap-completed-count">--</h2>
+                <span>Successfully completed</span>
+            </div>
 
-            </nav>
+        </section>
 
-            <h4>ACCOUNT</h4>
 
-            <nav class="ap-nav">
-                <a href="login.html">Logout</a>
-            </nav>
+        <!-- Projects Table -->
 
-        </aside>
+        <section class="ap-section">
 
-        <!-- Main Content -->
+            <div class="ap-section-header">
+                <h2>All Platform Projects</h2>
+            </div>
 
-        <main class="ap-main">
+            <div class="ap-controls">
 
-            <header class="ap-header">
+                <input
+                    type="text"
+                    id="ap-search"
+                    class="ap-search"
+                    placeholder="Search project or client..."
+                >
 
-                <div>
-                    <h1>Project Management</h1>
-                    <p>Monitor and manage projects across the NEXORA platform.</p>
+                <select id="ap-filter" class="ap-filter">
+                    <option value="all">All Statuses</option>
+                    <option value="open">Open</option>
+                    <option value="in progress">In Progress</option>
+                    <option value="completed">Completed</option>
+                    <option value="cancelled">Cancelled</option>
+                    <option value="pending">Pending</option>
+                </select>
+
+            </div>
+
+            <div class="ap-table-wrapper">
+
+                <table class="ap-table">
+
+                    <thead>
+                        <tr>
+                            <th>PROJECT</th>
+                            <th>CLIENT</th>
+                            <th>BUDGET</th>
+                            <th>DEADLINE</th>
+                            <th>STATUS</th>
+                            <th>PROPOSALS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="ap-project-list">
+                        <tr>
+                            <td colspan="7" class="ap-loading">
+                                Loading projects...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+                <div class="ap-empty" id="ap-empty" hidden>
+                    No matching projects found.
                 </div>
 
-                <div class="ap-admin">
-                    Administrator
-                </div>
+            </div>
 
-            </header>
+        </section>
 
-            <!-- Statistics -->
+    </main>
 
-            <section class="ap-stats">
+</div>
 
-                <div class="ap-stat-card">
-                    <p>Total Projects</p>
-                    <h2 id="ap-total">06</h2>
-                    <span>All platform projects</span>
-                </div>
 
-                <div class="ap-stat-card">
-                    <p>In Progress</p>
-                    <h2 id="ap-progress-count">02</h2>
-                    <span>Currently ongoing</span>
-                </div>
-
-                <div class="ap-stat-card">
-                    <p>Completed</p>
-                    <h2 id="ap-completed-count">02</h2>
-                    <span>Successfully completed</span>
-                </div>
-
-                <div class="ap-stat-card">
-                    <p>Pending</p>
-                    <h2 id="ap-pending-count">02</h2>
-                    <span>Awaiting progress</span>
-                </div>
-
-            </section>
-
-            <!-- Project Table -->
-
-            <section class="ap-section">
-
-                <div class="ap-section-header">
-                    <h2>All Platform Projects</h2>
-                </div>
-
-                <div class="ap-controls">
-
-                    <input
-                        type="text"
-                        id="ap-search"
-                        class="ap-search"
-                        placeholder="Search project or client..."
-                    >
-
-                    <select id="ap-filter" class="ap-filter">
-                        <option value="all">All Statuses</option>
-                        <option value="In Progress">In Progress</option>
-                        <option value="Completed">Completed</option>
-                        <option value="Pending">Pending</option>
-                    </select>
-
-                </div>
-
-                <div class="ap-table-wrapper">
-
-                    <table class="ap-table">
-
-                        <thead>
-                            <tr>
-                                <th>PROJECT</th>
-                                <th>CLIENT</th>
-                                <th>BUDGET</th>
-                                <th>DEADLINE</th>
-                                <th>STATUS</th>
-                                <th>ACTIONS</th>
-                            </tr>
-                        </thead>
-
-                        <tbody id="ap-project-list">
-
-                            <tr data-status="In Progress">
-                                <td>
-                                    <div class="ap-project-name">AI Chatbot Development</div>
-                                    <div class="ap-project-category">Artificial Intelligence</div>
-                                </td>
-                                <td>Michael King</td>
-                                <td>Rs. 85,000</td>
-                                <td>2026-12-15</td>
-                                <td><span class="ap-status ap-progress">In Progress</span></td>
-                                <td>
-                                    <div class="ap-actions">
-                                        <button class="ap-action" onclick="viewProject(this)">View</button>
-                                        <button class="ap-action ap-delete" onclick="deleteProject(this)">Delete</button>
-                                    </div>
-                                </td>
-                            </tr>
-
-                            <tr data-status="Completed">
-                                <td>
-                                    <div class="ap-project-name">E-commerce Website</div>
-                                    <div class="ap-project-category">Web Development</div>
-                                </td>
-                                <td>Daniel White</td>
-                                <td>Rs. 65,000</td>
-                                <td>2026-11-20</td>
-                                <td><span class="ap-status ap-completed">Completed</span></td>
-                                <td>
-                                    <div class="ap-actions">
-                                        <button class="ap-action" onclick="viewProject(this)">View</button>
-                                        <button class="ap-action ap-delete" onclick="deleteProject(this)">Delete</button>
-                                    </div>
-                                </td>
-                            </tr>
-
-                            <tr data-status="Pending">
-                                <td>
-                                    <div class="ap-project-name">Mobile App Design</div>
-                                    <div class="ap-project-category">UI/UX Design</div>
-                                </td>
-                                <td>Robert James</td>
-                                <td>Rs. 45,000</td>
-                                <td>2026-12-25</td>
-                                <td><span class="ap-status ap-pending">Pending</span></td>
-                                <td>
-                                    <div class="ap-actions">
-                                        <button class="ap-action" onclick="viewProject(this)">View</button>
-                                        <button class="ap-action ap-delete" onclick="deleteProject(this)">Delete</button>
-                                    </div>
-                                </td>
-                            </tr>
-
-                            <tr data-status="In Progress">
-                                <td>
-                                    <div class="ap-project-name">Portfolio Website</div>
-                                    <div class="ap-project-category">Web Development</div>
-                                </td>
-                                <td>Sarah Miller</td>
-                                <td>Rs. 30,000</td>
-                                <td>2026-12-10</td>
-                                <td><span class="ap-status ap-progress">In Progress</span></td>
-                                <td>
-                                    <div class="ap-actions">
-                                        <button class="ap-action" onclick="viewProject(this)">View</button>
-                                        <button class="ap-action ap-delete" onclick="deleteProject(this)">Delete</button>
-                                    </div>
-                                </td>
-                            </tr>
-
-                            <tr data-status="Completed">
-                                <td>
-                                    <div class="ap-project-name">Logo Design Project</div>
-                                    <div class="ap-project-category">Graphic Design</div>
-                                </td>
-                                <td>Michael King</td>
-                                <td>Rs. 15,000</td>
-                                <td>2026-11-18</td>
-                                <td><span class="ap-status ap-completed">Completed</span></td>
-                                <td>
-                                    <div class="ap-actions">
-                                        <button class="ap-action" onclick="viewProject(this)">View</button>
-                                        <button class="ap-action ap-delete" onclick="deleteProject(this)">Delete</button>
-                                    </div>
-                                </td>
-                            </tr>
-
-                            <tr data-status="Pending">
-                                <td>
-                                    <div class="ap-project-name">Data Analysis Dashboard</div>
-                                    <div class="ap-project-category">Data Science</div>
-                                </td>
-                                <td>Robert James</td>
-                                <td>Rs. 55,000</td>
-                                <td>2027-01-05</td>
-                                <td><span class="ap-status ap-pending">Pending</span></td>
-                                <td>
-                                    <div class="ap-actions">
-                                        <button class="ap-action" onclick="viewProject(this)">View</button>
-                                        <button class="ap-action ap-delete" onclick="deleteProject(this)">Delete</button>
-                                    </div>
-                                </td>
-                            </tr>
-
-                        </tbody>
-
-                    </table>
-
-                    <div class="ap-empty" id="ap-empty">
-                        No matching projects found.
-                    </div>
-
-                </div>
-
-            </section>
-
-        </main>
-
-    </div>
-
-    <!-- Frontend JavaScript -->
-
-    <script>
-
-        const searchInput = document.getElementById("ap-search");
-        const filterInput = document.getElementById("ap-filter");
-
-        function filterProjects() {
-
-            const searchValue = searchInput.value.toLowerCase();
-            const statusValue = filterInput.value;
-
-            const rows = document.querySelectorAll("#ap-project-list tr");
-
-            let visibleCount = 0;
-
-            rows.forEach(row => {
-
-                const project = row.querySelector(".ap-project-name").textContent.toLowerCase();
-                const client = row.cells[1].textContent.toLowerCase();
-                const status = row.dataset.status;
-
-                const matchesSearch =
-                    project.includes(searchValue) ||
-                    client.includes(searchValue);
-
-                const matchesStatus =
-                    statusValue === "all" || status === statusValue;
-
-                if (matchesSearch && matchesStatus) {
-                    row.style.display = "";
-                    visibleCount++;
-                } else {
-                    row.style.display = "none";
-                }
-
-            });
-
-            document.getElementById("ap-empty").style.display =
-                visibleCount === 0 ? "block" : "none";
-
-        }
-
-        searchInput.addEventListener("input", filterProjects);
-        filterInput.addEventListener("change", filterProjects);
-
-
-        function viewProject(button) {
-
-            const row = button.closest("tr");
-
-            const projectName = row.querySelector(".ap-project-name").textContent;
-            const client = row.cells[1].textContent;
-            const budget = row.cells[2].textContent;
-            const deadline = row.cells[3].textContent;
-            const status = row.dataset.status;
-
-            alert(
-                "Project Details\n\n" +
-                "Project: " + projectName + "\n" +
-                "Client: " + client + "\n" +
-                "Budget: " + budget + "\n" +
-                "Deadline: " + deadline + "\n" +
-                "Status: " + status
-            );
-
-        }
-
-
-        function deleteProject(button) {
-
-            const row = button.closest("tr");
-
-            const projectName = row.querySelector(".ap-project-name").textContent;
-
-            const confirmDelete = confirm(
-                "Are you sure you want to delete " + projectName + "?"
-            );
-
-            if (!confirmDelete) return;
-
-            row.remove();
-
-            updateStatistics();
-            filterProjects();
-
-        }
-
-
-        function updateStatistics() {
-
-            const rows = document.querySelectorAll("#ap-project-list tr");
-
-            let progress = 0;
-            let completed = 0;
-            let pending = 0;
-
-            rows.forEach(row => {
-
-                if (row.dataset.status === "In Progress") progress++;
-                if (row.dataset.status === "Completed") completed++;
-                if (row.dataset.status === "Pending") pending++;
-
-            });
-
-            document.getElementById("ap-total").textContent = rows.length;
-            document.getElementById("ap-progress-count").textContent = progress;
-            document.getElementById("ap-completed-count").textContent = completed;
-            document.getElementById("ap-pending-count").textContent = pending;
-
-        }
-
-    </script>
-
-
-<!--API connection-->
 <script src="js/api.js"></script>
-<script src="js/my-skills.js"></script>
+
+<script>
+
+let allProjects = [];
+
+document.addEventListener("DOMContentLoaded", async () => {
+
+    // Check administrator login
+    const user = await requirePage("Admin");
+
+    if (!user) return;
+
+    // Load projects from the PHP API
+    await loadProjects();
+
+    document.getElementById("ap-search").addEventListener("input", filterProjects);
+    document.getElementById("ap-filter").addEventListener("change", filterProjects);
+
+});
+
+
+// Load projects from database
+async function loadProjects() {
+
+    const tbody = document.getElementById("ap-project-list");
+
+    tbody.innerHTML = `
+        <tr>
+            <td colspan="7" class="ap-loading">Loading projects...</td>
+        </tr>
+    `;
+
+    const result = await api("admin/projects.php");
+
+    if (!result.success) {
+        showMessage(result.message || "Unable to load projects.", "error");
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="7" class="ap-empty">Unable to load projects.</td>
+            </tr>
+        `;
+        return;
+    }
+
+    allProjects = Array.isArray(result.data) ? result.data : [];
+
+    updateStatistics();
+    displayProjects(allProjects);
+
+}
+
+
+// Display message
+function showMessage(message, type) {
+
+    const element = document.getElementById("ap-message");
+
+    element.textContent = message;
+    element.className = "ap-message " +
+        (type === "error" ? "ap-error" : "ap-success");
+
+    element.style.display = "block";
+
+}
+
+
+// Escape HTML output
+function escapeHTML(value) {
+
+    const element = document.createElement("div");
+    element.textContent = value ?? "";
+
+    return element.innerHTML;
+
+}
+
+
+// Convert value to number
+function numberValue(value) {
+
+    const number = Number(value);
+
+    return Number.isFinite(number) ? number : 0;
+
+}
+
+
+// Format currency
+function formatMoney(value) {
+
+    return "Rs. " + numberValue(value).toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+
+}
+
+
+// Format date returned by PHP
+function formatDate(value) {
+
+    if (!value) return "Not specified";
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+        return escapeHTML(String(value));
+    }
+
+    return date.toLocaleDateString("en-GB");
+
+}
+
+
+// Normalize status for comparisons
+function normalizeStatus(status) {
+
+    return String(status || "").trim().toLowerCase();
+
+}
+
+
+// Update statistics using database records
+function updateStatistics() {
+
+    const total = allProjects.length;
+
+    const open = allProjects.filter(project =>
+        normalizeStatus(project.Status) === "open"
+    ).length;
+
+    const progress = allProjects.filter(project =>
+        normalizeStatus(project.Status) === "in progress"
+    ).length;
+
+    const completed = allProjects.filter(project =>
+        normalizeStatus(project.Status) === "completed"
+    ).length;
+
+    document.getElementById("ap-total").textContent = total;
+    document.getElementById("ap-open-count").textContent = open;
+    document.getElementById("ap-progress-count").textContent = progress;
+    document.getElementById("ap-completed-count").textContent = completed;
+
+}
+
+
+// Display project rows
+function displayProjects(projects) {
+
+    const tbody = document.getElementById("ap-project-list");
+    const empty = document.getElementById("ap-empty");
+
+    if (projects.length === 0) {
+
+        tbody.innerHTML = "";
+        empty.hidden = false;
+        return;
+
+    }
+
+    empty.hidden = true;
+
+    tbody.innerHTML = projects.map(project => {
+
+        const status = String(project.Status || "Unknown");
+        const normalized = normalizeStatus(status);
+
+        let statusClass = "ap-pending";
+
+        if (normalized === "completed") {
+            statusClass = "ap-completed";
+        } else if (normalized === "in progress") {
+            statusClass = "ap-progress";
+        } else if (normalized === "cancelled") {
+            statusClass = "ap-cancelled";
+        }
+
+        let actionButton = "";
+
+        if (normalized !== "completed" && normalized !== "cancelled") {
+
+            actionButton = `
+                <button
+                    type="button"
+                    class="ap-action ap-cancel"
+                    onclick="changeProjectStatus(${Number(project.ProjectID)}, 'Cancelled')"
+                >
+                    Cancel
+                </button>
+            `;
+
+        } else if (normalized === "cancelled") {
+
+            actionButton = `
+                <button
+                    type="button"
+                    class="ap-action"
+                    onclick="changeProjectStatus(${Number(project.ProjectID)}, 'Open')"
+                >
+                    Reopen
+                </button>
+            `;
+
+        }
+
+        return `
+            <tr>
+
+                <td>
+                    <div class="ap-project-name">
+                        ${escapeHTML(project.Title)}
+                    </div>
+                    <div class="ap-project-category">
+                        Project ID: ${escapeHTML(project.ProjectID)}
+                    </div>
+                </td>
+
+                <td>
+                    ${escapeHTML(project.ClientName)}
+                    <div class="ap-project-category">
+                        ${escapeHTML(project.OrganizationName || "")}
+                    </div>
+                </td>
+
+                <td>${formatMoney(project.Budget)}</td>
+
+                <td>${formatDate(project.Deadline)}</td>
+
+                <td>
+                    <span class="ap-status ${statusClass}">
+                        ${escapeHTML(status)}
+                    </span>
+                </td>
+
+                <td>${numberValue(project.ProposalCount)}</td>
+
+                <td>
+                    <div class="ap-actions">
+
+                        <button
+                            type="button"
+                            class="ap-action"
+                            onclick="viewProject(${Number(project.ProjectID)})"
+                        >
+                            View
+                        </button>
+
+                        ${actionButton}
+
+                    </div>
+                </td>
+
+            </tr>
+        `;
+
+    }).join("");
+
+}
+
+
+// Search and filter projects
+function filterProjects() {
+
+    const searchValue = document
+        .getElementById("ap-search")
+        .value
+        .trim()
+        .toLowerCase();
+
+    const statusValue = document
+        .getElementById("ap-filter")
+        .value;
+
+    const filtered = allProjects.filter(project => {
+
+        const title = String(project.Title || "").toLowerCase();
+        const client = String(project.ClientName || "").toLowerCase();
+        const status = normalizeStatus(project.Status);
+
+        const matchesSearch =
+            title.includes(searchValue) ||
+            client.includes(searchValue);
+
+        const matchesStatus =
+            statusValue === "all" || status === statusValue;
+
+        return matchesSearch && matchesStatus;
+
+    });
+
+    displayProjects(filtered);
+
+}
+
+
+// View project details
+function viewProject(projectID) {
+
+    const project = allProjects.find(item =>
+        Number(item.ProjectID) === Number(projectID)
+    );
+
+    if (!project) {
+        showMessage("Project information could not be found.", "error");
+        return;
+    }
+
+    alert(
+        "Project Details\n\n" +
+        "Project ID: " + project.ProjectID + "\n" +
+        "Title: " + (project.Title || "") + "\n" +
+        "Description: " + (project.Description || "Not provided") + "\n" +
+        "Client: " + (project.ClientName || "") + "\n" +
+        "Organization: " + (project.OrganizationName || "Not specified") + "\n" +
+        "Budget: " + formatMoney(project.Budget) + "\n" +
+        "Deadline: " + (project.Deadline || "Not specified") + "\n" +
+        "Status: " + (project.Status || "") + "\n" +
+        "Proposals: " + numberValue(project.ProposalCount) + "\n" +
+        "Assignments: " + numberValue(project.AssignmentCount)
+    );
+
+}
+
+
+// Cancel or reopen project using PUT API
+async function changeProjectStatus(projectID, newStatus) {
+
+    const action = newStatus === "Cancelled" ? "cancel" : "reopen";
+
+    const confirmed = confirm(
+        "Are you sure you want to " + action + " this project?"
+    );
+
+    if (!confirmed) return;
+
+    const result = await api("admin/projects.php", "PUT", {
+        projectID: projectID,
+        status: newStatus
+    });
+
+    if (!result.success) {
+        showMessage(result.message || "Unable to update project status.", "error");
+        return;
+    }
+
+    showMessage(result.message || "Project status updated successfully.", "success");
+
+    // Refresh data from the database
+    await loadProjects();
+
+}
+
+</script>
+
 </body>
 </html>

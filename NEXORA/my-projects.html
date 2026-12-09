@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -199,7 +198,7 @@
 
             </nav>
 
-            <a href="login.html" class="fd-logout">Log Out</a>
+            <a href="#" class="fd-logout" onclick="logout(); return false;">Logout</a>
 
         </aside>
 
@@ -240,17 +239,17 @@
 
                     <div class="mp-summary-card">
                         <p>Total Projects</p>
-                        <h2>08</h2>
+                        <h2 id="mp-total">0</h2>
                     </div>
 
                     <div class="mp-summary-card">
                         <p>Ongoing Projects</p>
-                        <h2>04</h2>
+                        <h2 id="mp-ongoing">0</h2>
                     </div>
 
                     <div class="mp-summary-card">
                         <p>Completed Projects</p>
-                        <h2>04</h2>
+                        <h2 id="mp-completed">0</h2>
                     </div>
 
                 </div>
@@ -259,168 +258,12 @@
                 <!-- Ongoing Projects -->
                 <section class="mp-project-section">
 
-                    <h2>Ongoing Projects</h2>
-
-
-                    <div class="mp-project-card">
-
-                        <div class="mp-project-top">
-
-                            <h3>AI Chatbot Development</h3>
-
-                            <span class="mp-status">
-                                In Progress
-                            </span>
-
-                        </div>
-
-                        <p>
-                            Developing an intelligent chatbot
-                            for customer support services.
-                        </p>
-
-                        <div class="mp-project-info">
-
-                            <span>Client: Tech Solutions</span>
-
-                            <span>Budget: Rs. 25,000</span>
-
-                            <span>Deadline: 15 December 2026</span>
-
-                        </div>
-
-                        <div class="mp-progress-label">
-
-                            <span>Project Progress</span>
-
-                            <strong>65%</strong>
-
-                        </div>
-
-                        <div class="mp-progress-bar">
-
-                            <div class="mp-progress-fill"
-                                style="width: 65%;">
-                            </div>
-
-                        </div>
-
-                        <button class="mp-view-btn">
-                            View Project
-                        </button>
-
+                    <h2>My Assigned Projects</h2>
+                    <div id="projectList">
+                        <p>Loading projects...</p>
                     </div>
-
-
-                    <div class="mp-project-card">
-
-                        <div class="mp-project-top">
-
-                            <h3>Machine Learning Model</h3>
-
-                            <span class="mp-status">
-                                In Progress
-                            </span>
-
-                        </div>
-
-                        <p>
-                            Creating a machine learning model
-                            for business data prediction.
-                        </p>
-
-                        <div class="mp-project-info">
-
-                            <span>Client: DataTech Lanka</span>
-
-                            <span>Budget: Rs. 35,000</span>
-
-                            <span>Deadline: 20 December 2026</span>
-
-                        </div>
-
-                        <div class="mp-progress-label">
-
-                            <span>Project Progress</span>
-
-                            <strong>40%</strong>
-
-                        </div>
-
-                        <div class="mp-progress-bar">
-
-                            <div class="mp-progress-fill"
-                                style="width: 40%;">
-                            </div>
-
-                        </div>
-
-                        <button class="mp-view-btn">
-                            View Project
-                        </button>
-
-                    </div>
-
                 </section>
 
-
-                <!-- Completed Projects -->
-                <section class="mp-project-section"
-                    style="margin-top: 35px;">
-
-                    <h2>Completed Projects</h2>
-
-
-                    <div class="mp-project-card">
-
-                        <div class="mp-project-top">
-
-                            <h3>AI Portfolio Website</h3>
-
-                            <span class="mp-status mp-completed">
-                                Completed
-                            </span>
-
-                        </div>
-
-                        <p>
-                            Designed and developed a professional
-                            portfolio website for an AI company.
-                        </p>
-
-                        <div class="mp-project-info">
-
-                            <span>Client: Creative Minds</span>
-
-                            <span>Budget: Rs. 18,000</span>
-
-                            <span>Status: Successfully Completed</span>
-
-                        </div>
-
-                        <div class="mp-progress-label">
-
-                            <span>Project Progress</span>
-
-                            <strong>100%</strong>
-
-                        </div>
-
-                        <div class="mp-progress-bar">
-
-                            <div class="mp-progress-fill"
-                                style="width: 100%;">
-                            </div>
-
-                        </div>
-
-                        <button class="mp-view-btn">
-                            View Project
-                        </button>
-
-                    </div>
-
-                </section>
 
             </section>
 
@@ -431,6 +274,102 @@
 
 <!--API connection-->
 <script src="js/api.js"></script>
-<script src="js/my-skills.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+
+    // Check freelancer authentication
+    const user = await requirePage("Freelancer");
+    if (!user) return;
+
+    // Retrieve assigned projects
+    const result = await api("freelancer/my-projects.php");
+
+    const box = document.getElementById("projectList");
+
+    if (!result.success) {
+        box.innerHTML = "<p>Unable to load projects.</p>";
+        alert(result.message);
+        return;
+    }
+
+    const projects = result.data || [];
+
+    // Calculate project counts
+    const total = projects.length;
+
+    const ongoing = projects.filter(p =>
+        String(p.AssignmentStatus).toLowerCase() === "in progress"
+    ).length;
+
+    const completed = projects.filter(p =>
+        String(p.AssignmentStatus).toLowerCase() === "completed"
+    ).length;
+
+    // Update summary cards
+    document.getElementById("mp-total").textContent = total;
+    document.getElementById("mp-ongoing").textContent = ongoing;
+    document.getElementById("mp-completed").textContent = completed;
+
+    // Display empty message
+    if (projects.length === 0) {
+        box.innerHTML = "<p>No projects assigned yet.</p>";
+        return;
+    }
+
+    // Display project cards
+    box.innerHTML = projects.map(p => {
+
+        const status = String(p.AssignmentStatus || "");
+        const isCompleted = status.toLowerCase() === "completed";
+
+        return `
+            <div class="mp-project-card">
+
+                <div class="mp-project-top">
+                    <h3>${esc(p.Title)}</h3>
+
+                    <span class="mp-status ${isCompleted ? "mp-completed" : ""}">
+                        ${esc(status)}
+                    </span>
+                </div>
+
+                <p>${esc(p.Description)}</p>
+
+                <div class="mp-project-info">
+
+                    <span>
+                        Client: ${esc(p.OrganizationName || p.ClientName || "N/A")}
+                    </span>
+
+                    <span>
+                        Amount: ${money(p.Amount)}
+                    </span>
+
+                    <span>
+                        Started: ${esc(String(p.StartDate || "").substring(0, 10))}
+                    </span>
+
+                </div>
+
+                <div class="mp-progress-label">
+                    <span>Project Status</span>
+                    <strong>${isCompleted ? "100%" : "In Progress"}</strong>
+                </div>
+
+                <div class="mp-progress-bar">
+                    <div class="mp-progress-fill"
+                         style="width: ${isCompleted ? 100 : 0}%;">
+                    </div>
+                </div>
+
+            </div>
+        `;
+
+    }).join("");
+
+});
+</script>
+
 </body>
 </html>

@@ -14,8 +14,6 @@
             box-sizing: border-box;
         }
 
-        /* Layout */
-
         .ad-layout {
             display: flex;
             min-height: 100vh;
@@ -98,7 +96,7 @@
             background: rgba(255,255,255,0.08);
         }
 
-        /* Main Content */
+        /* Main content */
 
         .ad-main {
             flex: 1;
@@ -181,20 +179,21 @@
             color: #7357F6;
             font-size: 28px;
             margin-top: 12px;
+            overflow-wrap: anywhere;
         }
 
         .ad-stat small {
             display: block;
-            color: #219653;
+            color: #888;
             margin-top: 8px;
             font-size: 12px;
         }
 
-        /* Content Grid */
+        /* Content sections */
 
         .ad-content-grid {
             display: grid;
-            grid-template-columns: 1.5fr 1fr;
+            grid-template-columns: 1fr 1fr;
             gap: 22px;
             margin-bottom: 25px;
         }
@@ -205,6 +204,7 @@
             border-radius: 14px;
             box-shadow: 0 3px 15px rgba(0,0,0,0.04);
             margin-bottom: 25px;
+            min-width: 0;
         }
 
         .ad-section h2 {
@@ -213,51 +213,13 @@
             margin-bottom: 22px;
         }
 
-        /* Activity */
-
-        .ad-activity {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .ad-activity-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 13px;
-            padding-bottom: 17px;
-            border-bottom: 1px solid #eee;
-        }
-
-        .ad-activity-item:last-child {
-            border-bottom: none;
-            padding-bottom: 0;
-        }
-
-        .ad-activity-icon {
-            width: 40px;
-            height: 40px;
-            min-width: 40px;
-            border-radius: 10px;
-            background: #F0EDFF;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 19px;
-        }
-
-        .ad-activity-item h3 {
-            color: #333;
-            font-size: 14px;
-            margin-bottom: 5px;
-        }
-
-        .ad-activity-item p {
+        .ad-muted {
             color: #999;
-            font-size: 12px;
+            font-size: 13px;
+            padding: 12px 0;
         }
 
-        /* Project Overview */
+        /* Project status overview */
 
         .ad-project-item {
             margin-bottom: 22px;
@@ -270,12 +232,14 @@
         .ad-project-info {
             display: flex;
             justify-content: space-between;
+            gap: 12px;
             margin-bottom: 9px;
             font-size: 13px;
         }
 
         .ad-project-info strong {
             color: #333;
+            overflow-wrap: anywhere;
         }
 
         .ad-project-info span {
@@ -295,7 +259,7 @@
             border-radius: 20px;
         }
 
-        /* Recent Users Table */
+        /* Tables */
 
         .ad-table-wrapper {
             width: 100%;
@@ -310,10 +274,10 @@
 
         .ad-table th,
         .ad-table td {
-            padding: 16px;
+            padding: 15px;
             text-align: left;
             border-bottom: 1px solid #eee;
-            font-size: 14px;
+            font-size: 13px;
         }
 
         .ad-table th {
@@ -325,57 +289,16 @@
             color: #444;
         }
 
-        .ad-user {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .ad-user-avatar {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            background: #F0EDFF;
-            color: #7357F6;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 12px;
-            font-weight: bold;
-        }
-
-        .ad-user strong {
-            font-size: 13px;
-        }
-
         .ad-badge {
             display: inline-block;
             padding: 6px 11px;
             border-radius: 20px;
             font-size: 12px;
-        }
-
-        .ad-freelancer {
             background: #F0EDFF;
             color: #7357F6;
         }
 
-        .ad-client {
-            background: #E6F7FC;
-            color: #2196B5;
-        }
-
-        .ad-active {
-            background: #E7F8EE;
-            color: #219653;
-        }
-
-        .ad-pending {
-            background: #FFF4DF;
-            color: #D99419;
-        }
-
-        /* Quick Actions */
+        /* Quick actions */
 
         .ad-actions {
             display: grid;
@@ -406,6 +329,15 @@
         .ad-action strong {
             color: #151B35;
             font-size: 14px;
+        }
+
+        .ad-error {
+            background: #FFF0F0;
+            color: #B42318;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
         }
 
         /* Responsive */
@@ -451,9 +383,7 @@
                 grid-template-columns: 1fr;
             }
         }
-
     </style>
-
 </head>
 
 <body>
@@ -472,42 +402,17 @@
         <p class="ad-role">Administration</p>
 
         <nav class="ad-nav">
-
-            <a href="admin-dashboard.html" class="active">
-                Dashboard
-            </a>
-
-            <a href="admin-users.html">
-                User Management
-            </a>
-
-            <a href="admin-projects.html">
-                Project Management
-            </a>
-
-            <a href="admin-skills.html">
-                AI Skill Categories
-            </a>
-
-            <a href="admin-services.html">
-                AI Service Categories
-            </a>
-
-            <a href="admin-disputes.html">
-                Complaints & Disputes
-            </a>
-
-            <a href="admin-reports.html">
-                Reports & Analytics
-            </a>
-
-            <a href="admin-settings.html">
-                Settings
-            </a>
-
+            <a href="admin-dashboard.html" class="active">Dashboard</a>
+            <a href="admin-users.html">User Management</a>
+            <a href="admin-projects.html">Project Management</a>
+            <a href="admin-skills.html">AI Skill Categories</a>
+            <a href="admin-services.html">AI Service Categories</a>
+            <a href="admin-disputes.html">Complaints & Disputes</a>
+            <a href="admin-reports.html">Reports & Analytics</a>
+            <a href="admin-settings.html">Settings</a>
         </nav>
 
-        <a href="login.html" class="ad-logout">
+        <a href="#" class="ad-logout" onclick="logout(); return false;">
             Logout
         </a>
 
@@ -528,17 +433,17 @@
             </div>
 
             <div class="ad-admin-profile">
-
                 <div class="ad-avatar">AD</div>
 
                 <div>
                     <strong>Administrator</strong>
                     <p>System Admin</p>
                 </div>
-
             </div>
 
         </header>
+
+        <div id="ad-error" class="ad-error"></div>
 
 
         <!-- Statistics -->
@@ -547,158 +452,94 @@
 
             <div class="ad-stat">
                 <p>Total Users</p>
-                <h2>1,250</h2>
-                <small>Platform users</small>
+                <h2 id="ad-total-users">--</h2>
+                <small>Clients and freelancers</small>
             </div>
 
             <div class="ad-stat">
                 <p>Freelancers</p>
-                <h2>850</h2>
+                <h2 id="ad-freelancers">--</h2>
                 <small>Registered freelancers</small>
             </div>
 
             <div class="ad-stat">
                 <p>Clients</p>
-                <h2>400</h2>
+                <h2 id="ad-clients">--</h2>
                 <small>Registered clients</small>
             </div>
 
             <div class="ad-stat">
                 <p>Total Projects</p>
-                <h2>320</h2>
+                <h2 id="ad-projects">--</h2>
                 <small>Projects posted</small>
             </div>
 
             <div class="ad-stat">
-                <p>Active Projects</p>
-                <h2>95</h2>
-                <small>Currently ongoing</small>
+                <p>Total Proposals</p>
+                <h2 id="ad-proposals">--</h2>
+                <small>Proposals submitted</small>
             </div>
 
             <div class="ad-stat">
-                <p>Completed Projects</p>
-                <h2>180</h2>
-                <small>Successfully completed</small>
+                <p>Total Assignments</p>
+                <h2 id="ad-assignments">--</h2>
+                <small>Project assignments</small>
             </div>
 
             <div class="ad-stat">
-                <p>Pending Approvals</p>
-                <h2>18</h2>
-                <small>Awaiting admin review</small>
+                <p>Paid Payments</p>
+                <h2 id="ad-payments">--</h2>
+                <small>Successfully paid payments</small>
             </div>
 
             <div class="ad-stat">
-                <p>Total Reviews</p>
-                <h2>540</h2>
-                <small>Platform feedback</small>
+                <p>Total Paid Amount</p>
+                <h2 id="ad-paid-amount">--</h2>
+                <small>Payments received</small>
             </div>
 
         </section>
 
 
-        <!-- Activity and Project Overview -->
+        <!-- Project Overview and Client Payments -->
 
         <div class="ad-content-grid">
-
-            <!-- Recent Activity -->
-
-            <section class="ad-section">
-
-                <h2>Recent Platform Activity</h2>
-
-                <div class="ad-activity">
-
-                    <div class="ad-activity-item">
-
-                        <div class="ad-activity-icon">👤</div>
-
-                        <div>
-                            <h3>New freelancer registered</h3>
-                            <p>Sarah Johnson joined NEXORA · 10 minutes ago</p>
-                        </div>
-
-                    </div>
-
-                    <div class="ad-activity-item">
-
-                        <div class="ad-activity-icon">📁</div>
-
-                        <div>
-                            <h3>New project posted</h3>
-                            <p>AI Chatbot Development · 35 minutes ago</p>
-                        </div>
-
-                    </div>
-
-                    <div class="ad-activity-item">
-
-                        <div class="ad-activity-icon">⭐</div>
-
-                        <div>
-                            <h3>New review submitted</h3>
-                            <p>A client submitted a 5-star review · 1 hour ago</p>
-                        </div>
-
-                    </div>
-
-                    <div class="ad-activity-item">
-
-                        <div class="ad-activity-icon">🤝</div>
-
-                        <div>
-                            <h3>Project successfully completed</h3>
-                            <p>Website UI/UX Design · 2 hours ago</p>
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            <!-- Project Overview -->
 
             <section class="ad-section">
 
                 <h2>Project Overview</h2>
 
-                <div class="ad-project-item">
-
-                    <div class="ad-project-info">
-                        <strong>Completed Projects</strong>
-                        <span>180</span>
-                    </div>
-
-                    <div class="ad-progress">
-                        <div class="ad-progress-fill" style="width: 56%;"></div>
-                    </div>
-
+                <div id="ad-project-overview">
+                    <p class="ad-muted">Loading project information...</p>
                 </div>
 
-                <div class="ad-project-item">
+            </section>
 
-                    <div class="ad-project-info">
-                        <strong>Active Projects</strong>
-                        <span>95</span>
-                    </div>
 
-                    <div class="ad-progress">
-                        <div class="ad-progress-fill" style="width: 30%;"></div>
-                    </div>
+            <section class="ad-section">
 
-                </div>
+                <h2>Client Payment Summary</h2>
 
-                <div class="ad-project-item">
+                <div class="ad-table-wrapper">
 
-                    <div class="ad-project-info">
-                        <strong>Pending Projects</strong>
-                        <span>45</span>
-                    </div>
+                    <table class="ad-table">
 
-                    <div class="ad-progress">
-                        <div class="ad-progress-fill" style="width: 14%;"></div>
-                    </div>
+                        <thead>
+                            <tr>
+                                <th>Client</th>
+                                <th>Organization</th>
+                                <th>Paid Payments</th>
+                                <th>Total Paid</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="ad-client-table">
+                            <tr>
+                                <td colspan="4">Loading client information...</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
 
                 </div>
 
@@ -707,111 +548,64 @@
         </div>
 
 
-        <!-- Recent Users -->
+        <!-- Project Details -->
 
         <section class="ad-section">
 
-            <h2>Recently Registered Users</h2>
+            <h2>Project Details</h2>
 
             <div class="ad-table-wrapper">
 
                 <table class="ad-table">
 
                     <thead>
-
                         <tr>
-                            <th>User</th>
-                            <th>Email</th>
-                            <th>Account Type</th>
-                            <th>Joined Date</th>
+                            <th>Project</th>
+                            <th>Client</th>
+                            <th>Budget</th>
                             <th>Status</th>
+                            <th>Deadline</th>
+                            <th>Proposals</th>
+                            <th>Assignments</th>
                         </tr>
-
                     </thead>
 
-                    <tbody>
-
+                    <tbody id="ad-project-table">
                         <tr>
-
-                            <td>
-                                <div class="ad-user">
-                                    <div class="ad-user-avatar">SJ</div>
-                                    <strong>Sarah Johnson</strong>
-                                </div>
-                            </td>
-
-                            <td>sarah@example.com</td>
-
-                            <td>
-                                <span class="ad-badge ad-freelancer">
-                                    Freelancer
-                                </span>
-                            </td>
-
-                            <td>Nov 30, 2026</td>
-
-                            <td>
-                                <span class="ad-badge ad-active">
-                                    Active
-                                </span>
-                            </td>
-
+                            <td colspan="7">Loading projects...</td>
                         </tr>
+                    </tbody>
 
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- Freelancer Summary -->
+
+        <section class="ad-section">
+
+            <h2>Freelancer Summary</h2>
+
+            <div class="ad-table-wrapper">
+
+                <table class="ad-table">
+
+                    <thead>
                         <tr>
-
-                            <td>
-                                <div class="ad-user">
-                                    <div class="ad-user-avatar">MB</div>
-                                    <strong>Michael Brown</strong>
-                                </div>
-                            </td>
-
-                            <td>michael@example.com</td>
-
-                            <td>
-                                <span class="ad-badge ad-client">
-                                    Client
-                                </span>
-                            </td>
-
-                            <td>Nov 29, 2026</td>
-
-                            <td>
-                                <span class="ad-badge ad-active">
-                                    Active
-                                </span>
-                            </td>
-
+                            <th>Freelancer</th>
+                            <th>Experience</th>
+                            <th>Average Rating</th>
+                            <th>Total Projects</th>
                         </tr>
+                    </thead>
 
+                    <tbody id="ad-freelancer-table">
                         <tr>
-
-                            <td>
-                                <div class="ad-user">
-                                    <div class="ad-user-avatar">DW</div>
-                                    <strong>David Wilson</strong>
-                                </div>
-                            </td>
-
-                            <td>david@example.com</td>
-
-                            <td>
-                                <span class="ad-badge ad-freelancer">
-                                    Freelancer
-                                </span>
-                            </td>
-
-                            <td>Nov 28, 2026</td>
-
-                            <td>
-                                <span class="ad-badge ad-pending">
-                                    Pending
-                                </span>
-                            </td>
-
+                            <td colspan="4">Loading freelancers...</td>
                         </tr>
-
                     </tbody>
 
                 </table>
@@ -853,26 +647,357 @@
 </div>
 
 
-<!--API connection-->
+<!-- API Connection -->
+
 <script src="js/api.js"></script>
 
 <script>
 
-    document.addEventListener("DOMContentLoaded", async function () {
+document.addEventListener("DOMContentLoaded", async () => {
 
-        const user = await requirePage("Admin");
+    // Check admin authentication
+    const user = await requirePage("Admin");
 
-        if (!user) return;
+    if (!user) return;
 
-        console.log("Logged in freelancer:", user);
+    // Retrieve dashboard information
+    const result = await api("admin/summary.php");
+
+    if (!result.success) {
+        showError(result.message || "Unable to load dashboard information.");
+        return;
+    }
+
+    const data = result.data || {};
+
+    const projects = Array.isArray(data.projects) ? data.projects : [];
+    const clients = Array.isArray(data.clients) ? data.clients : [];
+    const freelancers = Array.isArray(data.freelancers) ? data.freelancers : [];
+
+    // Display all dashboard information
+    displayStatistics(projects, clients, freelancers);
+    displayProjectOverview(projects);
+    displayClientSummary(clients);
+    displayProjects(projects);
+    displayFreelancers(freelancers);
+
+});
+
+
+// Show API error
+function showError(message) {
+
+    const errorElement = document.getElementById("ad-error");
+
+    errorElement.textContent = message;
+    errorElement.style.display = "block";
+
+}
+
+
+// Safely display text in HTML
+function escapeHTML(value) {
+
+    const element = document.createElement("div");
+
+    element.textContent = value ?? "";
+
+    return element.innerHTML;
+
+}
+
+
+// Convert values to numbers
+function numberValue(value) {
+
+    const number = Number(value);
+
+    return Number.isFinite(number) ? number : 0;
+
+}
+
+
+// Format numbers
+function formatNumber(value) {
+
+    return numberValue(value).toLocaleString("en-US");
+
+}
+
+
+// Format currency
+function formatMoney(value) {
+
+    return "Rs. " + numberValue(value).toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+
+}
+
+
+// Format dates
+function formatDate(value) {
+
+    if (!value) return "Not specified";
+
+    // SQL Server may return a date object with a date property
+    if (typeof value === "object" && value.date) {
+        value = value.date;
+    }
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+        return escapeHTML(String(value));
+    }
+
+    return date.toLocaleDateString("en-GB");
+
+}
+
+
+// Calculate dashboard statistics
+function displayStatistics(projects, clients, freelancers) {
+
+    const totalProposals = projects.reduce((total, project) => {
+        return total + numberValue(project.TotalProposals);
+    }, 0);
+
+    const totalAssignments = projects.reduce((total, project) => {
+        return total + numberValue(project.TotalAssignments);
+    }, 0);
+
+    const totalPayments = clients.reduce((total, client) => {
+        return total + numberValue(client.TotalPaidPayments);
+    }, 0);
+
+    const totalPaidAmount = clients.reduce((total, client) => {
+        return total + numberValue(client.TotalPaidAmount);
+    }, 0);
+
+    const totalUsers = clients.length + freelancers.length;
+
+    document.getElementById("ad-total-users").textContent =
+        formatNumber(totalUsers);
+
+    document.getElementById("ad-freelancers").textContent =
+        formatNumber(freelancers.length);
+
+    document.getElementById("ad-clients").textContent =
+        formatNumber(clients.length);
+
+    document.getElementById("ad-projects").textContent =
+        formatNumber(projects.length);
+
+    document.getElementById("ad-proposals").textContent =
+        formatNumber(totalProposals);
+
+    document.getElementById("ad-assignments").textContent =
+        formatNumber(totalAssignments);
+
+    document.getElementById("ad-payments").textContent =
+        formatNumber(totalPayments);
+
+    document.getElementById("ad-paid-amount").textContent =
+        formatMoney(totalPaidAmount);
+
+}
+
+
+// Display project status overview
+function displayProjectOverview(projects) {
+
+    const container = document.getElementById("ad-project-overview");
+
+    if (projects.length === 0) {
+        container.innerHTML = '<p class="ad-muted">No projects available.</p>';
+        return;
+    }
+
+    // Group projects using their actual database status
+    const statusCounts = {};
+
+    projects.forEach(project => {
+
+        const status = String(project.Status || "Not specified");
+
+        statusCounts[status] = (statusCounts[status] || 0) + 1;
 
     });
 
+    container.innerHTML = Object.entries(statusCounts).map(([status, count]) => {
+
+        const percentage = projects.length > 0
+            ? (count / projects.length) * 100
+            : 0;
+
+        return `
+            <div class="ad-project-item">
+
+                <div class="ad-project-info">
+                    <strong>${escapeHTML(status)}</strong>
+                    <span>${formatNumber(count)}</span>
+                </div>
+
+                <div class="ad-progress">
+                    <div
+                        class="ad-progress-fill"
+                        style="width: ${percentage}%;"
+                    ></div>
+                </div>
+
+            </div>
+        `;
+
+    }).join("");
+
+}
+
+
+// Display client payment summary
+function displayClientSummary(clients) {
+
+    const tbody = document.getElementById("ad-client-table");
+
+    if (clients.length === 0) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="4">No client information available.</td>
+            </tr>
+        `;
+        return;
+    }
+
+    tbody.innerHTML = clients.map(client => {
+
+        return `
+            <tr>
+
+                <td>
+                    ${escapeHTML(client.ClientName)}
+                </td>
+
+                <td>
+                    ${escapeHTML(client.OrganizationName || "Individual")}
+                </td>
+
+                <td>
+                    ${formatNumber(client.TotalPaidPayments)}
+                </td>
+
+                <td>
+                    ${formatMoney(client.TotalPaidAmount)}
+                </td>
+
+            </tr>
+        `;
+
+    }).join("");
+
+}
+
+
+// Display project information
+function displayProjects(projects) {
+
+    const tbody = document.getElementById("ad-project-table");
+
+    if (projects.length === 0) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="7">No projects available.</td>
+            </tr>
+        `;
+        return;
+    }
+
+    tbody.innerHTML = projects.map(project => {
+
+        return `
+            <tr>
+
+                <td>
+                    <strong>${escapeHTML(project.Title)}</strong>
+                </td>
+
+                <td>
+                    ${escapeHTML(project.ClientName)}
+                </td>
+
+                <td>
+                    ${formatMoney(project.Budget)}
+                </td>
+
+                <td>
+                    <span class="ad-badge">
+                        ${escapeHTML(project.Status || "Not specified")}
+                    </span>
+                </td>
+
+                <td>
+                    ${formatDate(project.Deadline)}
+                </td>
+
+                <td>
+                    ${formatNumber(project.TotalProposals)}
+                </td>
+
+                <td>
+                    ${formatNumber(project.TotalAssignments)}
+                </td>
+
+            </tr>
+        `;
+
+    }).join("");
+
+}
+
+
+// Display freelancer information
+function displayFreelancers(freelancers) {
+
+    const tbody = document.getElementById("ad-freelancer-table");
+
+    if (freelancers.length === 0) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="4">No freelancer information available.</td>
+            </tr>
+        `;
+        return;
+    }
+
+    tbody.innerHTML = freelancers.map(freelancer => {
+
+        return `
+            <tr>
+
+                <td>
+                    <strong>${escapeHTML(freelancer.Name)}</strong>
+                </td>
+
+                <td>
+                    ${escapeHTML(freelancer.Experience ?? "Not specified")}
+                </td>
+
+                <td>
+                    ${numberValue(freelancer.AverageRating).toFixed(1)} / 5
+                </td>
+
+                <td>
+                    ${formatNumber(freelancer.TotalProjects)}
+                </td>
+
+            </tr>
+        `;
+
+    }).join("");
+
+}
+
 </script>
 
-
-<!--API connection-->
-<script src="js/api.js"></script>
-<script src="js/my-skills.js"></script>
 </body>
 </html>

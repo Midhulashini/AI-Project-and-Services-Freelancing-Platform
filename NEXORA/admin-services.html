@@ -24,7 +24,6 @@
             min-height: 100vh;
         }
 
-        /* Sidebar */
         .admin-service-sidebar {
             width: 250px;
             min-width: 250px;
@@ -74,7 +73,6 @@
             color: white;
         }
 
-        /* Main content */
         .admin-service-main {
             flex: 1;
             min-width: 0;
@@ -143,7 +141,6 @@
         }
 
         .service-form input,
-        .service-form select,
         .service-search {
             width: 100%;
             padding: 12px;
@@ -154,7 +151,6 @@
         }
 
         .service-form input:focus,
-        .service-form select:focus,
         .service-search:focus {
             border-color: #7357f6;
         }
@@ -172,6 +168,11 @@
 
         .service-btn:hover {
             background: #5c43d5;
+        }
+
+        .service-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
         }
 
         .service-search {
@@ -226,6 +227,12 @@
             border-radius: 6px;
             cursor: pointer;
             margin-right: 4px;
+        }
+
+        .service-message {
+            color: #777;
+            padding: 18px 10px;
+            text-align: center;
         }
 
         @media(max-width: 1000px) {
@@ -295,7 +302,7 @@
 
                 <a href="admin-settings.html">Settings</a>
 
-                <a href="login.html">Logout</a>
+                <a href="#" onclick="logout(); return false;">Logout</a>
 
             </nav>
 
@@ -314,16 +321,16 @@
 
                 <div class="service-stat">
                     <h3>Total Service Categories</h3>
-                    <p id="totalServices">6</p>
+                    <p id="totalServices">0</p>
                 </div>
 
                 <div class="service-stat">
-                    <h3>Active Categories</h3>
-                    <p id="activeServices">6</p>
+                    <h3>Used by Freelancers</h3>
+                    <p id="activeServices">0</p>
                 </div>
 
                 <div class="service-stat">
-                    <h3>Inactive Categories</h3>
+                    <h3>Not Yet Used</h3>
                     <p id="inactiveServices">0</p>
                 </div>
 
@@ -341,19 +348,14 @@
                         <label for="serviceName">Service Category Name</label>
 
                         <input type="text" id="serviceName"
-                            placeholder="Example: AI Chatbot Development" required>
+                            placeholder="Example: AI Chatbot Development"
+                            maxlength="100" required>
 
                         <label for="serviceDescription">Description</label>
 
                         <input type="text" id="serviceDescription"
-                            placeholder="Enter a short description" required>
-
-                        <label for="serviceStatus">Status</label>
-
-                        <select id="serviceStatus">
-                            <option value="Active">Active</option>
-                            <option value="Inactive">Inactive</option>
-                        </select>
+                            placeholder="Enter a short description"
+                            maxlength="100">
 
                         <button type="submit" class="service-btn" id="submitBtn">
                             Add Service Category
@@ -379,12 +381,18 @@
                                 <tr>
                                     <th>Service Category</th>
                                     <th>Description</th>
-                                    <th>Status</th>
+                                    <th>Freelancers</th>
                                     <th>Actions</th>
                                 </tr>
                             </thead>
 
-                            <tbody id="serviceTableBody"></tbody>
+                            <tbody id="serviceTableBody">
+                                <tr>
+                                    <td colspan="4" class="service-message">
+                                        Loading service categories...
+                                    </td>
+                                </tr>
+                            </tbody>
 
                         </table>
 
@@ -398,47 +406,19 @@
 
     </div>
 
+    <script src="js/api.js"></script>
+
     <script>
 
-        let services = [
-            {
-                name: "AI Chatbot Development",
-                description: "Building intelligent conversational chatbots",
-                status: "Active"
-            },
-            {
-                name: "AI Model Development",
-                description: "Developing and training AI models",
-                status: "Active"
-            },
-            {
-                name: "AI Image Generation",
-                description: "Generating images using artificial intelligence",
-                status: "Active"
-            },
-            {
-                name: "AI Content Creation",
-                description: "Creating AI-powered written content",
-                status: "Active"
-            },
-            {
-                name: "Data Analysis",
-                description: "Analyzing data and generating insights",
-                status: "Active"
-            },
-            {
-                name: "AI Automation",
-                description: "Automating tasks using AI technologies",
-                status: "Active"
-            }
-        ];
-
-        let editingIndex = -1;
+        let services = [];
+        let editingServiceID = null;
 
         const form = document.getElementById("serviceForm");
+        const tbody = document.getElementById("serviceTableBody");
+        const submitBtn = document.getElementById("submitBtn");
 
         function escapeHTML(value) {
-            return String(value).replace(/[&<>"']/g, char => ({
+            return String(value ?? "").replace(/[&<>"']/g, char => ({
                 "&": "&amp;",
                 "<": "&lt;",
                 ">": "&gt;",
@@ -447,65 +427,129 @@
             })[char]);
         }
 
-        function displayServices() {
+        function getServiceID(service) {
+            return service.ServiceID ?? service.serviceID;
+        }
 
-            const tbody = document.getElementById("serviceTableBody");
+        function getServiceName(service) {
+            return service.ServiceName ?? service.serviceName ?? "";
+        }
 
-            const search = document.getElementById("serviceSearch")
-                .value.toLowerCase();
+        function getServiceDescription(service) {
+            return service.Distribution ?? service.distribution ?? "";
+        }
 
-            tbody.innerHTML = "";
+        function getFreelancerCount(service) {
+            return Number(service.FreelancerCount ?? service.freelancerCount ?? 0);
+        }
 
-            services.forEach((service, index) => {
+        async function loadServices() {
 
-                if (
-                    !service.name.toLowerCase().includes(search) &&
-                    !service.description.toLowerCase().includes(search)
-                ) {
-                    return;
-                }
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="4" class="service-message">
+                        Loading service categories...
+                    </td>
+                </tr>
+            `;
 
-                tbody.innerHTML += `
+            const result = await api("admin/services.php");
+
+            if (!result.success) {
+                tbody.innerHTML = `
                     <tr>
-                        <td><strong>${escapeHTML(service.name)}</strong></td>
-                        <td>${escapeHTML(service.description)}</td>
-                        <td>
-                            <span class="service-badge">
-                                ${escapeHTML(service.status)}
-                            </span>
-                        </td>
-                        <td>
-                            <button class="edit-btn"
-                                onclick="editService(${index})">
-                                Edit
-                            </button>
-
-                            <button class="delete-btn"
-                                onclick="deleteService(${index})">
-                                Delete
-                            </button>
+                        <td colspan="4" class="service-message">
+                            ${escapeHTML(result.message || "Unable to load services.")}
                         </td>
                     </tr>
                 `;
+                alert(result.message || "Unable to load service categories.");
+                return;
+            }
 
+            services = Array.isArray(result.data) ? result.data : [];
+
+            displayServices();
+            updateStats();
+        }
+
+        function displayServices() {
+
+            const search = document.getElementById("serviceSearch")
+                .value.trim().toLowerCase();
+
+            const filteredServices = services.filter(service => {
+
+                const name = getServiceName(service).toLowerCase();
+                const description = getServiceDescription(service).toLowerCase();
+
+                return name.includes(search) || description.includes(search);
             });
 
-            updateStats();
+            tbody.innerHTML = "";
+
+            if (filteredServices.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="service-message">
+                            No service categories found.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            filteredServices.forEach(service => {
+
+                const serviceID = Number(getServiceID(service));
+                const name = getServiceName(service);
+                const description = getServiceDescription(service);
+                const freelancerCount = getFreelancerCount(service);
+
+                const row = document.createElement("tr");
+
+                row.innerHTML = `
+                    <td><strong>${escapeHTML(name)}</strong></td>
+
+                    <td>${escapeHTML(description || "No description")}</td>
+
+                    <td>
+                        <span class="service-badge">
+                            ${freelancerCount}
+                        </span>
+                    </td>
+
+                    <td>
+                        <button type="button" class="edit-btn"
+                            data-action="edit" data-id="${serviceID}">
+                            Edit
+                        </button>
+
+                        <button type="button" class="delete-btn"
+                            data-action="delete" data-id="${serviceID}">
+                            Delete
+                        </button>
+                    </td>
+                `;
+
+                tbody.appendChild(row);
+            });
         }
 
         function updateStats() {
 
-            document.getElementById("totalServices").textContent =
-                services.length;
+            const total = services.length;
 
-            document.getElementById("activeServices").textContent =
-                services.filter(service => service.status === "Active").length;
+            const used = services.filter(service =>
+                getFreelancerCount(service) > 0
+            ).length;
 
-            document.getElementById("inactiveServices").textContent =
-                services.filter(service => service.status === "Inactive").length;
+            document.getElementById("totalServices").textContent = total;
+            document.getElementById("activeServices").textContent = used;
+            document.getElementById("inactiveServices").textContent = total - used;
         }
 
-        form.addEventListener("submit", function(event) {
+        form.addEventListener("submit", async function(event) {
 
             event.preventDefault();
 
@@ -514,16 +558,14 @@
             const description =
                 document.getElementById("serviceDescription").value.trim();
 
-            const status = document.getElementById("serviceStatus").value;
-
-            if (!name || !description) {
-                alert("Please fill in all fields.");
+            if (!name) {
+                alert("Please enter a service category name.");
                 return;
             }
 
-            const duplicate = services.some((service, index) =>
-                service.name.toLowerCase() === name.toLowerCase() &&
-                index !== editingIndex
+            const duplicate = services.some(service =>
+                getServiceName(service).toLowerCase() === name.toLowerCase() &&
+                Number(getServiceID(service)) !== Number(editingServiceID)
             );
 
             if (duplicate) {
@@ -531,50 +573,76 @@
                 return;
             }
 
-            const newService = {
-                name,
-                description,
-                status
+            const requestData = {
+                serviceName: name,
+                distribution: description
             };
 
-            if (editingIndex === -1) {
+            submitBtn.disabled = true;
 
-                services.push(newService);
+            try {
 
-                alert("Service category added successfully!");
+                let result;
 
-            } else {
+                if (editingServiceID === null) {
 
-                services[editingIndex] = newService;
+                    result = await api(
+                        "admin/services.php",
+                        "POST",
+                        requestData
+                    );
 
-                alert("Service category updated successfully!");
+                } else {
 
+                    result = await api(
+                        "admin/services.php",
+                        "PUT",
+                        {
+                            ...requestData,
+                            serviceID: editingServiceID
+                        }
+                    );
+
+                }
+
+                if (!result.success) {
+                    alert(result.message || "Unable to save service category.");
+                    return;
+                }
+
+                alert(result.message || "Service category saved successfully.");
+
+                resetForm();
+                await loadServices();
+
+            } finally {
+                submitBtn.disabled = false;
             }
-
-            resetForm();
-
-            displayServices();
-
         });
 
-        function editService(index) {
+        function editService(serviceID) {
 
-            const service = services[index];
+            const service = services.find(item =>
+                Number(getServiceID(item)) === Number(serviceID)
+            );
 
-            document.getElementById("serviceName").value = service.name;
+            if (!service) {
+                alert("Service category not found.");
+                return;
+            }
+
+            editingServiceID = Number(serviceID);
+
+            document.getElementById("serviceName").value =
+                getServiceName(service);
 
             document.getElementById("serviceDescription").value =
-                service.description;
-
-            document.getElementById("serviceStatus").value = service.status;
-
-            editingIndex = index;
+                getServiceDescription(service);
 
             document.getElementById("formTitle").textContent =
                 "Edit Service Category";
 
-            document.getElementById("submitBtn").textContent =
-                "Update Service Category";
+            submitBtn.textContent = "Update Service Category";
 
             window.scrollTo({
                 top: 0,
@@ -582,42 +650,86 @@
             });
         }
 
-        function deleteService(index) {
+        async function deleteService(serviceID) {
 
-            if (confirm("Are you sure you want to delete this category?")) {
+            const service = services.find(item =>
+                Number(getServiceID(item)) === Number(serviceID)
+            );
 
-                services.splice(index, 1);
-
-                resetForm();
-
-                displayServices();
-
+            if (!service) {
+                alert("Service category not found.");
+                return;
             }
+
+            const confirmed = confirm(
+                `Are you sure you want to delete "${getServiceName(service)}"?`
+            );
+
+            if (!confirmed) return;
+
+            const result = await api(
+                "admin/services.php",
+                "DELETE",
+                { serviceID: Number(serviceID) }
+            );
+
+            if (!result.success) {
+                alert(result.message || "Unable to delete service category.");
+                return;
+            }
+
+            alert(result.message || "Service category deleted successfully.");
+
+            if (Number(editingServiceID) === Number(serviceID)) {
+                resetForm();
+            }
+
+            await loadServices();
         }
 
         function resetForm() {
 
             form.reset();
 
-            editingIndex = -1;
+            editingServiceID = null;
 
             document.getElementById("formTitle").textContent =
                 "Add New Service Category";
 
-            document.getElementById("submitBtn").textContent =
-                "Add Service Category";
+            submitBtn.textContent = "Add Service Category";
         }
+
+        tbody.addEventListener("click", function(event) {
+
+            const button = event.target.closest("button[data-action]");
+
+            if (!button) return;
+
+            const serviceID = Number(button.dataset.id);
+
+            if (button.dataset.action === "edit") {
+                editService(serviceID);
+            }
+
+            if (button.dataset.action === "delete") {
+                deleteService(serviceID);
+            }
+        });
 
         document.getElementById("serviceSearch")
             .addEventListener("input", displayServices);
 
-        displayServices();
+        document.addEventListener("DOMContentLoaded", async () => {
+
+            const user = await requirePage("Admin");
+
+            if (!user) return;
+
+            await loadServices();
+
+        });
 
     </script>
 
-
-<!--API connection-->
-<script src="js/api.js"></script>
-<script src="js/my-skills.js"></script>
 </body>
 </html>

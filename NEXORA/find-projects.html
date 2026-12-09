@@ -179,7 +179,7 @@
 
             </nav>
 
-            <a href="login.html" class="fd-logout">Log Out</a>
+            <a href="#" class="fd-logout" onclick="logout(); return false;">Logout</a>
 
         </aside>
 
@@ -432,6 +432,52 @@
 
 <!--API connection-->
 <script src="js/api.js"></script>
-<script src="js/my-skills.js"></script>
+<script>
+
+    async function loadProjects() {
+
+        const search = document.getElementById("projectSearch").value;
+        const r = await api("freelancer/find-projects.php?search=" + encodeURIComponent(search));
+
+        if (!r.success) { alert(r.message); return; }
+
+        const list = document.getElementById("projectList");
+
+        list.innerHTML = r.data.map(p => `
+            <div class="fp-card" data-budget="${Number(p.Budget)}">
+                <h3>${esc(p.Title)}</h3>
+                <p>${esc(p.Description)}</p>
+                <div class="fp-skills">${(p.RequiredSkills || []).map(s => esc(s.SkillName)).join(" · ")}</div>
+                <div class="fp-card-bottom">
+                    <strong>${money(p.Budget)}</strong>
+                    <button onclick="sendProposal(${p.ProjectID}, ${Number(p.Budget)})">Apply</button>
+                </div>
+            </div>`).join("");
+
+        document.getElementById("noResults").style.display =
+            r.data.length === 0 ? "block" : "none";
+    }
+
+    async function sendProposal(projectID, budget) {
+
+        const amount = prompt("Your price (Rs.)", budget);
+        if (amount === null) return;
+
+        const coverLetter = prompt("Cover letter");
+        if (coverLetter === null) return;
+
+        const r = await api("freelancer/submit-proposal.php", "POST",
+            { projectID: projectID, amount: amount, coverLetter: coverLetter });
+
+        alert(r.message);
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+        const user = await requirePage("Freelancer");
+        if (!user) return;
+        loadProjects();
+    });
+
+</script>
 </body>
 </html>

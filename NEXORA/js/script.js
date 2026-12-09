@@ -1,54 +1,11 @@
-// Freelancer Password Validation
 
-const freelancerForm = document.getElementById("freelancerForm");
+// NEXORA FORM CONNECTIONS
 
-if (freelancerForm) {
-
-    freelancerForm.addEventListener("submit", function(event) {
-
-        const password = document.getElementById("password").value;
-        const confirmPassword = document.getElementById("confirmPassword").value;
-
-        if (password !== confirmPassword) {
-
-            event.preventDefault();
-
-            alert("Passwords do not match. Please try again.");
-
-        }
-
-    });
-
-}
-// Client Password Validation
-
-const clientForm = document.getElementById("clientForm");
-
-if (clientForm) {
-
-    clientForm.addEventListener("submit", function(event) {
-
-        const password = document.getElementById("clientPassword").value;
-        const confirmPassword = document.getElementById("clientConfirmPassword").value;
-
-        if (password !== confirmPassword) {
-
-            event.preventDefault();
-
-            alert("Passwords do not match. Please try again.");
-
-        }
-
-    });
-
-
-}
-
-//connecting freelancer registration
 document.addEventListener("DOMContentLoaded", function () {
 
-    const freelancerForm =
-        document.getElementById("freelancerForm");
+    // FREELANCER REGISTRATION
+
+    const freelancerForm = document.getElementById("freelancerForm");
 
     if (freelancerForm) {
 
@@ -56,200 +13,93 @@ document.addEventListener("DOMContentLoaded", function () {
 
             e.preventDefault();
 
-            const password =
-                document.getElementById("password").value;
-
-            const confirmPassword =
-                document.getElementById("confirmPassword").value;
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
 
             if (password !== confirmPassword) {
-
                 alert("Passwords do not match!");
-
                 return;
-
             }
 
-
             const userData = {
-
                 role: "Freelancer",
-
                 name: document.getElementById("fullName").value,
-
                 email: document.getElementById("email").value,
-
                 phone: document.getElementById("phone").value,
-
                 password: password,
-
-                experience:
-                    document.getElementById("experience").value,
-
-                portfolio:
-                    document.getElementById("portfolio").value
-
+                experience: document.getElementById("experience").value,
+                portfolio: document.getElementById("portfolio").value
             };
 
+            const result = await api("auth/register.php", "POST", userData);
 
-            try {
+            alert(result.message);
 
-                const response = await fetch(
-                    "backend/auth/register.php",
-                    {
-                        method: "POST",
-
-                        headers: {
-                            "Content-Type": "application/json"
-                        },
-
-                        body: JSON.stringify(userData)
-                    }
-                );
-
-
-                const result = await response.json();
-
-                alert(result.message);
-
-                if (result.success) {
-
-                    window.location.href = "login.html";
-
-                }
-
-            } catch (error) {
-
-                console.error(error);
-
-                alert("Unable to connect to the server.");
-
+            if (result.success) {
+                window.location.href = "login.html";
             }
 
         });
 
     }
 
-});
 
+    // CLIENT REGISTRATION
 
-//connecting client registration
-//const clientForm = document.getElementById("clientForm");
+    const clientForm = document.getElementById("clientForm");
 
-if (clientForm) {
+    if (clientForm) {
 
-    clientForm.addEventListener("submit", async function (e) {
+        clientForm.addEventListener("submit", async function (e) {
 
-        e.preventDefault();
+            e.preventDefault();
 
-        const password =
-            document.getElementById("clientPassword").value;
+            const password = document.getElementById("clientPassword").value;
+            const confirmPassword = document.getElementById("clientConfirmPassword").value;
 
-        const confirmPassword =
-            document.getElementById("clientConfirmPassword").value;
+            if (password !== confirmPassword) {
+                alert("Passwords do not match!");
+                return;
+            }
 
+            const userData = {
+                role: "Client",
+                name: document.getElementById("clientName").value,
+                email: document.getElementById("clientEmail").value,
+                phone: document.getElementById("clientPhone").value,
+                password: password,
+                companyName: document.getElementById("companyName").value
+            };
 
-        if (password !== confirmPassword) {
-
-            alert("Passwords do not match!");
-
-            return;
-
-        }
-
-
-        const userData = {
-
-            role: "Client",
-
-            name: document.getElementById("clientName").value,
-
-            email: document.getElementById("clientEmail").value,
-
-            phone: document.getElementById("clientPhone").value,
-
-            password: password,
-
-            companyName:
-                document.getElementById("companyName").value
-
-        };
-
-
-        try {
-
-            const response = await fetch(
-                "backend/auth/register.php",
-                {
-                    method: "POST",
-
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-
-                    body: JSON.stringify(userData)
-                }
-            );
-
-
-            const result = await response.json();
+            const result = await api("auth/register.php", "POST", userData);
 
             alert(result.message);
 
             if (result.success) {
-
                 window.location.href = "login.html";
-
             }
 
-        } catch (error) {
+        });
 
-            console.error(error);
-
-            alert("Unable to connect to the server.");
-
-        }
-
-    });
-
-}
-
-//connecting login
-const loginForm = document.getElementById("loginForm");
-
-if (loginForm) {
-
-    loginForm.addEventListener("submit", async function (e) {
-
-        e.preventDefault();
+    }
 
 
-        const userData = {
+    // LOGIN
 
-            email: document.getElementById("email").value,
+    const loginForm = document.getElementById("loginForm");
 
-            password: document.getElementById("password").value
+    if (loginForm) {
 
-        };
+        loginForm.addEventListener("submit", async function (e) {
 
+            e.preventDefault();
 
-        try {
+            const userData = {
+                email: document.getElementById("email").value,
+                password: document.getElementById("password").value
+            };
 
-            const response = await fetch(
-                "backend/auth/login.php",
-                {
-                    method: "POST",
-
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-
-                    body: JSON.stringify(userData)
-                }
-            );
-
-
-            const result = await response.json();
+            const result = await api("auth/login.php", "POST", userData);
 
             if (result.success) {
 
@@ -263,14 +113,8 @@ if (loginForm) {
 
             }
 
-        } catch (error) {
+        });
 
-            console.error(error);
+    }
 
-            alert("Unable to connect to the server.");
-
-        }
-
-    });
-
-}
+});

@@ -327,7 +327,7 @@
 
         </nav>
 
-        <a href="login.html" class="cpm-logout">Logout</a>
+        <a href="#" class="cpm-logout" onclick="logout(); return false;">Logout</a>
 
     </aside>
 
@@ -434,98 +434,7 @@
 
                     </thead>
 
-                    <tbody>
-
-                        <tr>
-                            <td>#NEX001</td>
-                            <td>AI Chatbot Development</td>
-                            <td>Rs. 25,000</td>
-                            <td>Nov 10, 2026</td>
-                            <td>
-                                <span class="cpm-status cpm-paid">
-                                    Paid
-                                </span>
-                            </td>
-                            <td>
-                                <button class="cpm-view-btn"
-                                    onclick="viewTransaction('NEX001')">
-                                    View
-                                </button>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>#NEX002</td>
-                            <td>Website UI/UX Design</td>
-                            <td>Rs. 35,000</td>
-                            <td>Nov 15, 2026</td>
-                            <td>
-                                <span class="cpm-status cpm-paid">
-                                    Paid
-                                </span>
-                            </td>
-                            <td>
-                                <button class="cpm-view-btn"
-                                    onclick="viewTransaction('NEX002')">
-                                    View
-                                </button>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>#NEX003</td>
-                            <td>Mobile App Development</td>
-                            <td>Rs. 45,000</td>
-                            <td>Nov 25, 2026</td>
-                            <td>
-                                <span class="cpm-status cpm-pending">
-                                    Pending
-                                </span>
-                            </td>
-                            <td>
-                                <button class="cpm-view-btn"
-                                    onclick="viewTransaction('NEX003')">
-                                    View
-                                </button>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>#NEX004</td>
-                            <td>AI Website Development</td>
-                            <td>Rs. 20,000</td>
-                            <td>Nov 28, 2026</td>
-                            <td>
-                                <span class="cpm-status cpm-paid">
-                                    Paid
-                                </span>
-                            </td>
-                            <td>
-                                <button class="cpm-view-btn"
-                                    onclick="viewTransaction('NEX004')">
-                                    View
-                                </button>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>#NEX005</td>
-                            <td>Graphic Design Project</td>
-                            <td>Rs. 15,000</td>
-                            <td>Nov 29, 2026</td>
-                            <td>
-                                <span class="cpm-status cpm-pending">
-                                    Pending
-                                </span>
-                            </td>
-                            <td>
-                                <button class="cpm-view-btn"
-                                    onclick="viewTransaction('NEX005')">
-                                    View
-                                </button>
-                            </td>
-                        </tr>
-
+                    <tbody id="paymentTable">
                     </tbody>
 
                 </table>
@@ -545,8 +454,7 @@
 
         alert(
             "Transaction ID: #" + id +
-            "\n\nThis is a sample transaction record. " +
-            "Full transaction details will be connected to the backend."
+            "\n\nThis is a sample transaction record. " 
         );
 
     }
@@ -556,6 +464,34 @@
 
 <!--API connection-->
 <script src="js/api.js"></script>
-<script src="js/my-skills.js"></script>
+<script>
+
+    document.addEventListener("DOMContentLoaded", async () => {
+
+    // Check authentication
+    const user = await requirePage("Client");
+
+    if (!user) return;
+
+    // Retrieve information from PHP
+    const result = await api("client/payments.php");
+
+    if (!result.success) {
+        alert(result.message);
+        return;
+    }
+
+    document.getElementById("paymentTable").innerHTML = result.data.map(p => `
+        <tr>
+            <td>TXN-${esc(p.PaymentID)}</td>
+            <td>${esc(p.ProjectTitle)}</td>
+            <td>${money(p.Amount)}</td>
+            <td>${esc(String(p.PaymentDate).substring(0, 10))}</td>
+            <td>${esc(p.Status)}</td>
+            <td>${esc(p.PaymentMethod || "-")}</td>
+        </tr>`).join("");
+});
+
+</script>
 </body>
 </html>

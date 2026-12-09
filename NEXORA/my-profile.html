@@ -1,41 +1,24 @@
-
-<!<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>My Profile | NEXORA</title>
-
     <link rel="stylesheet" href="css/style.css">
 
     <style>
-        .pf-content {
-            padding: 30px;
-        }
+        .pf-content { padding: 30px; }
+        .pf-heading { margin-bottom: 25px; }
+        .pf-heading h1 { color: #151B35; margin-bottom: 8px; }
+        .pf-heading p, .pf-detail p { color: #555B70; }
 
-        .pf-heading {
-            margin-bottom: 25px;
-        }
-
-        .pf-heading h1 {
-            color: #151B35;
-            margin-bottom: 8px;
-        }
-
-        .pf-heading p,
-        .pf-profile-info p {
-            color: #555B70;
-        }
-
-        .pf-profile-card,
-        .pf-section {
+        .pf-profile-card, .pf-section, .pf-form {
             background: white;
             padding: 25px;
             border-radius: 12px;
             margin-bottom: 22px;
-            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 3px 15px rgba(0,0,0,.05);
         }
 
         .pf-profile-top {
@@ -55,16 +38,11 @@
             color: #7357F6;
             font-size: 35px;
             font-weight: bold;
+            flex-shrink: 0;
         }
 
-        .pf-profile-info h2 {
-            color: #151B35;
-            margin-bottom: 7px;
-        }
-
-        .pf-profile-info p {
-            margin-bottom: 6px;
-        }
+        .pf-profile-info h2 { color: #151B35; margin-bottom: 7px; }
+        .pf-profile-info p { color: #555B70; margin-bottom: 6px; }
 
         .pf-tag {
             display: inline-block;
@@ -76,13 +54,13 @@
             margin-top: 5px;
         }
 
-        .pf-section h2 {
+        .pf-section h2, .pf-form h2 {
             color: #151B35;
             margin-bottom: 20px;
             font-size: 20px;
         }
 
-        .pf-details-grid {
+        .pf-details-grid, .pf-form-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 22px;
@@ -96,29 +74,11 @@
         }
 
         .pf-detail p {
-            color: #33384D;
             font-size: 15px;
             overflow-wrap: anywhere;
         }
 
-        .pf-about {
-            color: #555B70;
-            line-height: 1.8;
-        }
-
-        .pf-skills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .pf-skill {
-            background: #F0EDFF;
-            color: #7357F6;
-            padding: 9px 15px;
-            border-radius: 20px;
-            font-size: 13px;
-        }
+        .pf-about { color: #555B70; line-height: 1.8; }
 
         .pf-experience-item {
             border-left: 3px solid #7357F6;
@@ -126,16 +86,8 @@
             margin-bottom: 20px;
         }
 
-        .pf-experience-item h3 {
-            color: #151B35;
-            margin-bottom: 6px;
-        }
-
-        .pf-experience-item p {
-            color: #555B70;
-            line-height: 1.6;
-            margin-bottom: 5px;
-        }
+        .pf-experience-item h3 { color: #151B35; margin-bottom: 6px; }
+        .pf-experience-item p { color: #555B70; line-height: 1.6; }
 
         .pf-edit-btn {
             background: #7357F6;
@@ -147,33 +99,11 @@
             margin-top: 15px;
         }
 
-        .pf-edit-btn:hover {
-            background: #4D27C8;
-        }
+        .pf-edit-btn:hover { background: #4D27C8; }
 
-        .pf-form {
-            display: none;
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
-            margin-bottom: 22px;
-            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
-        }
+        .pf-form { display: none; }
 
-        .pf-form h2 {
-            color: #151B35;
-            margin-bottom: 20px;
-        }
-
-        .pf-form-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 18px;
-        }
-
-        .pf-form-group {
-            margin-bottom: 15px;
-        }
+        .pf-form-group { margin-bottom: 15px; }
 
         .pf-form-group label {
             display: block;
@@ -193,6 +123,7 @@
             outline: none;
             font-size: 14px;
             font-family: Arial, sans-serif;
+            box-sizing: border-box;
         }
 
         .pf-form-group input:focus,
@@ -206,9 +137,7 @@
             min-height: 90px;
         }
 
-        .pf-full {
-            grid-column: 1 / -1;
-        }
+        .pf-full { grid-column: 1 / -1; }
 
         .pf-cancel-btn {
             background: #E9EAF1;
@@ -221,16 +150,15 @@
             margin-left: 8px;
         }
 
-        .pf-note {
-            color: #777D90;
-            font-size: 13px;
+        .pf-message {
             margin-top: 15px;
-            line-height: 1.6;
+            font-size: 14px;
         }
 
         .pf-portfolio-link {
             color: #7357F6;
             text-decoration: none;
+            overflow-wrap: anywhere;
         }
 
         @media (max-width: 650px) {
@@ -239,24 +167,19 @@
                 align-items: flex-start;
             }
 
-            .pf-details-grid,
-            .pf-form-grid {
+            .pf-details-grid, .pf-form-grid {
                 grid-template-columns: 1fr;
             }
 
-            .pf-content {
-                padding: 15px;
-            }
+            .pf-content { padding: 15px; }
         }
     </style>
-
 </head>
 
 <body>
 
 <div class="fd-layout">
 
-    <!-- Sidebar -->
     <aside class="fd-sidebar">
 
         <div class="fd-brand">
@@ -267,55 +190,24 @@
         <p class="fd-menu-label">MENU</p>
 
         <nav class="fd-navigation">
-
-            <a href="freelancer-dashboard.html" class="fd-nav-link">
-                Dashboard
-            </a>
-
-            <a href="find-projects.html" class="fd-nav-link">
-                Find Projects
-            </a>
-
-            <a href="my-projects.html" class="fd-nav-link">
-                My Projects
-            </a>
-
-            <a href="my-proposals.html" class="fd-nav-link">
-                My Proposals
-            </a>
-
-            <a href="my-skills.html" class="fd-nav-link">
-                My AI Skills
-            </a>
-
-            <a href="my-services.html" class="fd-nav-link">
-                My AI Services
-            </a>
-
-            <a href="earnings.html" class="fd-nav-link">
-                Earnings
-            </a>
-
-            <a href="reviews.html" class="fd-nav-link">
-                Reviews
-            </a>
-
-            <a href="my-profile.html" class="fd-nav-link active">
-                My Profile
-            </a>
-
+            <a href="freelancer-dashboard.html" class="fd-nav-link">Dashboard</a>
+            <a href="find-projects.html" class="fd-nav-link">Find Projects</a>
+            <a href="my-projects.html" class="fd-nav-link">My Projects</a>
+            <a href="my-proposals.html" class="fd-nav-link">My Proposals</a>
+            <a href="my-skills.html" class="fd-nav-link">My AI Skills</a>
+            <a href="my-services.html" class="fd-nav-link">My AI Services</a>
+            <a href="earnings.html" class="fd-nav-link">Earnings</a>
+            <a href="reviews.html" class="fd-nav-link">Reviews</a>
+            <a href="my-profile.html" class="fd-nav-link active">My Profile</a>
         </nav>
 
-        <a href="login.html" class="fd-logout">Log Out</a>
+        <a href="#" class="fd-logout" onclick="logout(); return false;">Logout</a>
 
     </aside>
 
-
-    <!-- Main Content -->
     <main class="fd-main">
 
         <header class="fd-topbar">
-
             <div>
                 <h2>My Profile</h2>
                 <p>Manage your professional information.</p>
@@ -324,536 +216,384 @@
             <div class="fd-user">
                 <span>Freelancer</span>
             </div>
-
         </header>
-
 
         <section class="pf-content">
 
             <div class="pf-heading">
-
                 <h1>My Professional Profile</h1>
-
-                <p>
-                    Showcase your skills, experience and qualifications
-                    to potential clients.
-                </p>
-
+                <p>Showcase your skills, experience and qualifications to potential clients.</p>
             </div>
 
+            <div id="pf-loading">Loading profile...</div>
 
-            <!-- Profile Overview -->
-            <div class="pf-profile-card">
+            <div id="pf-page-content" style="display:none;">
 
-                <div class="pf-profile-top">
+                <!-- Profile Overview -->
+                <div class="pf-profile-card">
+                    <div class="pf-profile-top">
 
-                    <div class="pf-avatar" id="pf-avatar">F</div>
+                        <div class="pf-avatar" id="pf-avatar">F</div>
 
-                    <div class="pf-profile-info">
-
-                        <h2 id="pf-display-name">Freelancer Name</h2>
-
-                        <p id="pf-display-title">
-                            AI Developer | Software Engineer
-                        </p>
-
-                        <p id="pf-display-location">
-                            Colombo, Sri Lanka
-                        </p>
-
-                        <span class="pf-tag" id="pf-display-availability">
-                            Available for Projects
-                        </span>
+                        <div class="pf-profile-info">
+                            <h2 id="pf-display-name"></h2>
+                            <p id="pf-display-title"></p>
+                            <p id="pf-display-location"></p>
+                            <span class="pf-tag" id="pf-display-availability"></span>
+                        </div>
 
                     </div>
-
                 </div>
 
-            </div>
+                <!-- Edit Profile Form -->
+                <div class="pf-form" id="pf-edit-form">
 
+                    <h2>Edit Professional Profile</h2>
 
-            <!-- Edit Profile Form -->
-            <div class="pf-form" id="pf-edit-form">
+                    <form id="pf-form">
 
-                <h2>Edit Professional Profile</h2>
+                        <div class="pf-form-grid">
 
-                <form id="pf-form">
+                            <div class="pf-form-group">
+                                <label for="pf-name">Full Name</label>
+                                <input type="text" id="pf-name" maxlength="100" required>
+                            </div>
 
-                    <div class="pf-form-grid">
+                            <div class="pf-form-group">
+                                <label for="pf-email">Email Address</label>
+                                <input type="email" id="pf-email" readonly>
+                            </div>
 
-                        <div class="pf-form-group">
-                            <label for="pf-name">Full Name</label>
-                            <input type="text" id="pf-name" required>
+                            <div class="pf-form-group">
+                                <label for="pf-phone">Phone Number</label>
+                                <input type="tel" id="pf-phone" maxlength="20">
+                            </div>
+
+                            <div class="pf-form-group">
+                                <label for="pf-location">Location</label>
+                                <input type="text" id="pf-location" maxlength="150">
+                            </div>
+
+                            <div class="pf-form-group">
+                                <label for="pf-title">Professional Title</label>
+                                <input type="text" id="pf-title" maxlength="150">
+                            </div>
+
+                            <div class="pf-form-group">
+                                <label for="pf-level">Experience Level</label>
+                                <select id="pf-level">
+                                    <option value="">Select experience level</option>
+                                    <option value="Beginner">Beginner</option>
+                                    <option value="Intermediate">Intermediate</option>
+                                    <option value="Advanced">Advanced</option>
+                                    <option value="Expert">Expert</option>
+                                </select>
+                            </div>
+
+                            <div class="pf-form-group">
+                                <label for="pf-rate">Hourly Rate (LKR)</label>
+                                <input type="number" id="pf-rate" min="0" step="0.01">
+                            </div>
+
+                            <div class="pf-form-group">
+                                <label for="pf-availability">Availability</label>
+                                <select id="pf-availability">
+                                    <option value="">Select availability</option>
+                                    <option value="Available for Projects">Available for Projects</option>
+                                    <option value="Busy with Projects">Busy with Projects</option>
+                                    <option value="Not Available">Not Available</option>
+                                </select>
+                            </div>
+
+                            <div class="pf-form-group pf-full">
+                                <label for="pf-about-input">About Me</label>
+                                <textarea id="pf-about-input" maxlength="1000"></textarea>
+                            </div>
+
+                            <div class="pf-form-group">
+                                <label for="pf-education">Education</label>
+                                <input type="text" id="pf-education" maxlength="150">
+                            </div>
+
+                            <div class="pf-form-group">
+                                <label for="pf-institution">Institution</label>
+                                <input type="text" id="pf-institution" maxlength="150">
+                            </div>
+
+                            <div class="pf-form-group">
+                                <label for="pf-experience">Work Experience</label>
+                                <input type="text" id="pf-experience" maxlength="100">
+                            </div>
+
+                            <div class="pf-form-group">
+                                <label for="pf-company">Company / Organization</label>
+                                <input type="text" id="pf-company" maxlength="150">
+                            </div>
+
+                            <div class="pf-form-group pf-full">
+                                <label for="pf-experience-description">Experience Description</label>
+                                <textarea id="pf-experience-description" maxlength="1000"></textarea>
+                            </div>
+
+                            <div class="pf-form-group pf-full">
+                                <label for="pf-portfolio">Portfolio Website URL</label>
+                                <input type="url" id="pf-portfolio"
+                                       placeholder="https://example.com" maxlength="255">
+                            </div>
+
                         </div>
 
-                        <div class="pf-form-group">
-                            <label for="pf-email">Email Address</label>
-                            <input type="email" id="pf-email" required>
+                        <button type="submit" class="pf-edit-btn" id="pf-save-button">
+                            Save Changes
+                        </button>
+
+                        <button type="button" class="pf-cancel-btn" id="pf-cancel">
+                            Cancel
+                        </button>
+
+                        <p class="pf-message" id="pf-form-message"></p>
+
+                    </form>
+                </div>
+
+                <!-- Personal Information -->
+                <div class="pf-section">
+                    <h2>Personal Information</h2>
+
+                    <div class="pf-details-grid">
+                        <div class="pf-detail">
+                            <label>Full Name</label>
+                            <p id="pf-view-name"></p>
                         </div>
 
-                        <div class="pf-form-group">
-                            <label for="pf-phone">Phone Number</label>
-                            <input type="tel" id="pf-phone">
+                        <div class="pf-detail">
+                            <label>Email Address</label>
+                            <p id="pf-view-email"></p>
                         </div>
 
-                        <div class="pf-form-group">
-                            <label for="pf-location">Location</label>
-                            <input type="text" id="pf-location">
+                        <div class="pf-detail">
+                            <label>Phone Number</label>
+                            <p id="pf-view-phone"></p>
                         </div>
 
-                        <div class="pf-form-group">
-                            <label for="pf-title">Professional Title</label>
-                            <input type="text" id="pf-title">
+                        <div class="pf-detail">
+                            <label>Location</label>
+                            <p id="pf-view-location"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Professional Information -->
+                <div class="pf-section">
+                    <h2>Professional Information</h2>
+
+                    <div class="pf-details-grid">
+                        <div class="pf-detail">
+                            <label>Professional Title</label>
+                            <p id="pf-view-title"></p>
                         </div>
 
-                        <div class="pf-form-group">
-                            <label for="pf-level">Experience Level</label>
-                            <select id="pf-level">
-                                <option>Beginner</option>
-                                <option>Intermediate</option>
-                                <option>Advanced</option>
-                                <option>Expert</option>
-                            </select>
+                        <div class="pf-detail">
+                            <label>Experience Level</label>
+                            <p id="pf-view-level"></p>
                         </div>
 
-                        <div class="pf-form-group">
-                            <label for="pf-rate">Hourly Rate (LKR)</label>
-                            <input type="number" id="pf-rate" min="0">
+                        <div class="pf-detail">
+                            <label>Hourly Rate</label>
+                            <p id="pf-view-rate"></p>
                         </div>
 
-                        <div class="pf-form-group">
-                            <label for="pf-availability">Availability</label>
-                            <select id="pf-availability">
-                                <option>Available for Projects</option>
-                                <option>Busy with Projects</option>
-                                <option>Not Available</option>
-                            </select>
+                        <div class="pf-detail">
+                            <label>Availability</label>
+                            <p id="pf-view-availability"></p>
                         </div>
+                    </div>
+                </div>
 
-                        <div class="pf-form-group pf-full">
-                            <label for="pf-about-input">About Me</label>
-                            <textarea id="pf-about-input"></textarea>
-                        </div>
+                <!-- About Me -->
+                <div class="pf-section">
+                    <h2>About Me</h2>
+                    <p class="pf-about" id="pf-view-about"></p>
+                </div>
 
-                        <div class="pf-form-group pf-full">
-                            <label for="pf-skills-input">
-                                Skills (Separate using commas)
-                            </label>
-                            <input type="text" id="pf-skills-input">
-                        </div>
+                <!-- Education -->
+                <div class="pf-section">
+                    <h2>Education</h2>
 
-                        <div class="pf-form-group">
-                            <label for="pf-education">Education</label>
-                            <input type="text" id="pf-education">
-                        </div>
+                    <div class="pf-experience-item">
+                        <h3 id="pf-view-education"></h3>
+                        <p id="pf-view-institution"></p>
+                    </div>
+                </div>
 
-                        <div class="pf-form-group">
-                            <label for="pf-institution">Institution</label>
-                            <input type="text" id="pf-institution">
-                        </div>
+                <!-- Work Experience -->
+                <div class="pf-section">
+                    <h2>Work Experience</h2>
 
-                        <div class="pf-form-group">
-                            <label for="pf-experience">Work Experience</label>
-                            <input type="text" id="pf-experience">
-                        </div>
+                    <div class="pf-experience-item">
+                        <h3 id="pf-view-experience"></h3>
+                        <p id="pf-view-company"></p>
+                        <p id="pf-view-experience-description"></p>
+                    </div>
+                </div>
 
-                        <div class="pf-form-group">
-                            <label for="pf-company">Company / Organization</label>
-                            <input type="text" id="pf-company">
-                        </div>
+                <!-- Portfolio -->
+                <div class="pf-section">
+                    <h2>Portfolio</h2>
 
-                        <div class="pf-form-group pf-full">
-                            <label for="pf-experience-description">
-                                Experience Description
-                            </label>
-                            <textarea id="pf-experience-description"></textarea>
-                        </div>
-
-                        <div class="pf-form-group pf-full">
-                            <label for="pf-portfolio">Portfolio Website URL</label>
-                            <input type="url" id="pf-portfolio"
-                                   placeholder="https://example.com">
-                        </div>
-
+                    <div class="pf-detail">
+                        <label>Portfolio Website</label>
+                        <p>
+                            <a id="pf-view-portfolio"
+                               class="pf-portfolio-link"
+                               target="_blank"
+                               rel="noopener noreferrer"></a>
+                        </p>
                     </div>
 
-                    <button type="submit" class="pf-edit-btn">
-                        Save Changes
+                    <button type="button" class="pf-edit-btn" id="pf-edit-button">
+                        Edit Profile
                     </button>
-
-                    <button type="button"
-                            class="pf-cancel-btn"
-                            id="pf-cancel">
-                        Cancel
-                    </button>
-
-                </form>
-
-            </div>
-
-
-            <!-- Personal Information -->
-            <div class="pf-section">
-
-                <h2>Personal Information</h2>
-
-                <div class="pf-details-grid">
-
-                    <div class="pf-detail">
-                        <label>Full Name</label>
-                        <p id="pf-view-name">Freelancer Name</p>
-                    </div>
-
-                    <div class="pf-detail">
-                        <label>Email Address</label>
-                        <p id="pf-view-email">freelancer@example.com</p>
-                    </div>
-
-                    <div class="pf-detail">
-                        <label>Phone Number</label>
-                        <p id="pf-view-phone">+94 77 123 4567</p>
-                    </div>
-
-                    <div class="pf-detail">
-                        <label>Location</label>
-                        <p id="pf-view-location">Colombo, Sri Lanka</p>
-                    </div>
-
                 </div>
 
             </div>
-
-
-            <!-- Professional Information -->
-            <div class="pf-section">
-
-                <h2>Professional Information</h2>
-
-                <div class="pf-details-grid">
-
-                    <div class="pf-detail">
-                        <label>Professional Title</label>
-                        <p id="pf-view-title">AI Developer</p>
-                    </div>
-
-                    <div class="pf-detail">
-                        <label>Experience Level</label>
-                        <p id="pf-view-level">Intermediate</p>
-                    </div>
-
-                    <div class="pf-detail">
-                        <label>Hourly Rate</label>
-                        <p id="pf-view-rate">Rs. 2,500</p>
-                    </div>
-
-                    <div class="pf-detail">
-                        <label>Availability</label>
-                        <p id="pf-view-availability">
-                            Available for Projects
-                        </p>
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- About Me -->
-            <div class="pf-section">
-
-                <h2>About Me</h2>
-
-                <p class="pf-about" id="pf-view-about">
-                    I am a passionate AI developer with an interest in
-                    developing intelligent software solutions. I enjoy
-                    working with modern technologies, solving problems
-                    and creating innovative digital products for businesses.
-                </p>
-
-            </div>
-
-
-            <!-- Skills -->
-            <div class="pf-section">
-
-                <h2>Skills & Expertise</h2>
-
-                <div class="pf-skills" id="pf-view-skills">
-
-                    <span class="pf-skill">Python</span>
-                    <span class="pf-skill">Machine Learning</span>
-                    <span class="pf-skill">Artificial Intelligence</span>
-                    <span class="pf-skill">HTML</span>
-                    <span class="pf-skill">CSS</span>
-                    <span class="pf-skill">JavaScript</span>
-                    <span class="pf-skill">Data Analysis</span>
-
-                </div>
-
-            </div>
-
-
-            <!-- Education -->
-            <div class="pf-section">
-
-                <h2>Education</h2>
-
-                <div class="pf-experience-item">
-
-                    <h3 id="pf-view-education">
-                        Bachelor's Degree in Software Engineering
-                    </h3>
-
-                    <p id="pf-view-institution">
-                        University / Institution Name
-                    </p>
-
-                    <p>Educational Qualification</p>
-
-                </div>
-
-            </div>
-
-
-            <!-- Work Experience -->
-            <div class="pf-section">
-
-                <h2>Work Experience</h2>
-
-                <div class="pf-experience-item">
-
-                    <h3 id="pf-view-experience">AI Developer</h3>
-
-                    <p id="pf-view-company">Freelance Projects</p>
-
-                    <p id="pf-view-experience-description">
-                        Worked on AI-related projects involving software
-                        development and problem solving.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <!-- Portfolio -->
-            <div class="pf-section">
-
-                <h2>Portfolio</h2>
-
-                <div class="pf-detail">
-
-                    <label>Portfolio Website</label>
-
-                    <p>
-                        <a href="https://example.com"
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           class="pf-portfolio-link"
-                           id="pf-view-portfolio">
-                            www.myportfolio.com
-                        </a>
-                    </p>
-
-                </div>
-
-                <button class="pf-edit-btn" id="pf-edit-button">
-                    Edit Profile
-                </button>
-
-                <p class="pf-note">
-                    Note: This is a frontend demonstration using sample
-                    information. Changes are temporary and will not be
-                    permanently saved until backend integration.
-                </p>
-
-            </div>
-
         </section>
-
     </main>
-
 </div>
 
+<script src="js/api.js"></script>
 
 <script>
-
-    const profile = {
-        name: "Freelancer Name",
-        email: "freelancer@example.com",
-        phone: "+94 77 123 4567",
-        location: "Colombo, Sri Lanka",
-        title: "AI Developer | Software Engineer",
-        level: "Intermediate",
-        rate: 2500,
-        availability: "Available for Projects",
-
-        about: "I am a passionate AI developer with an interest in developing intelligent software solutions. I enjoy working with modern technologies, solving problems and creating innovative digital products for businesses.",
-
-        skills: [
-            "Python",
-            "Machine Learning",
-            "Artificial Intelligence",
-            "HTML",
-            "CSS",
-            "JavaScript",
-            "Data Analysis"
-        ],
-
-        education: "Bachelor's Degree in Software Engineering",
-        institution: "University / Institution Name",
-
-        experience: "AI Developer",
-        company: "Freelance Projects",
-
-        experienceDescription: "Worked on AI-related projects involving software development and problem solving.",
-
-        portfolio: "https://example.com"
-    };
-
+    let profile = null;
 
     const editForm = document.getElementById("pf-edit-form");
     const form = document.getElementById("pf-form");
 
-
-    function displayProfile() {
-
-        document.getElementById("pf-display-name").textContent =
-            profile.name;
-
-        document.getElementById("pf-avatar").textContent =
-            profile.name.trim().charAt(0).toUpperCase() || "F";
-
-        document.getElementById("pf-display-title").textContent =
-            profile.title;
-
-        document.getElementById("pf-display-location").textContent =
-            profile.location;
-
-        document.getElementById("pf-display-availability").textContent =
-            profile.availability;
-
-
-        document.getElementById("pf-view-name").textContent =
-            profile.name;
-
-        document.getElementById("pf-view-email").textContent =
-            profile.email;
-
-        document.getElementById("pf-view-phone").textContent =
-            profile.phone;
-
-        document.getElementById("pf-view-location").textContent =
-            profile.location;
-
-
-        document.getElementById("pf-view-title").textContent =
-            profile.title;
-
-        document.getElementById("pf-view-level").textContent =
-            profile.level;
-
-        document.getElementById("pf-view-rate").textContent =
-            "Rs. " + Number(profile.rate).toLocaleString("en-US");
-
-        document.getElementById("pf-view-availability").textContent =
-            profile.availability;
-
-
-        document.getElementById("pf-view-about").textContent =
-            profile.about;
-
-
-        const skillsContainer =
-            document.getElementById("pf-view-skills");
-
-        skillsContainer.innerHTML = "";
-
-        profile.skills.forEach(skill => {
-
-            const span = document.createElement("span");
-
-            span.className = "pf-skill";
-            span.textContent = skill;
-
-            skillsContainer.appendChild(span);
-
-        });
-
-
-        document.getElementById("pf-view-education").textContent =
-            profile.education;
-
-        document.getElementById("pf-view-institution").textContent =
-            profile.institution;
-
-        document.getElementById("pf-view-experience").textContent =
-            profile.experience;
-
-        document.getElementById("pf-view-company").textContent =
-            profile.company;
-
-        document.getElementById("pf-view-experience-description").textContent =
-            profile.experienceDescription;
-
-
-        const portfolioLink =
-            document.getElementById("pf-view-portfolio");
-
-        if (profile.portfolio) {
-
-            portfolioLink.href = profile.portfolio;
-            portfolioLink.textContent = profile.portfolio;
-
-            portfolioLink.style.display = "inline";
-
-        } else {
-
-            portfolioLink.removeAttribute("href");
-            portfolioLink.textContent = "No portfolio added";
-
-        }
-
+    function showValue(value) {
+        return value === null || value === undefined || value === ""
+            ? "Not provided"
+            : String(value);
     }
 
+    function displayProfile(data) {
+        profile = data;
+
+        document.getElementById("pf-display-name").textContent =
+            showValue(data.Name);
+
+        document.getElementById("pf-avatar").textContent =
+            (data.Name || "F").trim().charAt(0).toUpperCase() || "F";
+
+        document.getElementById("pf-display-title").textContent =
+            showValue(data.ProfessionalTitle);
+
+        document.getElementById("pf-display-location").textContent =
+            showValue(data.Location);
+
+        document.getElementById("pf-display-availability").textContent =
+            showValue(data.Availability);
+
+        document.getElementById("pf-view-name").textContent =
+            showValue(data.Name);
+
+        document.getElementById("pf-view-email").textContent =
+            showValue(data.Email);
+
+        document.getElementById("pf-view-phone").textContent =
+            showValue(data.Phone);
+
+        document.getElementById("pf-view-location").textContent =
+            showValue(data.Location);
+
+        document.getElementById("pf-view-title").textContent =
+            showValue(data.ProfessionalTitle);
+
+        document.getElementById("pf-view-level").textContent =
+            showValue(data.ExperienceLevel);
+
+        document.getElementById("pf-view-rate").textContent =
+            data.HourlyRate === null || data.HourlyRate === undefined
+                ? "Not provided"
+                : "Rs. " + Number(data.HourlyRate).toLocaleString("en-US");
+
+        document.getElementById("pf-view-availability").textContent =
+            showValue(data.Availability);
+
+        document.getElementById("pf-view-about").textContent =
+            showValue(data.About);
+
+        document.getElementById("pf-view-education").textContent =
+            showValue(data.Education);
+
+        document.getElementById("pf-view-institution").textContent =
+            showValue(data.Institution);
+
+        document.getElementById("pf-view-experience").textContent =
+            showValue(data.Experience);
+
+        document.getElementById("pf-view-company").textContent =
+            showValue(data.PreviousCompany);
+
+        document.getElementById("pf-view-experience-description").textContent =
+            showValue(data.ExperienceDescription);
+
+        const portfolioLink = document.getElementById("pf-view-portfolio");
+
+        if (data.PortfoliURL) {
+            portfolioLink.href = data.PortfoliURL;
+            portfolioLink.textContent = data.PortfoliURL;
+            portfolioLink.style.display = "inline";
+        } else {
+            portfolioLink.removeAttribute("href");
+            portfolioLink.textContent = "No portfolio added";
+        }
+
+        document.getElementById("pf-page-content").style.display = "block";
+        document.getElementById("pf-loading").style.display = "none";
+    }
 
     function openEditForm() {
+        if (!profile) return;
 
-        document.getElementById("pf-name").value = profile.name;
-        document.getElementById("pf-email").value = profile.email;
-        document.getElementById("pf-phone").value = profile.phone;
-        document.getElementById("pf-location").value = profile.location;
+        document.getElementById("pf-name").value = profile.Name || "";
+        document.getElementById("pf-email").value = profile.Email || "";
+        document.getElementById("pf-phone").value = profile.Phone || "";
+        document.getElementById("pf-location").value = profile.Location || "";
 
-        document.getElementById("pf-title").value = profile.title;
-        document.getElementById("pf-level").value = profile.level;
-        document.getElementById("pf-rate").value = profile.rate;
+        document.getElementById("pf-title").value =
+            profile.ProfessionalTitle || "";
+
+        document.getElementById("pf-level").value =
+            profile.ExperienceLevel || "";
+
+        document.getElementById("pf-rate").value =
+            profile.HourlyRate ?? "";
 
         document.getElementById("pf-availability").value =
-            profile.availability;
+            profile.Availability || "";
 
         document.getElementById("pf-about-input").value =
-            profile.about;
-
-        document.getElementById("pf-skills-input").value =
-            profile.skills.join(", ");
+            profile.About || "";
 
         document.getElementById("pf-education").value =
-            profile.education;
+            profile.Education || "";
 
         document.getElementById("pf-institution").value =
-            profile.institution;
+            profile.Institution || "";
 
         document.getElementById("pf-experience").value =
-            profile.experience;
+            profile.Experience || "";
 
         document.getElementById("pf-company").value =
-            profile.company;
+            profile.PreviousCompany || "";
 
         document.getElementById("pf-experience-description").value =
-            profile.experienceDescription;
+            profile.ExperienceDescription || "";
 
         document.getElementById("pf-portfolio").value =
-            profile.portfolio;
+            profile.PortfoliURL || "";
+
+        document.getElementById("pf-form-message").textContent = "";
 
         editForm.style.display = "block";
 
@@ -861,98 +601,108 @@
             behavior: "smooth",
             block: "start"
         });
-
     }
 
+    async function loadProfile() {
+        const result = await api("freelancer/profile.php");
+
+        if (!result.success) {
+            document.getElementById("pf-loading").textContent =
+                result.message || "Unable to load profile.";
+            return;
+        }
+
+        if (!result.data) {
+            document.getElementById("pf-loading").textContent =
+                "Profile information was not found.";
+            return;
+        }
+
+        displayProfile(result.data);
+    }
 
     document.getElementById("pf-edit-button").addEventListener(
         "click",
         openEditForm
     );
 
-
     document.getElementById("pf-cancel").addEventListener(
         "click",
-        function() {
-
+        function () {
             editForm.style.display = "none";
-
+            document.getElementById("pf-form-message").textContent = "";
         }
     );
 
-
-    form.addEventListener("submit", function(event) {
-
+    form.addEventListener("submit", async function (event) {
         event.preventDefault();
 
-        profile.name =
-            document.getElementById("pf-name").value.trim();
+        const saveButton = document.getElementById("pf-save-button");
+        const message = document.getElementById("pf-form-message");
 
-        profile.email =
-            document.getElementById("pf-email").value.trim();
+        const rateValue = document.getElementById("pf-rate").value;
 
-        profile.phone =
-            document.getElementById("pf-phone").value.trim();
+        const updatedProfile = {
+            name: document.getElementById("pf-name").value.trim(),
+            phone: document.getElementById("pf-phone").value.trim(),
+            location: document.getElementById("pf-location").value.trim(),
+            title: document.getElementById("pf-title").value.trim(),
+            level: document.getElementById("pf-level").value,
+            rate: rateValue === "" ? null : Number(rateValue),
+            availability: document.getElementById("pf-availability").value,
+            about: document.getElementById("pf-about-input").value.trim(),
+            education: document.getElementById("pf-education").value.trim(),
+            institution: document.getElementById("pf-institution").value.trim(),
+            experience: document.getElementById("pf-experience").value.trim(),
+            company: document.getElementById("pf-company").value.trim(),
+            experienceDescription:
+                document.getElementById("pf-experience-description").value.trim(),
+            portfolio: document.getElementById("pf-portfolio").value.trim()
+        };
 
-        profile.location =
-            document.getElementById("pf-location").value.trim();
+        if (!updatedProfile.name) {
+            message.textContent = "Full name is required.";
+            return;
+        }
 
-        profile.title =
-            document.getElementById("pf-title").value.trim();
+        saveButton.disabled = true;
+        saveButton.textContent = "Saving...";
+        message.textContent = "";
 
-        profile.level =
-            document.getElementById("pf-level").value;
+        const result = await api(
+            "freelancer/profile.php",
+            "POST",
+            updatedProfile
+        );
 
-        profile.rate =
-            Number(document.getElementById("pf-rate").value);
+        saveButton.disabled = false;
+        saveButton.textContent = "Save Changes";
 
-        profile.availability =
-            document.getElementById("pf-availability").value;
+        if (!result.success) {
+            message.textContent = result.message || "Unable to update profile.";
+            message.style.color = "red";
+            return;
+        }
 
-        profile.about =
-            document.getElementById("pf-about-input").value.trim();
-
-        profile.skills =
-            document.getElementById("pf-skills-input").value
-            .split(",")
-            .map(skill => skill.trim())
-            .filter(skill => skill !== "");
-
-        profile.education =
-            document.getElementById("pf-education").value.trim();
-
-        profile.institution =
-            document.getElementById("pf-institution").value.trim();
-
-        profile.experience =
-            document.getElementById("pf-experience").value.trim();
-
-        profile.company =
-            document.getElementById("pf-company").value.trim();
-
-        profile.experienceDescription =
-            document.getElementById("pf-experience-description").value.trim();
-
-        profile.portfolio =
-            document.getElementById("pf-portfolio").value.trim();
-
-
-        displayProfile();
+        if (result.data) {
+            displayProfile(result.data);
+        } else {
+            await loadProfile();
+        }
 
         editForm.style.display = "none";
 
         alert("Profile updated successfully!");
-
     });
 
+    document.addEventListener("DOMContentLoaded", async function () {
+        const user = await requirePage("Freelancer");
 
-    displayProfile();
+        if (!user) return;
 
+        await loadProfile();
+    });
 </script>
 
-
-<!--API connection-->
-<script src="js/api.js"></script>
-<script src="js/my-skills.js"></script>
 </body>
 </html>

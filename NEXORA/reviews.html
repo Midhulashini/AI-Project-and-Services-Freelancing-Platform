@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -180,7 +179,7 @@
 
             </nav>
 
-            <a href="login.html" class="fd-logout">Log Out</a>
+            <a href="#" class="fd-logout" onclick="logout(); return false;">Logout</a>
 
         </aside>
 
@@ -214,42 +213,28 @@
                     </p>
 
                 </div>
-
-
+               
                 <!-- Rating Summary -->
                 <div class="rv-summary">
 
                     <div class="rv-summary-card">
-
                         <p>Average Rating</p>
-
-                        <h2>4.8 / 5.0</h2>
-
-                        <div class="rv-stars">
-                            ★★★★★
-                        </div>
-
+                        <h2 id="rv-average">0.0 / 5.0</h2>
+                        <div class="rv-stars" id="rv-average-stars">☆☆☆☆☆</div>
                     </div>
 
-
                     <div class="rv-summary-card">
-
                         <p>Total Reviews</p>
-
-                        <h2>24</h2>
-
+                        <h2 id="rv-total">0</h2>
                     </div>
 
-
                     <div class="rv-summary-card">
-
                         <p>Positive Reviews</p>
-
-                        <h2>96%</h2>
-
+                        <h2 id="rv-positive">0%</h2>
                     </div>
 
                 </div>
+
 
 
                 <!-- Client Feedback -->
@@ -257,111 +242,11 @@
                     Client Feedback
                 </h2>
 
-
-                <div class="rv-card">
-
-                    <div class="rv-card-top">
-
-                        <div class="rv-client">
-
-                            <h3>Tech Solutions</h3>
-
-                            <p>Client</p>
-
-                        </div>
-
-                        <span class="rv-date">25 Nov 2026</span>
-
-                    </div>
-
-                    <div class="rv-stars">
-                        ★★★★★
-                    </div>
-
-                    <p class="rv-feedback">
-                        Excellent work! The AI chatbot was delivered
-                        professionally and met all our requirements.
-                        Communication was also very good.
-                    </p>
-
-                    <span class="rv-project">
-                        AI Chatbot Development
-                    </span>
-
+                <div id="rv-review-list">
+                    <p>Loading reviews...</p>
                 </div>
 
-
-                <div class="rv-card">
-
-                    <div class="rv-card-top">
-
-                        <div class="rv-client">
-
-                            <h3>DataTech Lanka</h3>
-
-                            <p>Client</p>
-
-                        </div>
-
-                        <span class="rv-date">20 Nov 2026</span>
-
-                    </div>
-
-                    <div class="rv-stars">
-                        ★★★★★
-                    </div>
-
-                    <p class="rv-feedback">
-                        Very talented freelancer. The machine learning
-                        model was completed on time and performed
-                        exactly as expected.
-                    </p>
-
-                    <span class="rv-project">
-                        Machine Learning Model
-                    </span>
-
-                </div>
-
-
-                <div class="rv-card">
-
-                    <div class="rv-card-top">
-
-                        <div class="rv-client">
-
-                            <h3>Creative Minds</h3>
-
-                            <p>Client</p>
-
-                        </div>
-
-                        <span class="rv-date">15 Nov 2026</span>
-
-                    </div>
-
-                    <div class="rv-stars">
-                        ★★★★☆
-                    </div>
-
-                    <p class="rv-feedback">
-                        Good creativity and technical knowledge.
-                        The portfolio website had a clean and modern
-                        design.
-                    </p>
-
-                    <span class="rv-project">
-                        AI Portfolio Website
-                    </span>
-
-                </div>
-
-
-                <p class="rv-note">
-                    Note: These are sample reviews for the frontend
-                    demonstration. Actual client reviews and ratings
-                    will be connected through the backend later.
-                </p>
+                
 
             </section>
 
@@ -370,8 +255,141 @@
     </div>
 
 
-<!--API connection-->
+
+<!-- API connection -->
 <script src="js/api.js"></script>
-<script src="js/my-skills.js"></script>
+
+<script>
+
+function reviewDate(value) {
+
+    if (!value) return "N/A";
+
+    if (typeof value === "object" && value.date) {
+        value = value.date;
+    }
+
+    return String(value).substring(0, 10);
+}
+
+function reviewStars(rating) {
+
+    const value = Math.max(0, Math.min(5, Math.round(Number(rating) || 0)));
+
+    return "★".repeat(value) + "☆".repeat(5 - value);
+}
+
+
+// Retrieve reviews from the database
+async function loadReviews() {
+
+    const box = document.getElementById("rv-review-list");
+
+    box.innerHTML = "<p>Loading reviews...</p>";
+
+    const result = await api("freelancer/reviews.php");
+
+    if (!result.success) {
+        box.innerHTML = "<p>Unable to load reviews.</p>";
+        alert(result.message || "Unable to retrieve reviews.");
+        return;
+    }
+
+    const data = result.data || {};
+    const reviews = data.reviews || [];
+
+    const averageRating = Number(data.averageRating) || 0;
+    const totalReviews = Number(data.totalReviews) || reviews.length;
+
+    // Calculate positive reviews (rating 4 or 5)
+    const positiveCount = reviews.filter(r =>
+        Number(r.Rating) >= 4
+    ).length;
+
+    const positivePercentage = totalReviews > 0
+        ? Math.round((positiveCount / totalReviews) * 100)
+        : 0;
+
+    // Update summary cards
+    document.getElementById("rv-average").textContent =
+        averageRating.toFixed(1) + " / 5.0";
+
+    document.getElementById("rv-average-stars").textContent =
+        reviewStars(averageRating);
+
+    document.getElementById("rv-total").textContent =
+        totalReviews;
+
+    document.getElementById("rv-positive").textContent =
+        positivePercentage + "%";
+
+    // Display empty message
+    if (reviews.length === 0) {
+
+        box.innerHTML = `
+            <div class="rv-card">
+                <p class="rv-note">
+                    You have not received any client reviews yet.
+                </p>
+            </div>
+        `;
+
+        return;
+    }
+
+    // Display reviews
+    box.innerHTML = reviews.map(review => {
+
+        const rating = Number(review.Rating) || 0;
+
+        return `
+            <div class="rv-card">
+
+                <div class="rv-card-top">
+
+                    <div class="rv-client">
+                        <h3>${esc(review.ClientName || "Client")}</h3>
+                        <p>Client</p>
+                    </div>
+
+                    <span class="rv-date">
+                        ${esc(reviewDate(review.ReviewDate))}
+                    </span>
+
+                </div>
+
+                <div class="rv-stars">
+                    ${reviewStars(rating)}
+                </div>
+
+                <p class="rv-feedback">
+                    ${esc(review.Comment || "No written feedback provided.")}
+                </p>
+
+                <span class="rv-project">
+                    Assignment #${esc(review.AssignmentID)}
+                </span>
+
+            </div>
+        `;
+
+    }).join("");
+
+}
+
+
+// Initialize page
+document.addEventListener("DOMContentLoaded", async () => {
+
+    const user = await requirePage("Freelancer");
+
+    if (!user) return;
+
+    await loadReviews();
+
+});
+
+</script>
 </body>
 </html>
+

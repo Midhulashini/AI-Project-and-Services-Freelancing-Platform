@@ -209,7 +209,7 @@
 
                 <a href="admin-settings.html" class="active">Settings</a>
 
-                <a href="login.html">Logout</a>
+                <a href="#" onclick="logout(); return false;">Logout</a>
 
             </nav>
 
@@ -383,6 +383,27 @@
 
 <!--API connection-->
 <script src="js/api.js"></script>
-<script src="js/my-skills.js"></script>
+<script>
+
+    document.addEventListener("DOMContentLoaded", async () => {
+
+    // Check authentication
+    const user = await requirePage("Admin");
+
+    if (!user) return;
+
+    // Retrieve information from PHP
+    });
+
+    function saveSettings() {
+
+        alert(
+            "Settings API is not implemented yet. " +
+            "These settings cannot currently be saved to the database."
+        );
+
+    }
+
+</script>
 </body>
 </html>
