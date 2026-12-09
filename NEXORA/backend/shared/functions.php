@@ -1,4 +1,3 @@
-
 <?php
 
 // Start session if not already started

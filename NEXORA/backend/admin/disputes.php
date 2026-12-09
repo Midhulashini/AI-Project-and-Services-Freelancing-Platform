@@ -1,6 +1,4 @@
-
 <?php
-
 
 require_once __DIR__ . "/../shared/functions.php";
 
@@ -23,7 +21,6 @@ if ($method === "GET") {
 
     $sql = "
         SELECT
-
             d.DisputeID,
             d.Subject,
             d.Description,
@@ -62,36 +59,23 @@ if ($method === "GET") {
 
     $disputes = fetchAllRows($stmt);
 
-
-    // CALCULATE STATUS COUNTS
-
+    // Calculate status counts
     $counts = [
-
         "total" => count($disputes),
-
         "pending" => 0,
-
         "investigating" => 0,
-
         "resolved" => 0,
-
         "rejected" => 0
-
     ];
-
 
     foreach ($disputes as $dispute) {
 
         $status = strtolower($dispute["Status"]);
 
         if (isset($counts[$status])) {
-
             $counts[$status]++;
-
         }
-
     }
-
 
     sendResponse(
         true,
@@ -101,48 +85,33 @@ if ($method === "GET") {
         ],
         "Disputes retrieved successfully."
     );
-
 }
 
 
 // PUT: UPDATE DISPUTE
-
 
 if ($method === "PUT") {
 
     $data = getRequestData();
 
     $disputeID = $data["disputeID"] ?? null;
-
     $status = $data["status"] ?? "";
-
     $note = trim($data["adminNote"] ?? "");
-
 
     // Validate input
     if (
-        !filter_var(
-            $disputeID,
-            FILTER_VALIDATE_INT
-        ) ||
+        !filter_var($disputeID, FILTER_VALIDATE_INT) ||
         (int)$disputeID <= 0 ||
-        !in_array(
-            $status,
-            $allowedStatuses,
-            true
-        ) ||
+        !in_array($status, $allowedStatuses, true) ||
         mb_strlen($note) > 500
     ) {
-
         sendResponse(
             false,
             null,
             "Invalid dispute information.",
             400
         );
-
     }
-
 
     // Determine whether the dispute is finished
     $finished = (
@@ -150,16 +119,12 @@ if ($method === "PUT") {
         $status === "Rejected"
     );
 
-
-    // Update dispute and return its ID
     $sql = "
         UPDATE dbo.Dispute
 
         SET
             Status = ?,
-
             AdminNote = ?,
-
             AdminID = ?,
 
             ResolvedAt = CASE
@@ -183,37 +148,29 @@ if ($method === "PUT") {
         ]
     );
 
-
     $updatedRow = sqlsrv_fetch_array(
         $stmt,
         SQLSRV_FETCH_ASSOC
     );
 
-
     if (!$updatedRow) {
-
         sendResponse(
             false,
             null,
             "Dispute not found.",
             404
         );
-
     }
-
 
     sendResponse(
         true,
         null,
         "Dispute updated successfully."
     );
-
 }
 
 
-
 // UNSUPPORTED METHOD
-
 
 sendResponse(
     false,
