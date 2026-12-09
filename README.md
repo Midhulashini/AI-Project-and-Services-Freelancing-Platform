@@ -23,35 +23,131 @@ This project was developed collaboratively by six team members, with each member
 - **Backend:** PHP (JSON API, PHP sessions, `password_hash`)
 - **Database:** Microsoft SQL Server (`FreelancingDB`), T-SQL
 
-## Project structure
-```
+## Project Structure
+
+```text
 NEXORA/
-├── *.html, css/, js/, images/   Frontend pages
+│
+├── *.html                 Frontend pages
+├── css/
+│   └── style.css          Main stylesheet
+├── js/
+│   ├── api.js             Shared API connection and authentication functions
+│   ├── script.js          Main JavaScript functionality
+│   ├── my-services.js     Freelancer services functionality
+│   └── my-skills.js       Freelancer skills functionality
+├── images/                Logos and image assets
+│
 └── backend/
-    ├── auth/        register, login, logout, session check
-    ├── freelancer/  profile, skills, services, proposals, earnings, reviews
-    ├── client/      projects, proposals, assignments, payments, reviews
-    ├── admin/       users, skills, services, projects, payments, disputes, reports
-    ├── shared/      common functions and lookups
-    ├── config/      database connection (config.example.php)
-    └── tools/       seed-accounts.php (local test accounts)
-nexora_db.sql        Database script used by the backend
-IMR_Project.sql      Original database design script
+    ├── auth/              register, login, logout, session check
+    │
+    ├── freelancer/        dashboard, profile, skills, services,
+    │                       projects, proposals, earnings, reviews
+    │
+    ├── client/            dashboard, projects, proposals, assignments,
+    │                       payments, reviews
+    │
+    ├── admin/             dashboard summary, users, skills, services,
+    │                       projects, payments, disputes, reports
+    │
+    ├── shared/            common functions, database operations,
+    │                       lookups and dispute functions
+    │
+    ├── config/            database connection configuration
+    │   ├── config.example.php
+    │   ├── config.local.php (local only – do not upload)
+    │   └── database.php
+    │
+    ├── tools/
+    │   └── seed-accounts.php   Local test account creation
+    │
+    └── .gitignore         Backend-specific Git ignore rules
+
+nexora_db.sql              Main SQL Server database script
+IMR_Project.sql            Original database design script
+README.md                  Project documentation
 ```
 
 ## Requirements
-- PHP with the **Microsoft Drivers for PHP for SQL Server** (`sqlsrv` extension) enabled
-- **Microsoft ODBC Driver for SQL Server** (version 17 or 18)
-- Microsoft SQL Server with **SQL Server Authentication** enabled (the backend connects with a username and password)
-- A local web server that runs PHP, for example XAMPP (Apache)
 
-## How to run
-1. **Create the database.** Open `nexora_db.sql` in SQL Server Management Studio and run it on a new server. It creates `FreelancingDB`, all tables, sample data, triggers, functions, views and procedures. Run it once; it fails if `FreelancingDB` already exists.
-2. **Add your database login.** Copy `NEXORA/backend/config/config.example.php` to `NEXORA/backend/config/config.local.php` and enter your own SQL Server name, username and password. Keep `"environment" => "local"`. Never upload `config.local.php` to GitHub.
-3. **Create test accounts (optional).** Run:
-   `php NEXORA/backend/tools/seed-accounts.php --confirm-local`
-   The script asks for a password and creates test accounts for Admin, Client and Freelancer. It only runs in the local environment.
-4. **Start the site.** Put the `NEXORA` folder in your web server folder (for example `htdocs` in XAMPP), start Apache, and open `http://localhost/NEXORA/login.html`.
+Before running the project, make sure you have:
+
+- Microsoft SQL Server
+- SQL Server Management Studio (SSMS)
+- PHP
+- PHP SQL Server extensions (`sqlsrv` and `pdo_sqlsrv`)
+- Microsoft ODBC Driver 17 or 18 for SQL Server
+- A local PHP web server (XAMPP or PHP built-in development server)
+
+
+## How to Run
+
+### Step 1 – Create the Database
+
+1. Open SQL Server Management Studio.
+2. Open the `nexora_db.sql` file.
+3. Connect to your SQL Server instance.
+4. Execute the SQL script.
+
+This script creates the `FreelancingDB` database and its tables, sample data, constraints, triggers, functions, views and stored procedures.
+
+**Important:** Run the script on a SQL Server instance where `FreelancingDB` does not already exist. Run it only once for the initial database setup.
+
+### Step 2 – Configure the Database Connection
+
+1. Navigate to:
+
+   `NEXORA/backend/config/`
+
+2. Make a copy of `config.example.php`.
+3. Rename the copied file to `config.local.php`.
+4. Open `config.local.php`.
+5. Enter your own SQL Server connection details:
+   - SQL Server instance name
+   - Database name (`FreelancingDB`)
+   - SQL Server username
+   - SQL Server password
+
+Keep the following setting:
+
+```php
+"environment" => "local",
+```
+
+### Step 3 – Create Test Accounts (Optional)
+
+To create sample login accounts for Admin, Client and Freelancer, run the following command from the project root directory:
+
+```bash
+php NEXORA/backend/tools/seed-accounts.php --confirm-local
+```
+
+Follow the instructions to enter a password.
+
+This step is optional and is intended for local development.
+
+### Step 4 – Start the Application
+
+**Option A – Using XAMPP**
+
+1. Place the `NEXORA` folder inside the XAMPP `htdocs` directory.
+2. Start Apache.
+3. Open the following URL in your browser:
+
+   `http://localhost/NEXORA/login.html`
+
+**Option B – Using PHP Built-in Development Server**
+
+1. Open a terminal in the project root directory.
+2. Run:
+
+```bash
+php -S localhost:8000
+```
+
+3. Open the following URL:
+
+   `http://localhost:8000/NEXORA/login.html`
 
 ## Database scripts
 - `nexora_db.sql` is the script to use. It adds the `UserAccount` and `Dispute` tables, profile and rating columns, CHECK/UNIQUE constraints, indexes, triggers, functions, views and stored procedures on top of the original design.
